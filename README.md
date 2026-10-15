@@ -151,7 +151,7 @@ Separately, the agents independently tested both submitted collections using the
 
 ### AI assistance
 
-ChatGPT assisted with the collection scripts, data formatting, source checks, charts, and documentation. The original API responses are saved for inspection, and the government PDF is linked with download instructions. The provenance records and validation report distinguish downloaded data, manual extraction, and unresolved limitations.
+Codex assisted with the collection scripts, data formatting, source checks, charts, and documentation. The original API responses are saved for inspection, and the government PDF is linked with download instructions. The provenance records and validation report distinguish downloaded data, manual extraction, and unresolved limitations.
 
 ### Existing exploratory code
 
