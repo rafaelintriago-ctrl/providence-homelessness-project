@@ -149,10 +149,6 @@ On October 15, 2026, one agent assessed the Providence report and another assess
 
 Separately, the agents independently tested both submitted collections using the current GitHub files. Fresh Federal Register API responses matched the saved raw bytes, both clean/monthly tables reproduced, ten official document-page comparisons passed, and all five Providence values matched a fresh PDF download. The [dated checkpoint audit](output/checkpoint2_audit_2026-10-15.md) maps each submission requirement to its evidence and records remaining research limitations.
 
-### AI assistance
-
-Codex assisted with the collection scripts, data formatting, source checks, charts, and documentation. The original API responses are saved for inspection, and the government PDF is linked with download instructions. The provenance records and validation report distinguish downloaded data, manual extraction, and unresolved limitations.
-
 ### Existing exploratory code
 
 The earlier HUD Federal Register script remains in `checkpoint2/collect_hud_2025.py`. The completed 100-document class collection documented above is the EPA dataset in `data/`; the two datasets should not be combined.
