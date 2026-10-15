@@ -27,3 +27,122 @@ The project will draw from several sources, including:
 The final product will be a policy analysis examining the major factors associated with homelessness in Providence.
 
 The analysis will combine homelessness, housing, demographic, and economic data to identify patterns and evaluate potential explanations for the increase in homelessness affecting the city. The project will present the findings in a clear format intended to inform policymakers in the Providence Mayor's Office.
+
+## Checkpoint 2 - Data Collection
+
+**Research question:** What factors are most associated with the recent rise in unsheltered homelessness affecting Providence, and which of those factors can the City of Providence realistically address through local policy?
+
+This checkpoint contains the required Federal Register exercise and an initial dataset for the Providence policy project. The Providence snapshot is a starting point for later analysis; it does not yet establish the rise assumed in the research question or identify its causes.
+
+### 1. Federal Register course exercise
+
+**Source:** [Federal Register API documentation](https://www.federalregister.gov/developers/documentation/api/v1).
+
+**Collection:** Environmental Protection Agency, rules and proposed rules published in 2025. This is a separate class exercise, not direct evidence about Providence homelessness.
+
+- Collected: **October 14, 2026 at 10:53 PM EDT** (2026-10-15T02:53:21.485297+00:00 UTC).
+- Retrieved: **100 documents**, out of **523** matches reported by the API.
+- Order: newest first. The sample spans **November 14-December 31, 2025**.
+- Abstracts: **98 present and 2 missing**. Missing values are preserved as blanks in the CSV; no abstract was invented or substituted.
+- Missing-abstract document numbers: `2025-24084` and `C1-2025-22565`.
+- Fields: document number, publication date, agency, type, title, abstract, and source link.
+
+| Request parameter | Meaning |
+| --- | --- |
+| `conditions[agencies][]=environmental-protection-agency` | Select EPA documents |
+| `conditions[publication_date][year]=2025` | Select publication year 2025 |
+| `conditions[type][]=RULE` and `conditions[type][]=PRORULE` | Include rules and proposed rules |
+| `per_page=100` | Retrieve at most 100 documents on the first page |
+| `order=newest` | Sort by publication date, newest first |
+
+The full encoded request URL, filters, collection timestamp, total match count, returned count, and missing-abstract count are in the metadata JSON.
+
+| File | Contents |
+| --- | --- |
+| `data/federal_register_2025_environmental-protection-agency_raw.json` | Exact API response bytes, unchanged by cleaning |
+| `data/federal_register_2025_environmental-protection-agency_metadata.json` | Request and collection provenance |
+| `data/federal_register_2025_environmental-protection-agency_clean.csv` | One row per document, with abstracts |
+| `output/federal_register_2025_environmental-protection-agency_first100_by_month.csv` | Monthly counts within the 100-document sample |
+| `output/federal_register_2025_environmental-protection-agency_first100_by_month.svg` | Sample monthly chart |
+| `output/federal_register_2025_environmental-protection-agency_validation.json` | Structural checks and five document-page comparisons |
+
+![EPA first 100 documents by month](output/federal_register_2025_environmental-protection-agency_first100_by_month.svg)
+
+**Interpretation:** The 66 November and 34 December records sum to 100. Zeroes in earlier months mean those months are outside this newest-first sample; they do not mean the EPA published no documents in those months. This is not a random sample or a full-year activity trend.
+
+**Validation:** Five evenly spaced records were compared with the official Federal Register pages for title, publication date, and summary. The validation report records each result, source URL, and verification date. The HTML pages were checked during collection; their snapshots are not included in this repository. Running the validator again downloads and saves fresh copies. Comparison normalizes whitespace and typographic punctuation and removes inline print-page navigation labels. The CSV preserves the original API abstract text. Structural checks verify unique document numbers, requested agency and year, allowed types, descending dates, matching raw/clean values, monthly totals, and unchanged raw bytes.
+
+### Reproduce the collection
+
+Install **Python 3**. The collection, cleaning, download, and validation scripts use only the standard library; no API key or third-party Python package is required. Run these commands from the repository root:
+
+```bash
+python3 scripts/collect_federal_register.py
+python3 scripts/make_federal_register_table.py
+python3 scripts/validate_federal_register.py
+```
+
+The first command downloads the API response and records the request metadata. The second creates the clean table and chart without changing the raw response. The third checks the saved data and fetches five official document pages. Use `--local-only` with the validator to check tables without a network request. Rerunning collection replaces that agency/year snapshot and records the new collection time; Git history preserves earlier committed versions.
+
+### Rerun with another agency - completed
+
+The script was also run for the **Department of Labor, 2025**, on **October 14, 2026 at 10:56 PM EDT**. It returned **100 of 116 matching documents**, with **0 missing abstracts**. Its raw JSON, metadata, clean CSV, chart, monthly CSV, and local validation report are saved under the same naming pattern with `labor-department`. This is a separate demonstration; it is not mixed into the EPA collection.
+
+```bash
+python3 scripts/collect_federal_register.py --agency labor-department --year 2025
+python3 scripts/make_federal_register_table.py --agency labor-department --year 2025
+python3 scripts/validate_federal_register.py --agency labor-department --year 2025 --local-only
+```
+
+Both collection and cleaning accept `--agency` and `--year`; pass the same values to both. The default remains EPA and 2025.
+
+### 2. Providence homelessness project data
+
+**Source:** City of Providence, [2025-2029 Consolidated Plan](https://www.providenceri.gov/wp-content/uploads/2025/10/2025-2029-Consolidated-Plan.pdf), section **NA-40 Homeless Needs Assessment**, introductory narrative on **printed page 87 / PDF page 87**.
+
+**Collection route:** Direct download of the public government PDF, followed by manual transcription of five selected narrative measures into a CSV. A downloadable report was available, so no website scraper was needed.
+
+**Downloaded:** October 14, 2026 at 10:53 PM EDT (2026-10-15T02:53:21.140457+00:00 UTC). The report was published in 2025; the narrative identifies its counts as **2024 PIT data**. Extraction and source verification dates are in `data/providence_extraction_metadata.json`.
+
+| Geography | Measure reported in the narrative | People |
+| --- | --- | ---: |
+| Providence | Individuals counted in emergency shelter | 267 |
+| Providence | Individuals counted as unsheltered | 141 |
+| Providence | Individuals in families counted | 283 |
+| Providence | Individuals from families counted as unsheltered | 7 |
+| Rhode Island statewide | Individuals experiencing homelessness, as reported in the plan | 2,442 |
+
+These are **five aggregate measures, not five person-level observations**. The final row is a statewide contextual figure and must never be labeled as a Providence city count. The figures above are transcribed as reported, not independently reconciled with the original CoC PIT dataset.
+
+| File | Contents |
+| --- | --- |
+| [Official Providence PDF](https://www.providenceri.gov/wp-content/uploads/2025/10/2025-2029-Consolidated-Plan.pdf) | Original report, approximately 7.9 MB; download using the script below |
+| `data/providence_pdf_download_metadata.json` | Source URL, download timestamp, and file size |
+| `data/providence_pit_2024_extracted.csv` | Five narrative measures, with geography, year, units, and notes |
+| `data/providence_extraction_metadata.json` | Extraction method, page, verification, downloaded-file fingerprint, and limitations |
+| `data/providence_page87_narrative.txt` | Text excerpt of the source narrative for checking the transcription |
+
+### Reproduce the Providence collection
+
+```bash
+python3 scripts/download_providence_report.py
+```
+
+Alternatively, open the official PDF link above, download it, and save it as `data/providence_2025_2029_consolidated_plan.pdf`. Open PDF page 87, read the introductory narrative, and transcribe the five rows shown above into the CSV with their year, geography, measure, value, unit, source document, source page, extraction method, and notes. The CSV is a manual extraction; the download script does not regenerate it.
+
+**Why this source:** It is an official city planning document with explicitly labeled Providence counts and relevant local policy context. The full report is available through the official download link and saved download script so later work can examine housing conditions, service capacity, and the report's methodology. The 7.9 MB PDF was downloaded and checked during collection; its upload exceeded the available transfer route, so it is linked rather than committed. The extracted CSV is committed here.
+
+**Limitations and next steps:**
+
+- The report's adjoining Homeless Needs Assessment table uses different figures and groupings. This extraction uses only the introductory narrative; those table values are not combined with it.
+- The relationship between the narrative's individual counts and its separately reported family counts is not explicit. Do not sum the rows or infer a denominator for percentages. The report also warns that HMIS categories may overlap.
+- A PIT count is a one-night snapshot. This file alone cannot show whether homelessness increased, estimate associations with rents or services, or establish causation.
+- Before analysis, reconcile the narrative counts with the original 2024 CoC PIT source and seek comparable city observations across years, housing-cost measures, shelter capacity, and supportive-housing indicators.
+
+### AI assistance
+
+ChatGPT assisted with the collection scripts, data formatting, source checks, charts, and documentation. The original API responses are saved for inspection, and the government PDF is linked with download instructions. The provenance records and validation report distinguish downloaded data, manual extraction, and unresolved limitations.
+
+### Existing exploratory code
+
+The earlier HUD Federal Register script remains in `checkpoint2/collect_hud_2025.py`. The completed 100-document class collection documented above is the EPA dataset in `data/`; the two datasets should not be combined.

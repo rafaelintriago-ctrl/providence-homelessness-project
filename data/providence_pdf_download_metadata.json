@@ -1,0 +1,14 @@
+{
+  "source": "City of Providence 2025-2029 Consolidated Plan",
+  "source_url": "https://www.providenceri.gov/wp-content/uploads/2025/10/2025-2029-Consolidated-Plan.pdf",
+  "collected_at_utc": "2026-10-15T02:53:21.140457+00:00",
+  "download_method": "HTTP GET of official government PDF",
+  "filename": "providence_2025_2029_consolidated_plan.pdf",
+  "bytes": 7906628,
+  "data_year": 2024,
+  "relevant_section": "NA-40 Homeless Needs Assessment; printed page 87 / PDF page 87",
+  "downloaded_file_git_blob_sha1": "dfea280189be8670a8193177499e4fd49480081e",
+  "fingerprint_method": "SHA-1 of the bytes 'blob ' + decimal file size + NUL + original file bytes (Git blob format).",
+  "repository_storage": "PDF upload was interrupted; the source is linked externally and can be reproduced with scripts/download_providence_report.py.",
+  "geographic_caution": "Providence-specific counts and statewide counts are not interchangeable."
+}

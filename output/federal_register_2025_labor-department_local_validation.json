@@ -1,0 +1,21 @@
+{
+  "collection": "federal_register_2025_labor-department",
+  "validated_on_utc": "2026-10-15",
+  "report_format": "Summary of completed checks from the collection session.",
+  "record_count": 100,
+  "raw_git_blob_sha1": "f6f0bdc1ac474f20fcad16181be2225a4077261b",
+  "missing_abstract_document_numbers": [],
+  "local_checks": {
+    "between_1_and_100_records": true,
+    "clean_row_count_matches_raw": true,
+    "unique_document_numbers": true,
+    "all_dates_in_requested_year": true,
+    "all_types_are_rules_or_proposed_rules": true,
+    "all_records_include_requested_agency": true,
+    "newest_first": true,
+    "monthly_counts_sum_to_total": true,
+    "clean_values_preserve_raw_fields": true,
+    "raw_bytes_unchanged": true
+  },
+  "all_checks_passed": true
+}

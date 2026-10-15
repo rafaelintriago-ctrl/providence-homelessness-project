@@ -1,0 +1,85 @@
+{
+  "collection": "federal_register_2025_environmental-protection-agency",
+  "validated_on_utc": "2026-10-15",
+  "report_format": "Summary of completed checks from the collection session.",
+  "record_count": 100,
+  "raw_git_blob_sha1": "593c0ed51d4c3efadcfe4f2a7cf30ed76137298c",
+  "missing_abstract_document_numbers": [
+    "2025-24084",
+    "C1-2025-22565"
+  ],
+  "local_checks": {
+    "between_1_and_100_records": true,
+    "clean_row_count_matches_raw": true,
+    "unique_document_numbers": true,
+    "all_dates_in_requested_year": true,
+    "all_types_are_rules_or_proposed_rules": true,
+    "all_records_include_requested_agency": true,
+    "newest_first": true,
+    "monthly_counts_sum_to_total": true,
+    "clean_values_preserve_raw_fields": true,
+    "raw_bytes_unchanged": true,
+    "five_official_pages_match": true
+  },
+  "document_page_checks": [
+    {
+      "sample_row_1_based": 1,
+      "document_number": "2025-24134",
+      "title": "No-Migration Variance From Land Disposal Restrictions for Clean Harbors Grassy Mountain, Utah",
+      "publication_date": "2025-12-31",
+      "url": "https://www.federalregister.gov/documents/2025/12/31/2025-24134/no-migration-variance-from-land-disposal-restrictions-for-clean-harbors-grassy-mountain-utah",
+      "title_matches": true,
+      "publication_date_matches": true,
+      "abstract_matches_summary": true,
+      "printed_page_marker_removed_for_comparison": false
+    },
+    {
+      "sample_row_1_based": 26,
+      "document_number": "2025-22519",
+      "title": "Pesticide Tolerances; Implementing Registration Review Decisions for Certain Pesticides; Atrazine, et al.",
+      "publication_date": "2025-12-11",
+      "url": "https://www.federalregister.gov/documents/2025/12/11/2025-22519/pesticide-tolerances-implementing-registration-review-decisions-for-certain-pesticides-atrazine-et",
+      "title_matches": true,
+      "publication_date_matches": true,
+      "abstract_matches_summary": true,
+      "printed_page_marker_removed_for_comparison": false
+    },
+    {
+      "sample_row_1_based": 51,
+      "document_number": "2025-20495",
+      "title": "Air Plan Approval; Michigan; Infrastructure SIP Requirements for the 2015 Ozone NAAQS; Michigan State Board Requirements",
+      "publication_date": "2025-11-20",
+      "url": "https://www.federalregister.gov/documents/2025/11/20/2025-20495/air-plan-approval-michigan-infrastructure-sip-requirements-for-the-2015-ozone-naaqs-michigan-state",
+      "title_matches": true,
+      "publication_date_matches": true,
+      "abstract_matches_summary": true,
+      "printed_page_marker_removed_for_comparison": true
+    },
+    {
+      "sample_row_1_based": 75,
+      "document_number": "2025-20203",
+      "title": "Air Plan Approval; Montana: Infrastructure Requirements for the 2015 Ozone National Ambient Air Quality Standards",
+      "publication_date": "2025-11-18",
+      "url": "https://www.federalregister.gov/documents/2025/11/18/2025-20203/air-plan-approval-montana-infrastructure-requirements-for-the-2015-ozone-national-ambient-air",
+      "title_matches": true,
+      "publication_date_matches": true,
+      "abstract_matches_summary": true,
+      "printed_page_marker_removed_for_comparison": false
+    },
+    {
+      "sample_row_1_based": 100,
+      "document_number": "2025-19895",
+      "title": "Phasedown of Hydrofluorocarbons: Reconsideration of Certain Regulatory Requirements Promulgated Under the Technology Transitions Provisions of the American Innovation and Manufacturing Act of 2020; Extension of Comment Period",
+      "publication_date": "2025-11-14",
+      "url": "https://www.federalregister.gov/documents/2025/11/14/2025-19895/phasedown-of-hydrofluorocarbons-reconsideration-of-certain-regulatory-requirements-promulgated-under",
+      "title_matches": true,
+      "publication_date_matches": true,
+      "abstract_matches_summary": true,
+      "printed_page_marker_removed_for_comparison": false
+    }
+  ],
+  "comparison_method": "Official HTML title metadata, displayed Publication Date, and SUMMARY text; whitespace and typographic punctuation normalized and inline printed-page navigation labels removed.",
+  "source_page_snapshots_saved_in_repository": false,
+  "reproduction": "Run python3 scripts/validate_federal_register.py to download the pages and recreate a detailed validation report with exact timestamps and SHA-256 hashes.",
+  "all_checks_passed": true
+}

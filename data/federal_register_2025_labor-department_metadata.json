@@ -1,0 +1,37 @@
+{
+  "source": "Federal Register API",
+  "documentation": "https://www.federalregister.gov/developers/documentation/api/v1",
+  "request_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=labor-department&conditions%5Bpublication_date%5D%5Byear%5D=2025&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&per_page=100&order=newest",
+  "parameters": [
+    [
+      "conditions[agencies][]",
+      "labor-department"
+    ],
+    [
+      "conditions[publication_date][year]",
+      "2025"
+    ],
+    [
+      "conditions[type][]",
+      "RULE"
+    ],
+    [
+      "conditions[type][]",
+      "PRORULE"
+    ],
+    [
+      "per_page",
+      "100"
+    ],
+    [
+      "order",
+      "newest"
+    ]
+  ],
+  "collected_at_utc": "2026-10-15T02:56:05.632948+00:00",
+  "records_returned": 100,
+  "total_matching_documents_reported_by_API": 116,
+  "sort_order": "newest first (order=newest)",
+  "sampling_note": "First 100 results in descending publication order; not every document from the year.",
+  "missing_abstracts": 0
+}

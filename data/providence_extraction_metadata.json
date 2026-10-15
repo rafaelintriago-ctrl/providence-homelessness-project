@@ -1,0 +1,24 @@
+{
+  "source": "City of Providence, 2025-2029 Consolidated Plan",
+  "url": "https://www.providenceri.gov/wp-content/uploads/2025/10/2025-2029-Consolidated-Plan.pdf",
+  "relevant_section": "NA-40 Homeless Needs Assessment introductory narrative",
+  "printed_page": 87,
+  "source_pdf_page": 87,
+  "original_data_year": 2024,
+  "extracted_on": "2026-10-14",
+  "verified_on_utc": "2026-10-15",
+  "extracted_rows": 5,
+  "extraction_method": "Manual transcription of selected narrative measures from the official report.",
+  "verification_method": "All five values and geographic labels were compared with extracted text and a rendered image of PDF page 87.",
+  "downloaded_pdf_git_blob_sha1": "dfea280189be8670a8193177499e4fd49480081e",
+  "source_excerpt": "data/providence_page87_narrative.txt",
+  "source_pdf": "Download from the official URL using scripts/download_providence_report.py; the PDF is linked rather than committed.",
+  "limitations": [
+    "The 2024 PIT snapshot alone cannot establish a trend, association, or cause.",
+    "The 2442-person number is statewide, not a Providence count.",
+    "The relationship between the separately reported individual and family counts is not explicit; do not sum the measures or infer percentage denominators.",
+    "HMIS categories can overlap.",
+    "The adjoining table uses different figures and groupings; this CSV transcribes only the introductory narrative.",
+    "These figures are reported values and have not been independently reconciled with the original CoC PIT dataset."
+  ]
+}
