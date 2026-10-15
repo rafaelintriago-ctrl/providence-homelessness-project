@@ -86,7 +86,7 @@ The first command downloads the API response and records the request metadata. T
 
 ### Rerun with another agency - completed
 
-The script was also run for the **Department of Labor, 2025**, on **October 14, 2026 at 10:56 PM EDT**. It returned **100 of 116 matching documents**, with **0 missing abstracts**. Its raw JSON, metadata, clean CSV, chart, monthly CSV, and local validation report are saved under the same naming pattern with `labor-department`. This is a separate demonstration; it is not mixed into the EPA collection.
+The script was also run for the **Department of Labor, 2025**, on **October 14, 2026 at 10:56 PM EDT**. It returned **100 of 116 matching documents**, with **0 missing abstracts**. Its raw JSON, metadata, clean CSV, chart, monthly CSV, and validation reports are saved under the same naming pattern with `labor-department`. The October 15 independent audit also compared five Labor documents with their official pages; all five passed. This is a separate demonstration; it is not mixed into the EPA collection.
 
 ```bash
 python3 scripts/collect_federal_register.py --agency labor-department --year 2025
@@ -94,7 +94,9 @@ python3 scripts/make_federal_register_table.py --agency labor-department --year 
 python3 scripts/validate_federal_register.py --agency labor-department --year 2025 --local-only
 ```
 
-Both collection and cleaning accept `--agency` and `--year`; pass the same values to both. The default remains EPA and 2025.
+Both collection and cleaning accept `--agency` and `--year`; pass the same values to both. The default remains EPA and 2025. To repeat the Labor web-page checks, omit `--local-only` from its validation command.
+
+**Week 5 coding:** The [Labor clean CSV](data/federal_register_2025_labor-department_clean.csv) supplies **100 nonempty abstracts** if the coding exercise needs an abstract for every row. The EPA collection retains its two genuine missing abstracts as documented above.
 
 ### 2. Providence homelessness project data
 
@@ -138,6 +140,14 @@ Alternatively, open the official PDF link above, download it, and save it as `da
 - The relationship between the narrative's individual counts and its separately reported family counts is not explicit. Do not sum the rows or infer a denominator for percentages. The report also warns that HMIS categories may overlap.
 - A PIT count is a one-night snapshot. This file alone cannot show whether homelessness increased, estimate associations with rents or services, or establish causation.
 - Before analysis, reconcile the narrative counts with the original 2024 CoC PIT source and seek comparable city observations across years, housing-cost measures, shelter capacity, and supportive-housing indicators.
+
+### Two-agent source comparison and independent verification
+
+On October 15, 2026, one agent assessed the Providence report and another assessed Census ACS for the [two-source comparison](output/project_source_comparison.md). Both used the same questions about collection method, fields, years, places, access limits and missing information. The coordinating agent opened the official documentation and compared their reports.
+
+**Source choice:** Retain the Providence report for the initial project collection because its download is reproducible and it explicitly identifies local homelessness measures. ACS is a complementary future source for housing and income factors. The ACS metadata and coverage were checked, but its data endpoint required an API key; no Census data collection is claimed.
+
+Separately, the agents independently tested both submitted collections using the current GitHub files. Fresh Federal Register API responses matched the saved raw bytes, both clean/monthly tables reproduced, ten official document-page comparisons passed, and all five Providence values matched a fresh PDF download. The [dated checkpoint audit](output/checkpoint2_audit_2026-10-15.md) maps each submission requirement to its evidence and records remaining research limitations.
 
 ### AI assistance
 

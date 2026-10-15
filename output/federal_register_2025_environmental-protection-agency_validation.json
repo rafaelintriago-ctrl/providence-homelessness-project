@@ -1,9 +1,8 @@
 {
   "collection": "federal_register_2025_environmental-protection-agency",
-  "validated_on_utc": "2026-10-15",
-  "report_format": "Summary of completed checks from the collection session.",
+  "validated_at_utc": "2026-10-15T10:06:24.414776+00:00",
   "record_count": 100,
-  "raw_git_blob_sha1": "593c0ed51d4c3efadcfe4f2a7cf30ed76137298c",
+  "raw_sha256": "fc486765c2e9fecc5702c812a1cad24d7989762d7aca20aca2a586f1bcb67c1f",
   "missing_abstract_document_numbers": [
     "2025-24084",
     "C1-2025-22565"
@@ -18,9 +17,11 @@
     "newest_first": true,
     "monthly_counts_sum_to_total": true,
     "clean_values_preserve_raw_fields": true,
-    "raw_bytes_unchanged": true,
-    "five_official_pages_match": true
+    "five_official_pages_match": true,
+    "raw_bytes_unchanged": true
   },
+  "spot_check_selection": "Five rows spaced across the saved sample, including the first and last.",
+  "comparison_method": "Official HTML title metadata, displayed Publication Date, and SUMMARY text; normalize whitespace and typographic quote/dash differences and remove inline printed-page navigation labels.",
   "document_page_checks": [
     {
       "sample_row_1_based": 1,
@@ -28,10 +29,18 @@
       "title": "No-Migration Variance From Land Disposal Restrictions for Clean Harbors Grassy Mountain, Utah",
       "publication_date": "2025-12-31",
       "url": "https://www.federalregister.gov/documents/2025/12/31/2025-24134/no-migration-variance-from-land-disposal-restrictions-for-clean-harbors-grassy-mountain-utah",
+      "resolved_url": "https://www.federalregister.gov/documents/2025/12/31/2025-24134/no-migration-variance-from-land-disposal-restrictions-for-clean-harbors-grassy-mountain-utah",
+      "http_status": 200,
+      "checked_at_utc": "2026-10-15T10:06:29.046043+00:00",
       "title_matches": true,
       "publication_date_matches": true,
       "abstract_matches_summary": true,
-      "printed_page_marker_removed_for_comparison": false
+      "printed_page_marker_removed_for_comparison": false,
+      "page_title": "No-Migration Variance From Land Disposal Restrictions for Clean Harbors Grassy Mountain, Utah",
+      "page_publication_date": "2025-12-31",
+      "page_summary": "The U.S. Environmental Protection Agency (EPA) is proposing to grant, with conditions, no-migration variances for four categories/groups of wastes, containing up to 250 temporary disposal units (“put piles”) at any one time, from the Resource Conservation and Recovery Act (RCRA) Land Disposal Restrictions (LDR) standards at Clean Harbors' Grassy Mountain (Clean Harbors) commercial treatment, storage and disposal facility (TSDF) in Tooele County, UT. These variances will allow Clean Harbors to temporarily store treated hazardous wastes that are awaiting LDR compliance verification in put piles within their Subtitle C (hazardous waste) landfill. The petitioner demonstrated, to a reasonable degree of certainty, that there will be no migration of hazardous constituents from the disposal units for as long as the wastes remain hazardous. Additionally, once LDR compliance is verified, the put piles will be disposed within the onsite RCRA hazardous waste Landfill area and will be subject to the conditions set out in the Compliance Monitoring Plan section of this document.",
+      "saved_page": "data/validation_pages/federal_register_2025_environmental-protection-agency/2025-24134.html",
+      "saved_page_sha256": "93d71ce3c37f5f7a7721d56b46d066468d3f7ae5da48d263686a7a804cfc1134"
     },
     {
       "sample_row_1_based": 26,
@@ -39,10 +48,18 @@
       "title": "Pesticide Tolerances; Implementing Registration Review Decisions for Certain Pesticides; Atrazine, et al.",
       "publication_date": "2025-12-11",
       "url": "https://www.federalregister.gov/documents/2025/12/11/2025-22519/pesticide-tolerances-implementing-registration-review-decisions-for-certain-pesticides-atrazine-et",
+      "resolved_url": "https://www.federalregister.gov/documents/2025/12/11/2025-22519/pesticide-tolerances-implementing-registration-review-decisions-for-certain-pesticides-atrazine-et",
+      "http_status": 200,
+      "checked_at_utc": "2026-10-15T10:06:28.997968+00:00",
       "title_matches": true,
       "publication_date_matches": true,
       "abstract_matches_summary": true,
-      "printed_page_marker_removed_for_comparison": false
+      "printed_page_marker_removed_for_comparison": false,
+      "page_title": "Pesticide Tolerances; Implementing Registration Review Decisions for Certain Pesticides; Atrazine, et al.",
+      "page_publication_date": "2025-12-11",
+      "page_summary": "The Environmental Protection Agency (EPA or Agency) is proposing to implement several tolerance actions under the Federal Food, Drug, and Cosmetic Act (FFDCA) that the Agency determined were necessary or appropriate during the registration review conducted under the Federal Insecticide, Fungicide, and Rodenticide Act (FIFRA). During registration review, EPA reviews all aspects of a pesticide case, including existing tolerances, to ensure that the pesticide continues to meet the standard for registration under FIFRA. The pesticide tolerances and active ingredients addressed in this rulemaking are identified and discussed in detail in Unit III. of this document.",
+      "saved_page": "data/validation_pages/federal_register_2025_environmental-protection-agency/2025-22519.html",
+      "saved_page_sha256": "a033bfb1f376daf455457cea3415244d8f0e58bd1cd20d1ada69b3dd3c9483fe"
     },
     {
       "sample_row_1_based": 51,
@@ -50,10 +67,18 @@
       "title": "Air Plan Approval; Michigan; Infrastructure SIP Requirements for the 2015 Ozone NAAQS; Michigan State Board Requirements",
       "publication_date": "2025-11-20",
       "url": "https://www.federalregister.gov/documents/2025/11/20/2025-20495/air-plan-approval-michigan-infrastructure-sip-requirements-for-the-2015-ozone-naaqs-michigan-state",
+      "resolved_url": "https://www.federalregister.gov/documents/2025/11/20/2025-20495/air-plan-approval-michigan-infrastructure-sip-requirements-for-the-2015-ozone-naaqs-michigan-state",
+      "http_status": 200,
+      "checked_at_utc": "2026-10-15T10:06:29.394834+00:00",
       "title_matches": true,
       "publication_date_matches": true,
       "abstract_matches_summary": true,
-      "printed_page_marker_removed_for_comparison": true
+      "printed_page_marker_removed_for_comparison": true,
+      "page_title": "Air Plan Approval; Michigan; Infrastructure SIP Requirements for the 2015 Ozone NAAQS; Michigan State Board Requirements",
+      "page_publication_date": "2025-11-20",
+      "page_summary": "The Environmental Protection Agency (EPA) is approving an element of a State Implementation Plan (SIP) submission from Michigan regarding the infrastructure requirements of section ( printed page 52239) 110 of the Clean Air Act (CAA) for the 2015 ozone National Ambient Air Quality Standards (NAAQS). The infrastructure requirements ensure that the structural components of each State's air quality management program are adequate to meet CAA requirements. This action pertains to CAA section 110(a)(2)(E)(ii).",
+      "saved_page": "data/validation_pages/federal_register_2025_environmental-protection-agency/2025-20495.html",
+      "saved_page_sha256": "17c601c31c7f8964807d7c3cbfd44c7d1a2b7126b9895987afd25083bae1b2b5"
     },
     {
       "sample_row_1_based": 75,
@@ -61,10 +86,18 @@
       "title": "Air Plan Approval; Montana: Infrastructure Requirements for the 2015 Ozone National Ambient Air Quality Standards",
       "publication_date": "2025-11-18",
       "url": "https://www.federalregister.gov/documents/2025/11/18/2025-20203/air-plan-approval-montana-infrastructure-requirements-for-the-2015-ozone-national-ambient-air",
+      "resolved_url": "https://www.federalregister.gov/documents/2025/11/18/2025-20203/air-plan-approval-montana-infrastructure-requirements-for-the-2015-ozone-national-ambient-air",
+      "http_status": 200,
+      "checked_at_utc": "2026-10-15T10:06:29.014398+00:00",
       "title_matches": true,
       "publication_date_matches": true,
       "abstract_matches_summary": true,
-      "printed_page_marker_removed_for_comparison": false
+      "printed_page_marker_removed_for_comparison": false,
+      "page_title": "Air Plan Approval; Montana: Infrastructure Requirements for the 2015 Ozone National Ambient Air Quality Standards",
+      "page_publication_date": "2025-11-18",
+      "page_summary": "The Environmental Protection Agency (EPA) is approving elements of a state implementation plan (SIP) submission from Montana regarding the infrastructure requirements of the Clean Air Act (CAA) for the 2015 8-hour ozone National Ambient Air Quality Standards (NAAQS). The infrastructure requirements are designed to ensure that the structural components of each state's air quality management program are adequate to meet the state's responsibilities under the CAA. Additionally, EPA is finalizing approval of Montana's request to update their SIP to incorporate the most recent version of EPA's “Guidelines on Air Quality Models.” EPA is taking this action pursuant to the CAA.",
+      "saved_page": "data/validation_pages/federal_register_2025_environmental-protection-agency/2025-20203.html",
+      "saved_page_sha256": "4af791c69f73e7dfbff20954e977b3c4d72703179fe53089046f525d17d72d4c"
     },
     {
       "sample_row_1_based": 100,
@@ -72,14 +105,19 @@
       "title": "Phasedown of Hydrofluorocarbons: Reconsideration of Certain Regulatory Requirements Promulgated Under the Technology Transitions Provisions of the American Innovation and Manufacturing Act of 2020; Extension of Comment Period",
       "publication_date": "2025-11-14",
       "url": "https://www.federalregister.gov/documents/2025/11/14/2025-19895/phasedown-of-hydrofluorocarbons-reconsideration-of-certain-regulatory-requirements-promulgated-under",
+      "resolved_url": "https://www.federalregister.gov/documents/2025/11/14/2025-19895/phasedown-of-hydrofluorocarbons-reconsideration-of-certain-regulatory-requirements-promulgated-under",
+      "http_status": 200,
+      "checked_at_utc": "2026-10-15T10:06:28.968697+00:00",
       "title_matches": true,
       "publication_date_matches": true,
       "abstract_matches_summary": true,
-      "printed_page_marker_removed_for_comparison": false
+      "printed_page_marker_removed_for_comparison": false,
+      "page_title": "Phasedown of Hydrofluorocarbons: Reconsideration of Certain Regulatory Requirements Promulgated Under the Technology Transitions Provisions of the American Innovation and Manufacturing Act of 2020; Extension of Comment Period",
+      "page_publication_date": "2025-11-14",
+      "page_summary": "On October 3, 2025, the Environmental Protection Agency (EPA) published a proposed rule titled “Phasedown of Hydrofluorocarbons: Reconsideration of Certain Regulatory Requirements Promulgated Under the Technology Transitions Provisions of the American Innovation and Manufacturing Act of 2020.” The EPA is extending the comment period for this proposed rule.",
+      "saved_page": "data/validation_pages/federal_register_2025_environmental-protection-agency/2025-19895.html",
+      "saved_page_sha256": "d5d341711aba293e20a482acef2403c6dfaf04ecf4efce34f1c70c4d633308ac"
     }
   ],
-  "comparison_method": "Official HTML title metadata, displayed Publication Date, and SUMMARY text; whitespace and typographic punctuation normalized and inline printed-page navigation labels removed.",
-  "source_page_snapshots_saved_in_repository": false,
-  "reproduction": "Run python3 scripts/validate_federal_register.py to download the pages and recreate a detailed validation report with exact timestamps and SHA-256 hashes.",
   "all_checks_passed": true
 }
