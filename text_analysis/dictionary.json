@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "positive_class": 1,
+  "input": "title + newline + abstract",
+  "normalization": "Unicode NFKC, lowercase, replace hyphens/dashes with spaces, collapse whitespace",
+  "decision": "1 if any pattern matches; otherwise 0. Patterns are fixed before sampling and manual coding.",
+  "patterns": [
+    {"name": "rental_assistance", "regex": "\\brental assistance\\b"},
+    {"name": "rent_subsidy", "regex": "\\b(?:rent|rental) subsid(?:y|ies)\\b"},
+    {"name": "rent_supplement", "regex": "\\brent supplements?\\b"},
+    {"name": "housing_voucher", "regex": "\\bhousing (?:choice )?vouchers?\\b"},
+    {"name": "section_8", "regex": "\\bsection (?:8|eight)\\b"},
+    {"name": "public_housing", "regex": "\\bpublic (?:and indian )?housing\\b"},
+    {"name": "housing_assistance_payments", "regex": "\\bhousing assistance payments?\\b"},
+    {"name": "project_based_voucher", "regex": "\\bproject based vouchers?\\b"},
+    {"name": "assisted_rental_housing", "regex": "\\b(?:subsidized|subsidised|assisted|income based) rental (?:housing|units?|properties|apartments?)\\b"},
+    {"name": "section_202_811", "regex": "\\bsection (?:202|811)\\b"}
+  ]
+}
