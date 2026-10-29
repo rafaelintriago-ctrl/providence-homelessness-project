@@ -1,0 +1,21 @@
+sample_order,document_number,reference_code,rationale,uncertainty_note
+1,2025-18563,0,"The title names Jobs Plus, but neither title nor abstract explicitly identifies rental assistance or public housing.","Program context may exist outside the supplied text; the codebook excludes that inference."
+2,2025-16948,0,"The abstract discusses recipient reporting across three unnamed HUD grant programs; it does not identify rental assistance or public housing.",
+3,2025-09812,0,"The title names HOME Investment Partnerships, but the supplied abstract is a generic information-collection notice with no rental-support reference.","A broad housing-program name does not establish the rental component in this text."
+4,2025-22959,0,"The title and abstract discuss a survey of new multifamily units; multifamily housing alone is not rental assistance or publicly assisted rental housing.",
+5,2025-13603,0,"Multifamily insurance benefits and a generic collection notice do not explicitly identify rental subsidies or public housing.",
+6,2025-17254,0,"The text discusses FHA-insured mortgage and loan debenture rates; it does not identify rental assistance or a qualifying rental program.",
+7,2025-10762,0,"The text describes termination of mortgagees' Direct Endorsement approval, not rental assistance or public housing.",
+8,2025-08135,0,"The text concerns a Ginnie Mae mortgage-servicing records system; no qualifying rental-support reference appears.",
+9,2025-16086,0,"The title names the Housing Trust Fund, but the abstract is generic and neither field explicitly identifies rental assistance or subsidized rental housing.","A program-name lookup could reveal further context, but external information is excluded by the coding rule."
+10,2025-03248,0,"The grant drawdown and payment-system notice does not name a qualifying rental program or describe rental assistance.",
+11,2025-10544,0,"Mortgage-backed securities and a generic collection notice do not explicitly identify rental assistance or public housing.",
+12,2025-10301,0,"The title identifies single-family mortgage insurance; there is no explicit qualifying rental-support reference.",
+13,2025-05793,0,"The title identifies Community Development Block Grants; generic community development without an explicit rental component is excluded.",
+14,2025-09884,1,"The title explicitly names Rental Assistance Demonstration (RAD), a qualifying program under the codebook.",
+15,2025-17836,0,"The title concerns HUD material and testimony in private litigation; the abstract contains no qualifying rental-support reference.",
+16,2025-05332,0,"The text announces a list of regulatory waivers but does not identify the affected programs or rental assistance.","Some underlying waivers could concern rental programs; the title and abstract do not say so."
+17,2025-10299,0,"The title refers to stepped and tiered rent, but it does not explicitly identify assistance, subsidies, public housing, or a program designated in the codebook; the abstract is generic.","Borderline case: the rent demonstration may warrant full-text review in the policy project, but rental support is not established by the supplied text."
+18,2025-14527,0,"The abstract describes the sale of reverse-mortgage loans secured by vacant single-family properties; no qualifying rental-support reference appears.",
+19,2025-20783,0,"The title identifies a homeownership program; homeownership without an explicit rental component is excluded.",
+20,2025-03758,1,"The abstract explicitly names Public Housing Capital Fund, Section 202, Section 811, and Section 8 Project Based Vouchers; any qualifying mention is sufficient.",

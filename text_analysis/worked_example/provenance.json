@@ -1,0 +1,19 @@
+{
+  "reference_labels_saved_at_utc": "2026-10-29T10:26:37.170350+00:00",
+  "reference_coder": "ChatGPT assistant in the preparation session; not the student",
+  "reference_label_type": "AI-assisted reference coding; not manual human coding",
+  "coding_inputs": "Title and abstract together, using the existing codebook; no full-text lookups",
+  "reference_coder_had_access_to_dictionary": true,
+  "independently_blinded": false,
+  "dictionary_results_seen_before_reference_labels": false,
+  "separate_model_api_called": false,
+  "user_prior_expectation_supplied": false,
+  "analytic_expectation_before_dictionary_run": "A fixed phrase dictionary should perform well on explicit program names. Boilerplate information-collection abstracts may omit relevant policy context, so agreement on this narrow mention variable would not establish broader policy understanding. Close agreement is plausible because the reference coder had access to the same codebook and dictionary.",
+  "expectation_attribution": "Expectation of the assistant preparing this worked example; not an asserted prior belief of the student",
+  "input_sha256": {
+    "sample_20.csv": "01925067e805cc90e98d6dc35f6050aedaca553078f86304f7cd378c01cf18d0",
+    "codebook.md": "9584b32556288a4695a540f48a778dbd4489ba8596c59165532f454886469ecc",
+    "dictionary.json": "96176c340471ac56c51a3c7a235e0d48a68695bd0eef4072eafd63f70690bf09",
+    "worked_example/reference_codes.csv": "6001f86a22130985ca2184b32ad264028e992d3a25be8251b882180d9b991ab2"
+  }
+}

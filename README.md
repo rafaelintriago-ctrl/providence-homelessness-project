@@ -152,3 +152,8 @@ Separately, the agents independently tested both submitted collections using the
 ### Existing exploratory code
 
 The earlier HUD Federal Register script remains in `checkpoint2/collect_hud_2025.py`. The completed 100-document class collection documented above is the EPA dataset in `data/`; the two datasets should not be combined.
+
+## Text analysis exercise
+
+The [HUD text-analysis exercise](text_analysis/README.md) contains a reproducible random sample of 20 documents, a rental-support codebook, a manual reading packet, and a dictionary-based evaluation script. A [worked comparison and results](text_analysis/worked_example/report.md) and [Canvas discussion draft](text_analysis/worked_example/canvas_discussion.md) are available. **The worked example uses AI-assisted reference labels; independent manual-first validation remains outstanding.** The original manual sheet and personal prior-reflection file remain blank.
+
