@@ -155,5 +155,5 @@ The earlier HUD Federal Register script remains in `checkpoint2/collect_hud_2025
 
 ## Text analysis exercise
 
-The [HUD text-analysis exercise](text_analysis/README.md) contains a new reproducible random sample of 20 documents, a rental-support codebook, a manual reading packet, and a dictionary-based evaluation script. **Status: awaiting manual coding and prior reflection; automated results and performance metrics have not been generated.** Start with the [20-document packet](text_analysis/manual_packet.md).
+The [HUD text-analysis exercise](text_analysis/README.md) contains a reproducible random sample of 20 documents, a rental-support codebook, a manual reading packet, and a dictionary-based evaluation script. A [worked comparison and results](text_analysis/worked_example/report.md) and [Canvas discussion draft](text_analysis/worked_example/canvas_discussion.md) are available. **The worked example uses AI-assisted reference labels; independent manual-first validation remains outstanding.** The original manual sheet and personal prior-reflection file remain blank.
 

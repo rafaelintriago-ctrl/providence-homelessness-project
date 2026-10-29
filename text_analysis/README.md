@@ -1,7 +1,9 @@
 # Text analysis exercise: rental support in HUD documents
 
-**Status: prepared for manual coding. Automated results and performance metrics
-have not been generated. This is not yet a completed submission.**
+**Status: a [worked comparison](worked_example/report.md) and
+[Canvas discussion draft](worked_example/canvas_discussion.md) are complete using
+AI-assisted reference labels. Independent manual-first validation remains
+outstanding; this is not a completed human-coding submission.**
 
 This exercise uses HUD Federal Register documents to identify references to
 rental assistance and publicly assisted rental housing. The texts could help
@@ -9,6 +11,11 @@ identify federal policy options for the Providence homelessness project; they
 are not observations of homelessness or evidence of policy effectiveness.
 
 ## Start here
+
+If you have already seen the worked example's predictions or labels, use a fresh,
+previously unseen sample for the manual-first assignment. The sequence below
+applies only before exposure to results. The worked example does not fill or
+replace the student's manual sheet or personal prior reflection.
 
 1. Read the [codebook](codebook.md). Record your prior expectation, the reason for
    it, and whether you originally planned to use AI in [reflection.json](reflection.json).

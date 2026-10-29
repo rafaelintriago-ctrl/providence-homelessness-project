@@ -1,0 +1,30 @@
+{
+  "n": 20,
+  "positive_class": 1,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "true_negatives": 18,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "true_positives": 2,
+  "confusion_matrix": [
+    [
+      18,
+      0
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "matrix_rows": "AI-assisted reference labels [0, 1]",
+  "matrix_columns": "Dictionary predictions [0, 1]",
+  "predicted_positive_count": 2,
+  "majority_class_accuracy": 0.9,
+  "undefined_policy": "Zero-denominator metrics are null in JSON and undefined in Markdown; they are never silently assigned zero.",
+  "reference_positive_count": 2,
+  "reference_standard": "AI-assisted reference coding, not independent human coding",
+  "interpretation": "Agreement with the supplied reference labels; not independently validated human accuracy or evidence of general policy understanding."
+}
