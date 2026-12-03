@@ -1,57 +1,252 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A map-led public policy proposal on persistent homelessness and behavioral health in Providence."><title>The Providence Project — Beyond Shelter</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3ynHDzAT5XnLMZ6Oo/J3p4pUO2kWQ=" crossorigin="">
-<style>
-:root{color-scheme:dark;--bg:#12171c;--panel:#1b2228;--line:#364047;--ink:#f1eee6;--muted:#a6b2b8;--coral:#f19a88;--amber:#e7bd77;--blue:#8cc7dd;--header:74px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}a{color:var(--coral);text-underline-offset:4px}button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}.top{height:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line);background:#12171c;gap:20px}.brand{font-size:12px;letter-spacing:.19em;font-weight:750;line-height:1.2;color:var(--ink);text-decoration:none}.brand span{display:block;color:var(--coral);font-size:10px;letter-spacing:.32em;margin-top:6px}.top nav{display:flex;gap:26px;align-items:center}.top nav a{color:var(--muted);text-decoration:none;font-size:12px;font-weight:600}.top nav a:hover{color:var(--ink)}.top .course{font-size:10px;color:var(--muted);letter-spacing:.1em;text-align:right}.experience{display:grid;grid-template-columns:minmax(310px,380px) 1fr;min-height:calc(100svh - var(--header));border-bottom:1px solid var(--line)}.story{padding:30px 28px 22px;display:flex;flex-direction:column;border-right:1px solid var(--line);max-height:calc(100svh - var(--header));overflow-y:auto;scrollbar-color:#53616a transparent}.kicker,.eyebrow{font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--coral);margin:0 0 12px}.story h1{font:400 clamp(2.7rem,4.2vw,4.2rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:0 0 18px}.story h1 em{font-weight:400;color:var(--coral)}.story .intro{font-size:13px;color:#c6cdd0;margin:0 0 22px;max-width:38ch}.tabs{display:flex;border-bottom:1px solid var(--line);gap:19px;margin-bottom:20px}.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 0;font-size:12px;color:var(--muted)}.tabs button[aria-selected=true]{border-color:var(--coral);color:var(--ink)}.metric{border-bottom:1px solid var(--line);padding:0 0 15px;margin-bottom:15px}.metric-num{font-size:60px;line-height:1;letter-spacing:-.08em;font-weight:400;font-variant-numeric:tabular-nums;color:var(--coral)}.metric-label{font-size:13px;color:#e0ded9;max-width:29ch;margin:7px 0}.metric-switch{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.metric-switch button{background:transparent;border:1px solid var(--line);padding:8px 7px;text-align:left;font-size:11px;color:var(--muted);min-height:42px}.metric-switch button[aria-pressed=true]{background:#2a2727;border-color:var(--coral);color:var(--ink)}.tiny{font-size:11px;line-height:1.5;color:var(--muted)}.story .bottom{margin-top:auto;padding-top:20px}.section-link{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:12px;color:var(--ink)}.map-wrap{position:relative;min-width:0;min-height:650px;background:#21282f;isolation:isolate}.map{position:absolute;inset:0;background:#263039;z-index:1}.leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.78) contrast(.9)}.leaflet-container{font-family:inherit}.leaflet-control-attribution{background:#151a20e8!important;color:#b7c2c9!important;font-size:9px!important}.leaflet-control-attribution a{color:#d1dce3!important}.leaflet-control-zoom a{background:#1b232c!important;color:var(--ink)!important;border-color:#3b4852!important}.map-top{position:absolute;top:22px;left:24px;right:24px;z-index:500;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;pointer-events:none}.map-head{pointer-events:auto;background:#151b21ed;border:1px solid var(--line);padding:14px 16px;max-width:460px;box-shadow:0 10px 35px #0003}.map-head .kicker{margin:0;color:#b4c1c7}.map-head h2{font:400 25px/1.1 Georgia,serif;margin:5px 0 12px}.filters{display:flex;flex-wrap:wrap;gap:6px}.filter{background:none;border:1px solid #45535b;padding:6px 8px;font-size:11px;color:var(--muted);white-space:nowrap}.filter[aria-pressed=true]{background:#333d45;color:var(--ink);border-color:#b7c2c9}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}.map-reset{pointer-events:auto;background:#151b21ed;border:1px solid var(--line);padding:10px 12px;font-size:12px}.map-bottom{position:absolute;z-index:500;bottom:28px;left:24px;right:24px;display:flex;align-items:end;justify-content:space-between;gap:14px;pointer-events:none}.map-note{pointer-events:auto;background:#151b21e8;border:1px solid var(--line);max-width:360px;padding:11px 13px;font-size:11px;color:var(--muted);line-height:1.5}.map-note strong{color:var(--ink)}.coordinates{color:#e0e2df;font:11px ui-monospace,monospace;letter-spacing:.06em;background:#151b21e8;padding:8px}.service-list{display:flex;flex-direction:column;gap:4px;margin:10px 0}.service-item{display:block;width:100%;background:transparent;text-align:left;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font-size:12px}.service-item span{display:block;font-size:11px;color:var(--muted);margin-top:2px}.service-item[aria-current=true]{color:var(--coral)}.service-detail{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.service-detail h3{font:400 22px Georgia,serif;margin:0 0 8px}.service-detail p{font-size:12px;margin:8px 0;color:var(--muted)}.service-detail a{font-size:12px}.pin{background:transparent;border:0;display:flex;align-items:center;justify-content:center}.pin i{display:block;width:30px;height:30px;border:1px solid var(--pin);border-radius:50%;box-shadow:0 0 0 6px color-mix(in srgb,var(--pin) 15%,transparent),0 0 16px color-mix(in srgb,var(--pin) 20%,transparent);background:color-mix(in srgb,var(--pin) 12%,#12171c);position:relative}.pin i:after{content:"";position:absolute;inset:10px;background:var(--pin);border-radius:50%}.pin:focus-visible{outline:2px solid white}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#1c252d;color:var(--ink)}.leaflet-popup-content{font:12px/1.5 system-ui}.leaflet-popup-content a{color:var(--coral)}.research{max-width:1080px;margin:auto;padding:55px 4vw 70px}.research-intro{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:30px;gap:20px}.research-intro h2{font:400 clamp(2rem,5vw,3.8rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0}.research-intro p{max-width:380px;color:var(--muted);font-size:13px;margin:0}.research section{scroll-margin-top:15px;padding:34px 0;border-bottom:1px solid var(--line)}.research h2{font:400 30px/1.2 Georgia,serif;margin:0 0 15px}.research h3{font-size:16px;margin:0 0 6px}.research p,.research li{color:#c7cdd0}.research .question{font:400 23px/1.5 Georgia,serif;border-left:2px solid var(--coral);padding:12px 20px;color:var(--ink);background:#192127}.research .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.research .panel{border:1px solid var(--line);padding:17px;background:#182027}.research .panel p{font-size:14px;margin:0}.research .panel .eyebrow{color:var(--coral);font-size:10px;margin:0 0 8px}.research .note{font-size:12px;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}caption{text-align:left;padding:10px 0;color:var(--muted)}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:11px;text-transform:uppercase;letter-spacing:.12em;background:#212930}.num{text-align:right;font-variant-numeric:tabular-nums}.policy-control{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.policy-control button{background:transparent;border:1px solid var(--line);padding:9px 13px;font-size:12px}.policy-control button[aria-pressed=true]{border-color:var(--coral);background:#302b2b}.policy-preview{padding:20px 22px;background:#1b242b;border-left:2px solid var(--coral)}.policy-preview h3{font:400 25px Georgia,serif}.policy-preview p{font-size:14px}.foot{border-top:1px solid var(--line);padding:22px 4vw;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:15px}.error{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--muted);z-index:2}.error[hidden],[hidden]{display:none!important}@media(max-width:780px){:root{--header:64px}.top{padding:0 16px}.top .course{display:none}.top nav{gap:12px}.top nav a{font-size:11px}.experience{grid-template-columns:1fr}.story{max-height:none;border-right:0;padding:24px 20px}.story h1{font-size:46px}.story .intro{max-width:50ch}.map-wrap{min-height:510px}.map-top{top:12px;left:12px;right:12px}.map-head{padding:10px;max-width:80%}.map-head h2{font-size:21px}.map-bottom{left:12px;right:12px;bottom:22px}.coordinates{display:none}.research{padding:40px 20px}.research-intro{display:block}.research-intro p{margin-top:10px}.research .grid{grid-template-columns:1fr}.foot{display:block}.story .bottom{padding-top:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.experience,.top nav,.policy-control{display:none}.research{padding:10px}body{background:white;color:black}.research p,.research li,.research .note{color:#333}.research .panel,.research .question,thead th,.policy-preview{background:white;color:black}a{color:#222}}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive Brown University public policy research project on persistent homelessness, mental health and substance use in Providence.">
+  <meta name="theme-color" content="#0b0e12">
+  <title>The Providence Project — Beyond Shelter</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-<header class="top"><a class="brand" href="#explore">THE PROVIDENCE PROJECT<span>BEYOND SHELTER</span></a><nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#research">Research</a><a href="#alternatives">Policy</a><a href="#evidence">Data</a></nav><div class="course">BROWN UNIVERSITY<br>MPA 2479 · 2026</div></header>
-<main>
-<div class="experience" id="explore">
-<aside class="story" aria-label="Exploration panel">
-<p class="kicker">01 / Providence, Rhode Island</p><h1>A place to live.<br><em>A path to recovery.</em></h1><p class="intro">Investigating mental health, substance use and persistent homelessness — and how the city can support both recovery and stable housing.</p>
-<div class="tabs" role="tablist" aria-label="Explore data or services"><button id="tab-overview" role="tab" aria-selected="true" aria-controls="overview">The evidence</button><button id="tab-services" role="tab" aria-selected="false" aria-controls="services">Service directory</button></div>
-<div id="overview" role="tabpanel" aria-labelledby="tab-overview"><p class="kicker">2024 / Citywide reported counts</p><div class="metric" aria-live="polite"><div class="metric-num" id="metric-num">408</div><div class="metric-label" id="metric-label">Individuals reported as chronically homeless</div></div><div class="metric-switch" aria-label="Select a reported measure"><button data-metric="chronic" aria-pressed="true">Chronic homelessness</button><button data-metric="mental" aria-pressed="false">Mental illness</button><button data-metric="co" aria-pressed="false">Co-occurring conditions</button><button data-metric="substance" aria-pressed="false">Chronic substance use</button></div><p class="tiny">Source: City of Providence Consolidated Plan, p. 87. Categories may overlap and are not limited to unsheltered people. These are citywide figures, not map-marker counts. <a href="#evidence">See evidence and limitations.</a></p></div>
-<div id="services" role="tabpanel" aria-labelledby="tab-services" hidden><p class="kicker">Public service locations / sample</p><p class="tiny" id="service-count" aria-live="polite"></p><div id="service-list" class="service-list"></div><div id="service-detail" class="service-detail" aria-live="polite"><p>Select a site to explore its reported services and source.</p></div></div>
-<div class="bottom"><a class="section-link" href="#research">Read the research proposal <span>↓</span></a><a class="section-link" href="#alternatives">Compare policy alternatives <span>↗</span></a></div>
-</aside>
-<section class="map-wrap" aria-label="Interactive map of public service locations"><div id="map" class="map"></div><div id="map-error" class="error" hidden>Map tiles unavailable. The service directory and research remain available.</div>
-<div class="map-top"><div class="map-head"><p class="kicker">Service geography / selected public sites</p><h2>Explore Providence</h2><div class="filters" aria-label="Filter service locations"><button class="filter" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="mental" aria-pressed="false"><span class="dot" style="--c:var(--coral)"></span>Behavioral health</button><button class="filter" data-filter="addiction" aria-pressed="false"><span class="dot" style="--c:var(--amber)"></span>Addiction</button><button class="filter" data-filter="housing" aria-pressed="false"><span class="dot" style="--c:var(--blue)"></span>Housing / recovery</button></div></div><button id="reset" class="map-reset" aria-label="Reset map view">Reset ↗</button></div>
-<div class="map-bottom"><div class="map-note"><strong>Map of service access points, not individuals.</strong><br>Non-exhaustive sample. Source coordinates rounded to 0.01°; markers indicate approximate areas. Capacity and eligibility are not verified. <a href="#map-method">Methodology</a></div><span class="coordinates">41.824° N / 71.413° W</span></div></section>
-</div>
-<article class="research" id="research"><div class="research-intro"><div><p class="kicker">02 / Research proposal</p><h2>Beyond shelter.</h2></div><p>For the Mayor's Office, City of Providence<br>Rafael Intriago · Brown University<br>AI &amp; Policy Lab · Checkpoint 3</p></div>
-<section id="problem"><p class="eyebrow">01 / Policy problem</p><h2>Addressing barriers to recovery and stable housing</h2><p class="lead">For individuals experiencing homelessness alongside mental health or substance use disorders, access to appropriate treatment, continuity of care and stable housing are important policy concerns. This project will investigate whether gaps in behavioral health services contribute to persistent homelessness and how Providence can address those gaps in partnership with state agencies and community providers.</p><p class="question">How can the City of Providence address persistent homelessness among individuals experiencing mental health and substance use disorders through more effective treatment and recovery services?</p><div class="grid"><div class="panel"><h3>Primary audience</h3><p>Mayor's Office, City of Providence</p></div><div class="panel"><h3>Shadow organization</h3><p>Rhode Island Coalition to End Homelessness</p></div></div><p class="note">The focus is on individuals with behavioral health needs, particularly those experiencing persistent or unsheltered homelessness. Mental illness and substance use are not assumed to be the primary causes of homelessness; housing affordability and other structural factors remain relevant.</p></section>
-<section id="evidence"><p class="eyebrow">02 / Data and preliminary evidence</p><h2>Behavioral health needs in Providence</h2><p>The City's 2025–2029 Consolidated Plan reports the following measures in its narrative discussing the 2024 Point-in-Time count and Homeless Management Information System (HMIS). These are the initial local data for the revised project.</p><div class="tablewrap"><table><caption>Table 1. Selected measures reported for Providence individuals, 2024</caption><thead><tr><th scope="col">Reported measure</th><th scope="col" class="num">People</th></tr></thead><tbody><tr><th scope="row">Mental illness</th><td class="num">128</td></tr><tr><th scope="row">Chronic substance use (source: chronic substance abuse)</th><td class="num">21</td></tr><tr><th scope="row">Co-occurring mental illness and substance use</th><td class="num">120</td></tr><tr><th scope="row">Chronically homeless (context)</th><td class="num">408</td></tr></tbody></table></div><p class="note">Source: <a href="https://www.providenceri.gov/wp-content/uploads/2025/10/2025-2029-Consolidated-Plan.pdf#page=87">City of Providence, 2025–2029 Consolidated Plan, NA-40, p. 87</a>. Extracted from the source narrative retained in Checkpoint 2. <a href="providence_behavioral_health_2024.csv" download>Download the behavioral health CSV</a> · <a href="providence_pit_2024.csv" download>Original homelessness snapshot</a>.</p><p><strong>Interpretation and limits.</strong> The source explicitly warns that HMIS can count a person in multiple categories. The rows must not be added together, and 408 is not an established denominator for the other measures. These figures are not specific to unsheltered people and cannot establish diagnoses independently, unmet treatment needs, causation, or changes over time. Comparable data and service information are required.</p><h3>Additional sources to investigate</h3><ul><li><a href="https://www.rihomeless.org/">Rhode Island Coalition to End Homelessness</a> and <a href="https://www.huduser.gov/portal/datasets/ahar.html">HUD PIT data</a>: homelessness trends, housing status and comparable population measures.</li><li><a href="https://bhddh.ri.gov/">Rhode Island Department of Behavioral Healthcare, Developmental Disabilities and Hospitals</a>: treatment access, provider capacity and behavioral health programs.</li><li><a href="https://www.providenceri.gov/">City of Providence</a>: opioid settlement spending, outreach, recovery services and municipal funding authority.</li><li><a href="https://www.providencecenter.org/">The Providence Center</a>: existing housing and behavioral health services, including potential integrated-care models.</li><li><a href="https://data.census.gov/">Census ACS</a>: housing affordability and economic context.</li></ul></section>
-<section id="alternatives"><p class="eyebrow">03 / Policy alternatives</p><h2>What could the city do?</h2><p>Four preliminary approaches will be compared as distinct municipal investment priorities. They need not be mutually exclusive in practice; the analysis will consider which combination is feasible and whether additional investment improves outcomes.</p><div class="grid"><article class="panel"><p class="eyebrow">A · Baseline</p><h3>Maintain existing programs</h3><p>Continue current housing and behavioral health services without a new municipal initiative. Assess existing coverage, costs and outcomes.</p></article><article class="panel"><p class="eyebrow">B · Treatment-focused</p><h3>Expand treatment and recovery services</h3><p>Prioritize voluntary psychiatric care, evidence-based addiction treatment, peer support, outreach and recovery housing for people who choose it. Evaluate access and continuity of treatment without making emergency shelter conditional on treatment.</p></article><article class="panel"><p class="eyebrow">C · Housing-focused</p><h3>Expand Housing First</h3><p>Prioritize stable housing without sobriety or treatment prerequisites, with accessible voluntary behavioral health and supportive services.</p></article><article class="panel"><p class="eyebrow">D · Integrated care</p><h3>Coordinate housing, treatment and case management</h3><p>Develop a coordinated pathway linking housing assistance to individualized psychiatric care, addiction treatment, harm reduction and ongoing case management through partnerships. Preserve voluntary treatment access and low-barrier housing.</p></article></div></section>
-<section id="criteria"><p class="eyebrow">04 / Evaluation criteria</p><h2>How alternatives will be compared</h2><div class="tablewrap"><table><caption>Table 2. Proposed decision framework</caption><thead><tr><th scope="col">Criterion</th><th scope="col">Assessment question</th></tr></thead><tbody><tr><th scope="row">Housing effectiveness</th><td>What changes in unsheltered homelessness, days without housing and stable housing placements can be expected?</td></tr><tr><th scope="row">Mental health outcomes</th><td>Do participants experience improved well-being, fewer crises and greater continuity of psychiatric care?</td></tr><tr><th scope="row">Substance use outcomes</th><td>What changes occur in voluntary treatment engagement, retention, overdose risk and recovery outcomes?</td></tr><tr><th scope="row">Fiscal impact</th><td>What are the capital and recurring costs, cost per participant, funding sources and potential public expenditure savings?</td></tr><tr><th scope="row">Sustainability</th><td>Can housing stability and continuity of care be maintained at 12 and 24 months?</td></tr><tr><th scope="row">Feasibility</th><td>Can Providence implement the intervention given its authority, budget, workforce, housing supply and state/provider partnerships?</td></tr><tr><th scope="row">Equity and access</th><td>Does the approach reach people with high needs while respecting autonomy and avoiding unnecessary barriers to care or housing?</td></tr></tbody></table></div><p class="note">Proposed outcomes are not measured results. No alternatives have been scored or ranked; the availability of suitable local outcome data must be assessed.</p></section>
-<section id="next"><p class="eyebrow">05 / Research plan</p><h2>Next steps and limitations</h2><ul><li>Reconcile the city's narrative figures with underlying PIT/HMIS definitions and seek comparable local data on housing status and behavioral health needs.</li><li>Map existing treatment, outreach, housing and recovery services; investigate eligibility, wait times, capacity, continuity of care and potential gaps.</li><li>Review evidence on treatment-focused services, Housing First and coordinated care; distinguish housing outcomes from clinical outcomes and avoid inferring causation from a cross-sectional count.</li><li>Assess municipal authority, state and provider responsibilities, potential funding and implementation costs; compare options against the proposed criteria.</li></ul><p class="note"><strong>Use of AI:</strong> AI assisted with proposal organization, website drafting, extracting the additional aggregate figures from the saved city report narrative and developing preliminary alternatives and criteria. The figures are reported source values, not generated estimates. The proposed framework remains subject to student review.</p></section>
+  <a class="skip-link" href="#research">Skip to research</a>
 
-<section id="map-method"><p class="eyebrow">06 / Mapping methodology</p><h2>Where the map comes from</h2><p>The map is a small exploratory sample of public service locations, not a complete inventory or an analysis of neighborhood need. Coordinates and treatment categories are drawn from <a href="https://preventoverdoseri.org/get-help/">Prevent Overdose RI's treatment directory</a> and its <a href="https://preventoverdoseri.org/get-naloxone/">naloxone directory</a>. The coordinates available in the source are rounded to two decimal places, so nearby sites may share a marker and can be roughly a kilometer apart. Exact street addresses and provider links are listed separately. The citywide evidence is from 2024; the service directory is a separate snapshot reviewed December 2, 2026, and does not represent 2024 service availability.</p><p><a href="service_locations.csv" download>Download the service location data (CSV)</a>. No personal addresses or locations of people experiencing homelessness are plotted. The directory is not a referral tool and does not verify openings, admission criteria, transport time or treatment capacity. A subsequent analysis would need complete provider coverage, precise geocoding and verified capacity before drawing conclusions about geographic access.</p><p class="note">Design inspiration: <a href="https://therefugeeproject.org/">The Refugee Project</a>. Custom implementation; not affiliated with the original project. AI assisted with source transcription, interface development and organization.</p></section></article></main>
-<footer class="foot"><span>THE PROVIDENCE PROJECT / BEYOND SHELTER</span><span>MPA 2479 · Academic project proposal · December 2026</span><a href="https://github.com/rafaelintriago-ctrl/providence-homelessness-project">Project repository ↗</a></footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
-"use strict";
-const places=[{"id":"tpc-main","name":"The Providence Center","category":"mental","address":"530 North Main Street, Providence, RI","lat":41.84,"lon":-71.41,"service":"Community behavioral health / outpatient services","source":"https://preventoverdoseri.org/get-help/","provider":"https://www.providencecenter.org/contact-us","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."},{"id":"tpc-hope","name":"The Providence Center — Hope Street","category":"mental","address":"520 Hope Street, Providence, RI","lat":41.84,"lon":-71.4,"service":"Outpatient services","source":"https://preventoverdoseri.org/get-help/","provider":"https://www.providencecenter.org/","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."},{"id":"tpc-thurbers","name":"The Providence Center — Thurbers Avenue","category":"mental","address":"134 Thurbers Avenue, Suite 212, Providence, RI","lat":41.8,"lon":-71.41,"service":"Outpatient services","source":"https://preventoverdoseri.org/get-help/","provider":"https://www.providencecenter.org/","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."},{"id":"tpc-prairie","name":"The Providence Center — Prairie Avenue","category":"mental","address":"355 Prairie Avenue, Providence, RI","lat":41.8,"lon":-71.42,"service":"Outpatient services","source":"https://preventoverdoseri.org/get-help/","provider":"https://www.providencecenter.org/","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."},{"id":"tpc-duncan","name":"The Providence Center — Duncan Drive","category":"addiction","address":"360 Duncan Drive, Providence, RI","lat":41.84,"lon":-71.38,"service":"Detoxification / outpatient services","source":"https://preventoverdoseri.org/get-help/","provider":"https://www.providencecenter.org/","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."},{"id":"codac","name":"CODAC Providence","category":"addiction","address":"349 Huntington Avenue, Providence, RI","lat":41.81,"lon":-71.44,"service":"Medication treatment and outpatient services","source":"https://preventoverdoseri.org/get-help/","provider":"https://www.codacinc.org/locations/codac-providence","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."},{"id":"bhg","name":"BHG Providence Treatment Center","category":"addiction","address":"191 Nashua Street, Providence, RI","lat":41.86,"lon":-71.4,"service":"Medication-assisted treatment","source":"https://preventoverdoseri.org/get-help/","provider":"https://www.bhgrecovery.com/locations/providence","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."},{"id":"amos","name":"Amos House — public service office","category":"housing","address":"460 Pine Street, Providence, RI","lat":41.81,"lon":-71.42,"service":"Housing and recovery services; public contact and naloxone drop-in site","source":"https://preventoverdoseri.org/get-naloxone/","provider":"https://amoshouse.com/contact","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."},{"id":"victa","name":"VICTA","category":"addiction","address":"110 Elmwood Avenue, Providence, RI","lat":41.81,"lon":-71.42,"service":"Outpatient and medication-assisted treatment; outpatient detoxification","source":"https://preventoverdoseri.org/get-help/","provider":"https://www.victalife.com","coordinate_note":"Source coordinates rounded to 0.01 degrees; approximate area, not building location."}];
-const colors={mental:"#f19a88",addiction:"#e7bd77",housing:"#8cc7dd"};
-const metrics={chronic:[408,"Individuals reported as chronically homeless"],mental:[128,"Individuals reported with mental illness"],co:[120,"Individuals reported with co-occurring mental illness and substance use"],substance:[21,"Individuals reported with chronic substance abuse (source terminology)"]};
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-let filter="all",selected=null,map=null,group=null;
-function showTab(name){["overview","services"].forEach(n=>{const active=n===name;$("#tab-"+n).setAttribute("aria-selected",active);$("#"+n).hidden=!active;});}
-$("#tab-overview").addEventListener("click",()=>showTab("overview"));$("#tab-services").addEventListener("click",()=>showTab("services"));
-$$("[data-metric]").forEach(b=>b.addEventListener("click",()=>{const [num,label]=metrics[b.dataset.metric];$("#metric-num").textContent=num;$("#metric-label").textContent=label;$$("[data-metric]").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
-function visible(){return places.filter(p=>filter==="all"||p.category===filter);}
-function element(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
-function link(text,url){const a=element("a",text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;}
-function selectPlace(p,move=true){selected=p.id;showTab("services");renderList();const d=$("#service-detail");d.replaceChildren(element("p","SELECTED SITE / APPROXIMATE AREA","kicker"),element("h3",p.name),element("p",p.address),element("p",p.service),element("p","Coordinates are rounded; contact the provider for availability."),link("Provider website ↗",p.provider),element("p"),link("Source directory ↗",p.source));if(move&&map)map.panTo([p.lat,p.lon],{animate:!matchMedia("(prefers-reduced-motion: reduce)").matches});}
-function renderList(){const list=$("#service-list");list.replaceChildren();const items=visible();$("#service-count").textContent=items.length+" selected public locations · not a complete inventory";for(const p of items){const b=element("button",null,"service-item");b.type="button";b.setAttribute("aria-current",p.id===selected);const dot=element("span",null,"dot");dot.style.cssText="display:inline-block;--c:"+colors[p.category];b.append(dot,document.createTextNode(p.name),element("span",p.address));b.addEventListener("click",()=>selectPlace(p));list.append(b);}}
-function renderMap(){if(!map)return;group.clearLayers();const clusters=new Map();for(const p of visible()){const key=p.lat+","+p.lon;if(!clusters.has(key))clusters.set(key,[]);clusters.get(key).push(p);}for(const sites of clusters.values()){const p=sites[0],icon=L.divIcon({className:"pin",html:'<i style="--pin:'+colors[p.category]+'"></i>',iconSize:[44,44],iconAnchor:[22,22]});const marker=L.marker([p.lat,p.lon],{icon,title:sites.map(s=>s.name).join(" / "),alt:sites.map(s=>s.name).join(" / "),keyboard:true}).addTo(group);marker.on("click",()=>{selectPlace(p,false);if(sites.length>1){const content=element("div");content.append(element("strong",sites.length+" sites share this approximate coordinate"));for(const site of sites){const b=element("button",site.name);b.style.cssText="display:block;background:none;border:0;text-align:left;color:#f19a88;padding:8px 0";b.addEventListener("click",()=>selectPlace(site,false));content.append(b);}marker.bindPopup(content).openPopup();}});marker.bindTooltip(sites.map(s=>s.name).join(" / "),{direction:"top"});}}
-$$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;selected=null;$$("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#service-detail").replaceChildren(element("p","Select a site to explore its reported services and source."));renderList();renderMap();if(filter!=="all")showTab("services");}));
-renderList();
-try{if(typeof L==="undefined")throw new Error("Map library unavailable");map=L.map("map",{zoomControl:false,scrollWheelZoom:false,minZoom:10,maxZoom:17}).setView([41.829,-71.414],13);L.control.zoom({position:"bottomright"}).addTo(map);const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});tiles.on("tileerror",()=>{$("#map-error").hidden=false;});tiles.on("tileload",()=>{$("#map-error").hidden=true;});tiles.addTo(map);group=L.layerGroup().addTo(map);renderMap();map.on("focus",()=>map.scrollWheelZoom.enable());map.on("blur",()=>map.scrollWheelZoom.disable());}catch(e){$("#map-error").hidden=false;}
-$("#reset").addEventListener("click",()=>{if(map)map.setView([41.829,-71.414],13);});
-const policies=[["A / Status quo","Maintain existing programs","Establish a baseline for coverage, expenditure and outcomes. Evidence needed: current service capacity and housing placements."],["B / Treatment-focused","Expand treatment and recovery services","Prioritize voluntary care and peer support. Evidence needed: engagement, continuity, overdose outcomes, waiting times and costs."],["C / Housing-focused","Expand Housing First","Prioritize stable housing without treatment prerequisites. Evidence needed: housing retention, availability, clinical outcomes and fiscal cost."],["D / Integrated care","Coordinate housing, treatment and case management","Evaluate continuity across services and housing stability. Evidence needed: staffing, partnerships, access, outcomes and implementation costs."]];
-const alt=$("#alternatives");const controls=element("div",null,"policy-control");const preview=element("div",null,"policy-preview");function choose(i){controls.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));preview.replaceChildren(element("p",policies[i][0],"eyebrow"),element("h3",policies[i][1]),element("p",policies[i][2]),element("p","Preliminary research questions, not scored findings.","note"));}
-policies.forEach((p,i)=>{const b=element("button",p[0]);b.addEventListener("click",()=>choose(i));controls.append(b);});alt.append(controls,preview);choose(0);
-</script></body></html>
+  <header class="site-header">
+    <a class="wordmark" href="#explore" aria-label="The Providence Project, back to map">
+      <span class="wordmark-mark" aria-hidden="true">PVD</span>
+      <span class="wordmark-name">The Providence Project</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#explore">Map</a>
+      <a href="#problem">Question</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#alternatives">Policy</a>
+      <a href="#map-method">Method</a>
+    </nav>
+    <p class="course-mark">Brown University · MPA 2479</p>
+  </header>
+
+  <main>
+    <section class="map-experience" id="explore" aria-label="Interactive map and Providence research overview">
+      <div class="map-stage">
+        <div id="map" class="map" role="application" aria-label="Map of selected public service locations in Providence"></div>
+        <div class="map-underlay" aria-hidden="true"><span>Providence, Rhode Island</span></div>
+
+        <div class="map-title" aria-hidden="true">
+          <span>41.8240° N</span>
+          <strong>Providence</strong>
+          <span>71.4128° W</span>
+        </div>
+
+        <div class="map-filter-bar" aria-label="Filter mapped services">
+          <div class="map-filter-heading">
+            <span>Service layer</span>
+            <strong id="visible-count">9 locations</strong>
+          </div>
+          <div class="map-filters" role="group" aria-label="Service categories">
+            <button class="map-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="map-filter is-active" type="button" data-filter="mental" aria-pressed="true"><i class="legend-dot mental" aria-hidden="true"></i>Behavioral health</button>
+            <button class="map-filter is-active" type="button" data-filter="addiction" aria-pressed="true"><i class="legend-dot addiction" aria-hidden="true"></i>Addiction</button>
+            <button class="map-filter is-active" type="button" data-filter="housing" aria-pressed="true"><i class="legend-dot housing" aria-hidden="true"></i>Housing / recovery</button>
+          </div>
+        </div>
+
+        <button class="map-reset" id="map-reset" type="button">Reset view</button>
+
+        <div class="map-status" id="map-status" role="status" aria-live="polite">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span id="map-status-text">Loading cartography</span>
+        </div>
+
+        <aside class="map-detail" id="map-detail" aria-label="Selected service location" hidden>
+          <button class="detail-close" id="detail-close" type="button" aria-label="Close location detail">Close</button>
+          <div id="map-detail-content"></div>
+        </aside>
+
+        <p class="map-disclaimer"><strong>Services, not individuals.</strong> Locations are approximate and non-exhaustive. <a href="#map-method">Read the method</a>.</p>
+      </div>
+
+      <aside class="research-rail" id="research-rail" aria-label="Research overview">
+        <button class="rail-toggle" id="rail-toggle" type="button" aria-expanded="true" aria-controls="rail-content">
+          <span class="rail-toggle-open">Hide briefing</span>
+          <span class="rail-toggle-closed">Show briefing</span>
+        </button>
+
+        <div class="rail-content" id="rail-content">
+          <div class="rail-intro">
+            <p class="section-label">Providence, Rhode Island / 2024 evidence</p>
+            <h1>Beyond<br><em>shelter.</em></h1>
+            <p>Investigating mental health, substance use and persistent homelessness — and how the city can support both recovery and stable housing.</p>
+          </div>
+
+          <div class="rail-tabs" role="tablist" aria-label="Explore research overview or service locations">
+            <button id="tab-overview" role="tab" type="button" aria-selected="true" aria-controls="overview-panel">Evidence</button>
+            <button id="tab-services" role="tab" type="button" aria-selected="false" aria-controls="services-panel">Locations</button>
+          </div>
+
+          <div id="overview-panel" class="rail-panel" role="tabpanel" aria-labelledby="tab-overview">
+            <div class="metric-feature" aria-live="polite">
+              <span id="metric-value">408</span>
+              <p id="metric-description">Individuals reported as chronically homeless</p>
+            </div>
+            <div class="metric-index" aria-label="Select a reported measure">
+              <button class="metric-option is-active" type="button" data-metric="chronic" aria-pressed="true"><span>408</span>Chronic homelessness</button>
+              <button class="metric-option" type="button" data-metric="mental" aria-pressed="false"><span>128</span>Mental illness</button>
+              <button class="metric-option" type="button" data-metric="co" aria-pressed="false"><span>120</span>Co-occurring conditions</button>
+              <button class="metric-option" type="button" data-metric="substance" aria-pressed="false"><span>21</span>Chronic substance use</button>
+            </div>
+            <p class="rail-note">Reported citywide categories may overlap, are not limited to unsheltered people, and must not be summed. They are not marker counts.</p>
+          </div>
+
+          <div id="services-panel" class="rail-panel" role="tabpanel" aria-labelledby="tab-services" hidden>
+            <p class="service-summary" id="service-summary">9 selected public locations</p>
+            <div class="service-list" id="service-list"></div>
+          </div>
+
+          <div class="rail-actions">
+            <a class="primary-link" href="#research">Read the full proposal</a>
+            <a href="service_locations.csv" download>Download map data</a>
+          </div>
+          <p class="rail-source">Source: City of Providence 2025–2029 Consolidated Plan, NA-40, p. 87.</p>
+        </div>
+      </aside>
+    </section>
+
+    <article class="research" id="research">
+      <header class="research-header reveal">
+        <div>
+          <p class="section-label">Brown University / AI &amp; Policy Lab</p>
+          <h2>A public policy research proposal for Providence.</h2>
+        </div>
+        <p>Prepared for the Mayor's Office, City of Providence<br>Rafael Intriago · MPA 2479 · Checkpoint 3</p>
+      </header>
+
+      <section class="editorial-section reveal" id="problem">
+        <div class="section-aside"><p class="section-label">Policy problem</p><span class="section-index">01</span></div>
+        <div class="section-body">
+          <h2>Addressing barriers to recovery and stable housing</h2>
+          <p class="lead">For individuals experiencing homelessness alongside mental health or substance use disorders, access to appropriate treatment, continuity of care and stable housing are important policy concerns. This project will investigate whether gaps in behavioral health services contribute to persistent homelessness and how Providence can address those gaps in partnership with state agencies and community providers.</p>
+          <blockquote>How can the City of Providence address persistent homelessness among individuals experiencing mental health and substance use disorders through more effective treatment and recovery services?</blockquote>
+          <dl class="project-context">
+            <div><dt>Primary audience</dt><dd>Mayor's Office, City of Providence</dd></div>
+            <div><dt>Shadow organization</dt><dd>Rhode Island Coalition to End Homelessness</dd></div>
+          </dl>
+          <p class="method-note">The focus is on individuals with behavioral health needs, particularly those experiencing persistent or unsheltered homelessness. Mental illness and substance use are not assumed to be the primary causes of homelessness; housing affordability and other structural factors remain relevant.</p>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="evidence">
+        <div class="section-aside"><p class="section-label">Preliminary evidence</p><span class="section-index">02</span></div>
+        <div class="section-body">
+          <h2>Behavioral health needs in Providence</h2>
+          <p class="lead">The City's 2025–2029 Consolidated Plan reports the following measures in its narrative discussing the 2024 Point-in-Time count and Homeless Management Information System (HMIS). These are the initial local data for the revised project.</p>
+
+          <div class="evidence-lines" aria-label="Selected Providence measures reported for 2024">
+            <div><span>Mental illness</span><strong>128</strong></div>
+            <div><span>Chronic substance use <small>(source: chronic substance abuse)</small></span><strong>21</strong></div>
+            <div><span>Co-occurring mental illness and substance use</span><strong>120</strong></div>
+            <div><span>Chronically homeless <small>(context)</small></span><strong>408</strong></div>
+          </div>
+
+          <p class="source-line">Source: <a href="https://www.providenceri.gov/wp-content/uploads/2025/10/2025-2029-Consolidated-Plan.pdf#page=87">City of Providence, 2025–2029 Consolidated Plan, NA-40, p. 87</a>. Extracted from the source narrative retained in Checkpoint 2.</p>
+
+          <div class="download-row" aria-label="Download research datasets">
+            <a href="providence_behavioral_health_2024.csv" download><span>CSV</span> Behavioral health data</a>
+            <a href="providence_pit_2024.csv" download><span>CSV</span> Original homelessness snapshot</a>
+            <a href="service_locations.csv" download><span>CSV</span> Service locations</a>
+          </div>
+
+          <div class="limitation">
+            <h3>Interpretation and limits</h3>
+            <p>The source explicitly warns that HMIS can count a person in multiple categories. The rows must not be added together, and 408 is not an established denominator for the other measures. These figures are not specific to unsheltered people and cannot establish diagnoses independently, unmet treatment needs, causation, or changes over time. Comparable data and service information are required.</p>
+          </div>
+
+          <h3>Additional sources to investigate</h3>
+          <ul class="source-list">
+            <li><span>Homelessness trends</span><p><a href="https://www.rihomeless.org/">Rhode Island Coalition to End Homelessness</a> and <a href="https://www.huduser.gov/portal/datasets/ahar.html">HUD PIT data</a>: housing status and comparable population measures.</p></li>
+            <li><span>Treatment access</span><p><a href="https://bhddh.ri.gov/">Rhode Island BHDDH</a>: provider capacity and behavioral health programs.</p></li>
+            <li><span>Municipal authority</span><p><a href="https://www.providenceri.gov/">City of Providence</a>: opioid settlement spending, outreach, recovery services and funding authority.</p></li>
+            <li><span>Integrated care</span><p><a href="https://www.providencecenter.org/">The Providence Center</a>: existing housing and behavioral health services.</p></li>
+            <li><span>Economic context</span><p><a href="https://data.census.gov/">Census ACS</a>: housing affordability and economic context.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="alternatives">
+        <div class="section-aside"><p class="section-label">Policy alternatives</p><span class="section-index">03</span></div>
+        <div class="section-body">
+          <h2>What could the city do?</h2>
+          <p class="lead">Four preliminary approaches will be compared as distinct municipal investment priorities. They need not be mutually exclusive in practice; the analysis will consider which combination is feasible and whether additional investment improves outcomes.</p>
+          <div class="policy-explorer">
+            <div class="policy-tabs" role="tablist" aria-label="Policy alternatives">
+              <button type="button" role="tab" aria-selected="true" data-policy="0"><span>A</span>Maintain existing programs</button>
+              <button type="button" role="tab" aria-selected="false" data-policy="1"><span>B</span>Expand treatment and recovery services</button>
+              <button type="button" role="tab" aria-selected="false" data-policy="2"><span>C</span>Expand Housing First</button>
+              <button type="button" role="tab" aria-selected="false" data-policy="3"><span>D</span>Coordinate housing, treatment and case management</button>
+            </div>
+            <div class="policy-detail" id="policy-detail" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="criteria">
+        <div class="section-aside"><p class="section-label">Evaluation criteria</p><span class="section-index">04</span></div>
+        <div class="section-body">
+          <h2>How alternatives will be compared</h2>
+          <div class="criteria-list">
+            <div><h3>Housing effectiveness</h3><p>What changes in unsheltered homelessness, days without housing and stable housing placements can be expected?</p></div>
+            <div><h3>Mental health outcomes</h3><p>Do participants experience improved well-being, fewer crises and greater continuity of psychiatric care?</p></div>
+            <div><h3>Substance use outcomes</h3><p>What changes occur in voluntary treatment engagement, retention, overdose risk and recovery outcomes?</p></div>
+            <div><h3>Fiscal impact</h3><p>What are the capital and recurring costs, cost per participant, funding sources and potential public expenditure savings?</p></div>
+            <div><h3>Sustainability</h3><p>Can housing stability and continuity of care be maintained at 12 and 24 months?</p></div>
+            <div><h3>Feasibility</h3><p>Can Providence implement the intervention given its authority, budget, workforce, housing supply and state/provider partnerships?</p></div>
+            <div><h3>Equity and access</h3><p>Does the approach reach people with high needs while respecting autonomy and avoiding unnecessary barriers to care or housing?</p></div>
+          </div>
+          <p class="method-note">Proposed outcomes are not measured results. No alternatives have been scored or ranked; the availability of suitable local outcome data must be assessed.</p>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="next">
+        <div class="section-aside"><p class="section-label">Research plan</p><span class="section-index">05</span></div>
+        <div class="section-body">
+          <h2>Next steps and limitations</h2>
+          <ol class="research-steps">
+            <li><span>Reconcile</span><p>Reconcile the city's narrative figures with underlying PIT/HMIS definitions and seek comparable local data on housing status and behavioral health needs.</p></li>
+            <li><span>Map</span><p>Map existing treatment, outreach, housing and recovery services; investigate eligibility, wait times, capacity, continuity of care and potential gaps.</p></li>
+            <li><span>Review</span><p>Review evidence on treatment-focused services, Housing First and coordinated care; distinguish housing outcomes from clinical outcomes and avoid inferring causation from a cross-sectional count.</p></li>
+            <li><span>Assess</span><p>Assess municipal authority, state and provider responsibilities, potential funding and implementation costs; compare options against the proposed criteria.</p></li>
+          </ol>
+          <p class="method-note"><strong>Use of AI:</strong> AI assisted with proposal organization, website drafting, extracting the additional aggregate figures from the saved city report narrative and developing preliminary alternatives and criteria. The figures are reported source values, not generated estimates. The proposed framework remains subject to student review.</p>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="map-method">
+        <div class="section-aside"><p class="section-label">Mapping methodology</p><span class="section-index">06</span></div>
+        <div class="section-body">
+          <h2>Where the map comes from</h2>
+          <p class="lead">The map is a small exploratory sample of public service locations, not a complete inventory or an analysis of neighborhood need.</p>
+          <p>Coordinates and treatment categories are drawn from <a href="https://preventoverdoseri.org/get-help/">Prevent Overdose RI's treatment directory</a> and its <a href="https://preventoverdoseri.org/get-naloxone/">naloxone directory</a>. The coordinates available in the source are rounded to two decimal places, so nearby sites may share a marker and can be roughly a kilometer apart. Exact street addresses and provider links are listed separately. The citywide evidence is from 2024; the service directory is a separate snapshot reviewed December 2, 2026, and does not represent 2024 service availability.</p>
+          <p>No personal addresses or locations of people experiencing homelessness are plotted. The directory is not a referral tool and does not verify openings, admission criteria, transport time or treatment capacity. A subsequent analysis would need complete provider coverage, precise geocoding and verified capacity before drawing conclusions about geographic access.</p>
+          <div class="method-meta">
+            <div><span>Map engine</span><strong>MapLibre GL JS</strong></div>
+            <div><span>Basemap</span><strong>OpenFreeMap / OpenStreetMap</strong></div>
+            <div><span>Service sample</span><strong>9 public locations</strong></div>
+            <div><span>Coordinate precision</span><strong>0.01° / approximate</strong></div>
+          </div>
+          <p class="method-note">Design inspiration: <a href="https://therefugeeproject.org/">The Refugee Project</a>. Custom implementation; not affiliated with the original project. AI assisted with source transcription, interface development and organization.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="wordmark-mark" aria-hidden="true">PVD</span><strong>The Providence Project</strong></div>
+    <p>Beyond Shelter · Academic research proposal · December 2026</p>
+    <a href="https://github.com/rafaelintriago-ctrl/providence-homelessness-project">View project repository</a>
+  </footer>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
