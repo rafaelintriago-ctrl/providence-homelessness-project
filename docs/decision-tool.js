@@ -1,0 +1,572 @@
+"use strict";
+
+(() => {
+  const DATA_URL = "research/municipal_evidence.json";
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+  const state = {
+    data: null,
+    programQuery: "",
+    programPeriod: "all",
+    evidenceOption: "all",
+    policyOption: "A",
+    pathwayStage: "Outreach",
+    budget: null,
+    allocations: [34, 33, 33]
+  };
+
+  const gapCustodians = [
+    { owner: "City HHS", source: "city_settlement" },
+    { owner: "City HHS and Rhode Island EOHHS", source: "state_settlement" },
+    { owner: "BHDDH and contracted providers", source: "ccbhc" },
+    { owner: "BHDDH, contracted providers and HMIS", source: "hmis" },
+    { owner: "City HHS and contracted providers", source: "city_settlement" },
+    { owner: "Rhode Island Coalition to End Homelessness / HMIS", source: "hmis" },
+    { owner: "City and community partners, with people who have lived experience", source: null }
+  ];
+
+  const pathwayRelations = {
+    Outreach: { programs: ["ebcap_outreach"], services: [], sources: ["shelter_dashboard"] },
+    Assessment: { programs: [], services: ["Family Service of Rhode Island", "The Providence Center"], sources: ["ccbhc"] },
+    Treatment: { programs: ["weber_opc"], services: ["Family Service of Rhode Island", "The Providence Center"], sources: ["ccbhc", "open_beds"] },
+    Continuity: { programs: [], services: [], sources: ["ccbhc"] },
+    Housing: { programs: ["crossroads_rrh", "amos_recovery", "amos_handup"], services: ["Home Base"], sources: ["shelter_dashboard"] },
+    Stability: { programs: [], services: [], sources: ["hmis"] }
+  };
+
+  const qualifierSymbol = {
+    approximately: "≈",
+    more_than: ">",
+    plus: "+",
+    reported: ""
+  };
+
+  function escapeHTML(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function externalLink(url, label, className = "") {
+    return `<a class="${escapeHTML(className)}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`;
+  }
+
+  function formatUSD(value, compact = false) {
+    if (value === null || value === undefined || !Number.isFinite(Number(value))) return "Not verified";
+    const amount = Number(value);
+    if (compact && Math.abs(amount) >= 1000000) {
+      const millions = amount / 1000000;
+      return `$${millions.toLocaleString("en-US", { maximumFractionDigits: 2 })}M`;
+    }
+    return amount.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: Number.isInteger(amount) ? 0 : 2
+    });
+  }
+
+  function qualifiedValue(record, compactMoney = false) {
+    if (!record || record.value === null || record.value === undefined) return "Not verified";
+    const prefix = record.qualifier === "plus" ? "" : (qualifierSymbol[record.qualifier] ?? "");
+    const suffix = record.qualifier === "plus" ? "+" : "";
+    const value = record.unit === "USD"
+      ? formatUSD(record.value, compactMoney)
+      : Number(record.value).toLocaleString("en-US", { maximumFractionDigits: 1 });
+    return `${prefix}${value}${suffix}`;
+  }
+
+  function metric(id) {
+    return state.data.metrics.find((item) => item.id === id);
+  }
+
+  function source(id) {
+    return state.data.sources[id];
+  }
+
+  function sourceCitation(sourceId, extra = "") {
+    const item = source(sourceId);
+    if (!item) return "Source record unavailable";
+    const details = [item.publisher, item.published, item.locator, extra].filter(Boolean).join(" · ");
+    return `${externalLink(item.url, item.title)}${details ? `<small>${escapeHTML(details)}</small>` : ""}`;
+  }
+
+  function validateEvidence(data) {
+    const errors = [];
+    if (Object.keys(data.sources || {}).length !== 15) errors.push("Expected 15 sources");
+    if (data.metrics?.length !== 19) errors.push("Expected 19 metrics");
+    if (data.programs?.length !== 6) errors.push("Expected 6 program records");
+    if (data.evidence?.length !== 9) errors.push("Expected 9 evidence records");
+    if (data.pathway?.length !== 6) errors.push("Expected 6 pathway stages");
+    if (data.policy_options?.length !== 4) errors.push("Expected 4 policy options");
+
+    const sourceIds = new Set(Object.keys(data.sources || {}));
+    [...(data.metrics || []), ...(data.programs || []), ...(data.existing_services || [])].forEach((record) => {
+      if (record.source_id && !sourceIds.has(record.source_id)) errors.push(`Missing source ${record.source_id}`);
+    });
+    (data.evidence || []).forEach((record) => {
+      if (!sourceIds.has(record.study)) errors.push(`Missing study source ${record.study}`);
+    });
+
+    const evidenceIds = new Set((data.evidence || []).map((record) => record.id));
+    (data.policy_options || []).forEach((option) => {
+      option.evidence_ids.forEach((id) => {
+        if (!evidenceIds.has(id)) errors.push(`Missing evidence ${id}`);
+      });
+    });
+
+    if (data.budget_rules?.actual_uncommitted_available_usd !== null) errors.push("Available balance must remain null");
+    if (Object.values(data.budget_rules?.unit_costs_usd || {}).some((value) => value !== null)) errors.push("Unit costs must remain null");
+    if (errors.length) throw new Error(errors.join("; "));
+  }
+
+  function renderBrief() {
+    const needIds = ["chronic_homeless", "mental", "cooccurring", "substance"];
+    const spendingIds = ["settlement_allocated", "settlement_encumbered", "settlement_spent"];
+    $("#brief-need").innerHTML = needIds.map((id) => {
+      const item = metric(id);
+      return `<div><span>${escapeHTML(item.label)}</span><strong>${qualifiedValue(item)}</strong><small>${escapeHTML(item.scope)} · ${escapeHTML(item.period)}</small></div>`;
+    }).join("");
+    $("#brief-spending").innerHTML = spendingIds.map((id) => {
+      const item = metric(id);
+      return `<div><span>${escapeHTML(item.label)}</span><strong>${qualifiedValue(item, true)}</strong><small>${escapeHTML(item.notes)}</small></div>`;
+    }).join("");
+    $("#rail-spent").textContent = `${qualifiedValue(metric("settlement_spent"), true)} spent`;
+  }
+
+  function renderFunding() {
+    const ids = ["settlement_allocated", "settlement_encumbered", "settlement_spent"];
+    const records = ids.map(metric);
+    const max = Math.max(...records.map((item) => item.value));
+    $("#funding-bars").innerHTML = records.map((item) => {
+      const width = (item.value / max) * 100;
+      return `<div class="funding-bar-row">
+        <div class="funding-bar-label"><span>${escapeHTML(item.label)}</span><strong>${qualifiedValue(item, true)}</strong></div>
+        <div class="funding-bar-track" aria-hidden="true"><i style="width:${width.toFixed(2)}%"></i></div>
+        <p>${escapeHTML(item.notes)} · ${escapeHTML(item.period)} · ${escapeHTML(item.scope)}</p>
+      </div>`;
+    }).join("");
+
+    const spent = metric("settlement_spent");
+    const allocated = metric("settlement_allocated");
+    const ratio = (spent.value / allocated.value) * 100;
+    $("#lifetime-receipts").textContent = qualifiedValue(metric("settlement_expected"), true);
+    $("#spent-ratio").textContent = `≈${ratio.toFixed(1)}%`;
+    const citySource = source("city_settlement");
+    $("#funding-source-note").innerHTML = `<strong>Source and scope</strong>${sourceCitation("city_settlement", "Providence · calendar year 2025")}<p>${escapeHTML(citySource.limit)}</p>`;
+  }
+
+  function outputValue(output) {
+    const base = Number(output.value).toLocaleString("en-US");
+    if (output.qualifier === "plus") return `${base}+`;
+    if (output.qualifier === "more_than") return `>${base}`;
+    if (output.qualifier === "approximately") return `≈${base}`;
+    return base;
+  }
+
+  function renderPrograms() {
+    const query = state.programQuery.trim().toLowerCase();
+    const records = state.data.programs.filter((program) => {
+      const matchesPeriod = state.programPeriod === "all" || program.period === state.programPeriod;
+      const haystack = `${program.organization} ${program.program} ${program.funding_source || ""}`.toLowerCase();
+      return matchesPeriod && (!query || haystack.includes(query));
+    });
+
+    $("#program-summary").textContent = `${records.length} of ${state.data.programs.length} selected records shown. This is not a complete project ledger.`;
+    $("#program-table-body").innerHTML = records.map((program) => {
+      const sourceRecord = source(program.source_id);
+      const investment = program.funding_usd === null
+        ? `<strong class="missing-value">Not verified</strong><small>Project amount missing</small>`
+        : `<strong>${formatUSD(program.funding_usd)}</strong><small>${escapeHTML(program.funding_type || "Type not specified")} · ${escapeHTML(program.funding_source || "Funding stream not specified")}</small>`;
+      const outputs = program.outputs.length
+        ? `<ul>${program.outputs.map((item) => `<li><strong>${outputValue(item)}</strong> ${escapeHTML(item.unit)} · ${escapeHTML(item.label)}</li>`).join("")}</ul>`
+        : `<span class="missing-value">No verified output count</span>`;
+      const locator = [program.locator, sourceRecord.locator].filter(Boolean).join(" · ");
+      return `<tr>
+        <td data-label="Program"><strong>${escapeHTML(program.program)}</strong><small>${escapeHTML(program.organization)}</small></td>
+        <td data-label="Period"><strong>${escapeHTML(program.period)}</strong><small>${program.period === "2025" ? "Calendar year" : "Fiscal year"}</small></td>
+        <td data-label="Reported investment">${investment}</td>
+        <td data-label="Reported activity">${outputs}<small>${escapeHTML(program.outcome_limit)}</small></td>
+        <td data-label="Source and qualification">${externalLink(sourceRecord.url, sourceRecord.title)}<small>${escapeHTML(locator)}</small><small>${escapeHTML(sourceRecord.access)}</small><small>${escapeHTML(sourceRecord.limit)}</small></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function pathwayNodeClass(stage) {
+    return stage.toLowerCase().replaceAll(" ", "-");
+  }
+
+  function renderPathway() {
+    $("#pathway-diagram").innerHTML = state.data.pathway.map((item) => {
+      const selected = item.stage === state.pathwayStage;
+      return `<button class="pathway-node node-${pathwayNodeClass(item.stage)}" type="button" data-pathway-stage="${escapeHTML(item.stage)}" aria-pressed="${selected}">
+        <span>${escapeHTML(item.stage)}</span>
+        <strong>${item.baseline === null ? "Baseline not obtained" : escapeHTML(item.baseline)}</strong>
+      </button>`;
+    }).join("");
+    $$('[data-pathway-stage]').forEach((button) => {
+      button.addEventListener("click", () => {
+        state.pathwayStage = button.dataset.pathwayStage;
+        renderPathway();
+      });
+    });
+    renderPathwayDetail();
+
+    const links = ["shelter_dashboard", "ccbhc", "open_beds"];
+    $("#pathway-links").innerHTML = links.map((id) => {
+      const item = source(id);
+      return `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHTML(item.publisher)}</span><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.limit)}</small></a>`;
+    }).join("");
+  }
+
+  function renderPathwayDetail() {
+    const stage = state.data.pathway.find((item) => item.stage === state.pathwayStage);
+    const relation = pathwayRelations[stage.stage];
+    const programRecords = relation.programs.map((id) => state.data.programs.find((item) => item.id === id)).filter(Boolean);
+    const serviceRecords = relation.services.map((name) => state.data.existing_services.find((item) => item.name === name)).filter(Boolean);
+    const sourceRecords = relation.sources.map((id) => ({ id, ...source(id) }));
+
+    let related = "";
+    if (programRecords.length) {
+      related += `<h4>Related local records</h4>${programRecords.map((program) => `<div class="related-record"><strong>${escapeHTML(program.organization)} · ${escapeHTML(program.program)}</strong><span>${escapeHTML(program.period)}</span><p>${escapeHTML(program.outcome_limit)}</p></div>`).join("")}`;
+    }
+    if (serviceRecords.length) {
+      related += serviceRecords.map((service) => `<div class="related-record"><strong>${escapeHTML(service.name)}</strong><span>${escapeHTML(service.role)}</span><p>Capacity: ${service.capacity === null ? "Not verified" : escapeHTML(service.capacity)}${service.verification ? ` · ${escapeHTML(service.verification)}` : ""}</p></div>`).join("");
+    }
+    if (!programRecords.length && !serviceRecords.length) {
+      related += `<div class="related-record is-missing"><strong>No verified local stage outcome</strong><p>The canonical evidence does not provide a local baseline for this stage.</p></div>`;
+    }
+
+    $("#pathway-detail").innerHTML = `<div class="pathway-detail-main">
+      <p class="section-label">${escapeHTML(stage.stage)} / proposed measurement</p>
+      <h3>${escapeHTML(stage.measure)}</h3>
+      <dl><div><dt>Baseline</dt><dd class="missing-value">Baseline not obtained</dd></div><div><dt>Likely data owner</dt><dd>${escapeHTML(stage.owner)}</dd></div><div><dt>Status</dt><dd>Proposed indicator · not observed performance</dd></div></dl>
+    </div><div class="pathway-related">${related}<h4>Relevant source access</h4>${sourceRecords.map((item) => `${externalLink(item.url, item.title)}<small>${escapeHTML(item.limit)}</small>`).join("")}</div>`;
+  }
+
+  function logPosition(value, min = 0.25, max = 4) {
+    return ((Math.log(value) - Math.log(min)) / (Math.log(max) - Math.log(min))) * 100;
+  }
+
+  function renderForestChart() {
+    const records = state.data.evidence.filter((item) => item.study === "baxter" && item.value !== null && item.ci95);
+    const ticks = [0.25, 0.5, 1, 2, 4];
+    $("#forest-chart").innerHTML = `<div class="forest-axis">${ticks.map((tick) => `<span style="left:${logPosition(tick)}%">${tick}</span>`).join("")}</div>
+      <div class="forest-reference" style="left:${logPosition(1)}%" aria-hidden="true"></div>
+      ${records.map((item) => {
+        const low = logPosition(item.ci95[0]);
+        const high = logPosition(item.ci95[1]);
+        const point = logPosition(item.value);
+        return `<div class="forest-row">
+          <div class="forest-label"><strong>${escapeHTML(item.outcome)}</strong><small>${escapeHTML(item.effect_measure)}</small></div>
+          <div class="forest-plot" aria-hidden="true"><i class="forest-ci" style="left:${low}%;width:${high - low}%"></i><b style="left:${point}%"></b></div>
+          <div class="forest-value">${item.value.toFixed(2)} <small>${item.ci95[0].toFixed(2)}–${item.ci95[1].toFixed(2)}</small></div>
+        </div>`;
+      }).join("")}`;
+  }
+
+  function renderMortalityChart() {
+    const records = ["moud_methadone", "moud_buprenorphine"].map((id) => state.data.evidence.find((item) => item.id === id));
+    const max = Math.max(...records.flatMap((item) => [item.in_treatment, item.out_of_treatment]));
+    $("#mortality-chart").innerHTML = records.map((item) => `<div class="mortality-group">
+      <h4>${escapeHTML(item.intervention.replace("Retention in ", ""))}</h4>
+      <div class="mortality-row"><span>In treatment</span><i><b style="width:${(item.in_treatment / max) * 100}%"></b></i><strong>${item.in_treatment}</strong></div>
+      <div class="mortality-row"><span>Out of treatment</span><i><b style="width:${(item.out_of_treatment / max) * 100}%"></b></i><strong>${item.out_of_treatment}</strong></div>
+    </div>`).join("");
+  }
+
+  function evidenceValue(item) {
+    if (item.value !== null && item.ci95) return `${item.effect_measure} ${item.value} (95% CI ${item.ci95[0]}–${item.ci95[1]})`;
+    if (item.in_treatment !== undefined) return `${item.in_treatment} in treatment; ${item.out_of_treatment} out of treatment ${item.effect_measure.toLowerCase()}`;
+    return "No verified numeric effect estimate";
+  }
+
+  function renderEvidenceFilters() {
+    const options = [{ id: "all", name: "All evidence" }, ...state.data.policy_options];
+    $("#evidence-filters").innerHTML = options.map((option) => `<button type="button" data-evidence-option="${option.id}" aria-pressed="${state.evidenceOption === option.id}">${option.id === "all" ? "All" : option.id}<span>${escapeHTML(option.name)}</span></button>`).join("");
+    $$('[data-evidence-option]').forEach((button) => {
+      button.addEventListener("click", () => {
+        state.evidenceOption = button.dataset.evidenceOption;
+        renderEvidenceFilters();
+        renderEvidenceList();
+      });
+    });
+  }
+
+  function renderEvidenceList() {
+    const records = state.data.evidence.filter((item) => state.evidenceOption === "all" || item.option_ids.includes(state.evidenceOption));
+    $("#evidence-list").innerHTML = records.map((item) => {
+      const study = source(item.study);
+      return `<article class="evidence-card">
+        <div class="status-label study">External study · options ${escapeHTML(item.option_ids.join(", "))}</div>
+        <h4>${escapeHTML(item.intervention)}</h4>
+        <p class="evidence-outcome">${escapeHTML(item.outcome)}</p>
+        <strong class="evidence-estimate">${escapeHTML(evidenceValue(item))}</strong>
+        <p>${escapeHTML(item.interpretation || "No additional interpretation recorded.")}</p>
+        <dl><div><dt>Design</dt><dd>${escapeHTML(item.design || "See cited study")}</dd></div><div><dt>Comparison</dt><dd>${escapeHTML(item.comparison || "Not specified")}</dd></div></dl>
+        <footer>${externalLink(study.url, study.title)}<small>${escapeHTML([study.publisher, study.published].filter(Boolean).join(" · "))}</small><small>${escapeHTML(study.limit)}</small></footer>
+      </article>`;
+    }).join("");
+  }
+
+  function renderPolicyTabs() {
+    $("#policy-option-tabs").innerHTML = state.data.policy_options.map((option) => `<button type="button" role="tab" data-policy-option="${option.id}" aria-selected="${state.policyOption === option.id}"><span>${option.id}</span>${escapeHTML(option.name)}</button>`).join("");
+    const buttons = $$('[data-policy-option]');
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        state.policyOption = button.dataset.policyOption;
+        renderPolicyTabs();
+        renderPolicyDetail();
+      });
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1;
+        const next = buttons[(index + direction + buttons.length) % buttons.length];
+        next.click();
+        next.focus();
+      });
+    });
+  }
+
+  function renderPolicyDetail() {
+    const option = state.data.policy_options.find((item) => item.id === state.policyOption);
+    const evidence = option.evidence_ids.map((id) => state.data.evidence.find((item) => item.id === id)).filter(Boolean);
+    $("#policy-option-detail").innerHTML = `<div class="policy-option-summary"><div class="policy-letter">${option.id}</div><div><p class="section-label">Evidence-linked option</p><h4>${escapeHTML(option.name)}</h4><p>${escapeHTML(option.notes)}</p></div></div>
+      <div class="policy-linked-evidence"><h5>${evidence.length ? `${evidence.length} linked evidence records` : "No linked effect evidence"}</h5>${evidence.length ? evidence.map((item) => `<div><strong>${escapeHTML(item.outcome)}</strong><span>${escapeHTML(evidenceValue(item))}</span><p>${escapeHTML(item.interpretation || "See cited study and limitations.")}</p></div>`).join("") : `<p>Current contracts, capacity, costs and outcomes are required to establish the baseline. Absence of linked evidence is not evidence of no effect.</p>`}</div>`;
+  }
+
+  function rebalanceAllocation(index, requested) {
+    const value = Math.max(0, Math.min(100, Math.round(requested)));
+    const previous = state.allocations[index];
+    const delta = value - previous;
+    const others = [0, 1, 2].filter((item) => item !== index);
+    state.allocations[index] = value;
+    if (delta > 0) {
+      let remaining = delta;
+      others.forEach((other) => {
+        const reduction = Math.min(state.allocations[other], remaining);
+        state.allocations[other] -= reduction;
+        remaining -= reduction;
+      });
+      if (remaining > 0) state.allocations[index] -= remaining;
+    } else if (delta < 0) {
+      let remaining = -delta;
+      others.forEach((other) => {
+        const addition = Math.min(100 - state.allocations[other], remaining);
+        state.allocations[other] += addition;
+        remaining -= addition;
+      });
+    }
+    renderAllocationValues();
+  }
+
+  function budgetValue() {
+    const raw = $("#budget-total").value.trim();
+    if (raw === "") return null;
+    const value = Number(raw);
+    return Number.isFinite(value) && value >= 0 ? value : null;
+  }
+
+  function renderBudgetControls() {
+    state.budget = state.data.budget_rules.default_hypothetical_budget_usd;
+    const buckets = state.data.budget_rules.allocation_buckets;
+    $("#allocation-controls").innerHTML = buckets.map((bucket, index) => `<div class="allocation-row">
+      <label for="allocation-${index}"><span>${escapeHTML(bucket)}</span><output id="allocation-percent-${index}" for="allocation-${index}">${state.allocations[index]}%</output></label>
+      <input id="allocation-${index}" data-allocation-index="${index}" type="range" min="0" max="100" step="1" value="${state.allocations[index]}">
+      <strong id="allocation-amount-${index}"></strong>
+    </div>`).join("");
+
+    $("#unit-cost-inputs").innerHTML = buckets.map((bucket, index) => `<div class="unit-cost-row">
+      <span>${escapeHTML(bucket)}</span>
+      <label>Cost per user-defined unit <input data-unit-cost="${index}" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Not verified"></label>
+      <label>Unit definition <input data-unit-name="${index}" type="text" placeholder="e.g., service episode"></label>
+      <output id="unit-output-${index}">No unit assumption entered</output>
+    </div>`).join("");
+
+    $$('[data-allocation-index]').forEach((input) => input.addEventListener("input", () => rebalanceAllocation(Number(input.dataset.allocationIndex), Number(input.value))));
+    $("#budget-total").addEventListener("input", renderAllocationValues);
+    $$('[data-unit-cost], [data-unit-name]').forEach((input) => input.addEventListener("input", renderAllocationValues));
+    $("#budget-form").addEventListener("submit", (event) => event.preventDefault());
+    $("#scenario-reset").addEventListener("click", resetScenario);
+    $("#scenario-copy").addEventListener("click", copyScenario);
+    $("#scenario-download").addEventListener("click", downloadScenario);
+    renderAllocationValues();
+  }
+
+  function renderAllocationValues() {
+    state.budget = budgetValue();
+    const sum = state.allocations.reduce((total, value) => total + value, 0);
+    state.allocations.forEach((percent, index) => {
+      const input = $(`#allocation-${index}`);
+      if (input) input.value = String(percent);
+      $(`#allocation-percent-${index}`).textContent = `${percent}%`;
+      $(`#allocation-amount-${index}`).textContent = state.budget === null ? "Enter a hypothetical amount" : formatUSD(state.budget * percent / 100);
+
+      const costInput = $(`[data-unit-cost="${index}"]`);
+      const nameInput = $(`[data-unit-name="${index}"]`);
+      if (!costInput || !nameInput) return;
+      const costRaw = costInput.value.trim();
+      const cost = costRaw === "" ? null : Number(costRaw);
+      const unit = nameInput.value.trim();
+      const output = $(`#unit-output-${index}`);
+      if (cost === null && unit === "") output.textContent = "No unit assumption entered";
+      else if (!Number.isFinite(cost) || cost <= 0) output.textContent = "Enter a unit cost greater than $0";
+      else if (!unit) output.textContent = "Add a unit definition before calculating";
+      else if (state.budget === null) output.textContent = "Enter a hypothetical funding amount";
+      else output.textContent = `${Math.floor((state.budget * percent / 100) / cost).toLocaleString("en-US")} ${unit} · arithmetic only`;
+    });
+    $("#allocation-total").innerHTML = `<strong>${sum}% allocated</strong><span>${sum === 100 ? "Buckets are mutually exclusive and sum to 100%. Interface starting point only—not a recommendation." : "Allocation must total 100%."}</span>`;
+  }
+
+  function scenarioPayload() {
+    return {
+      scenario_type: "hypothetical additional funding; not a municipal commitment",
+      actual_uncommitted_available_usd: null,
+      hypothetical_budget_usd: state.budget,
+      allocations: state.data.budget_rules.allocation_buckets.map((bucket, index) => ({
+        bucket,
+        percent: state.allocations[index],
+        dollars: state.budget === null ? null : state.budget * state.allocations[index] / 100,
+        user_unit_cost_usd: $(`[data-unit-cost="${index}"]`).value.trim() === "" ? null : Number($(`[data-unit-cost="${index}"]`).value),
+        user_unit_definition: $(`[data-unit-name="${index}"]`).value.trim() || null
+      })),
+      eligibility_review_required: true,
+      outcome_projection: null,
+      notes: state.data.budget_rules.notes
+    };
+  }
+
+  function resetScenario() {
+    $("#budget-total").value = String(state.data.budget_rules.default_hypothetical_budget_usd);
+    state.allocations = [34, 33, 33];
+    $$('[data-unit-cost], [data-unit-name]').forEach((input) => { input.value = ""; });
+    $("#scenario-feedback").textContent = "Scenario reset.";
+    renderAllocationValues();
+  }
+
+  async function copyScenario() {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(scenarioPayload(), null, 2));
+      $("#scenario-feedback").textContent = "Hypothetical assumptions copied.";
+    } catch (error) {
+      $("#scenario-feedback").textContent = "Copy was unavailable. Use Export JSON instead.";
+    }
+  }
+
+  function downloadScenario() {
+    const blob = new Blob([JSON.stringify(scenarioPayload(), null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "providence-hypothetical-budget-scenario.json";
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    $("#scenario-feedback").textContent = "Hypothetical scenario exported.";
+  }
+
+  function renderAccountability() {
+    $("#kpi-table-body").innerHTML = state.data.pathway.map((item) => `<tr>
+      <td data-label="Proposed indicator"><strong>${escapeHTML(item.measure)}</strong><small>${escapeHTML(item.stage)} stage</small></td>
+      <td data-label="Baseline"><strong class="missing-value">Baseline not obtained</strong></td>
+      <td data-label="Likely data owner">${escapeHTML(item.owner)}</td>
+      <td data-label="Cadence / status"><strong>Quarterly — proposed</strong><small>Definitions and cohort dates required</small></td>
+    </tr>`).join("");
+
+    $("#data-gap-list").innerHTML = state.data.data_gaps.map((gap, index) => {
+      const custodian = gapCustodians[index];
+      const owner = custodian.source ? externalLink(source(custodian.source).url, custodian.owner) : escapeHTML(custodian.owner);
+      return `<article><span>${String(index + 1).padStart(2, "0")}</span><div><h4>${escapeHTML(gap)}</h4><p>Likely custodian: ${owner}</p></div></article>`;
+    }).join("");
+
+    $("#verification-list").innerHTML = state.data.verification_log.map((item) => `<li>${escapeHTML(item)}</li>`).join("");
+    $("#source-registry").innerHTML = Object.entries(state.data.sources).map(([id, item]) => `<article>
+      <div><span>${escapeHTML(id)}</span><strong>${escapeHTML(item.publisher)}</strong></div>
+      <h4>${externalLink(item.url, item.title)}</h4>
+      <dl><div><dt>Published</dt><dd>${escapeHTML(item.published || "Not recorded")}</dd></div><div><dt>Locator</dt><dd>${escapeHTML(item.locator || "No page locator recorded")}</dd></div><div><dt>Access status</dt><dd>${escapeHTML(item.access)}</dd></div></dl>
+      <p>${escapeHTML(item.limit)}</p>
+    </article>`).join("");
+  }
+
+  function attachProgramControls() {
+    $("#program-search").addEventListener("input", (event) => {
+      state.programQuery = event.target.value;
+      renderPrograms();
+    });
+    $("#program-period").addEventListener("change", (event) => {
+      state.programPeriod = event.target.value;
+      renderPrograms();
+    });
+  }
+
+  function renderAll() {
+    renderBrief();
+    renderFunding();
+    renderPrograms();
+    attachProgramControls();
+    renderPathway();
+    renderForestChart();
+    renderMortalityChart();
+    renderEvidenceFilters();
+    renderEvidenceList();
+    renderPolicyTabs();
+    renderPolicyDetail();
+    renderBudgetControls();
+    renderAccountability();
+    const eligibility = source(state.data.budget_rules.eligibility_source);
+    $("#eligibility-link").href = eligibility.url;
+    $("#eligibility-link").target = "_blank";
+    $("#eligibility-link").rel = "noopener noreferrer";
+  }
+
+  function showLoadError(error) {
+    const intro = $(".decision-intro-copy");
+    const notice = document.createElement("p");
+    notice.className = "data-load-error";
+    notice.textContent = "Decision-support evidence could not be loaded. The map and academic proposal remain available; no missing values have been substituted.";
+    intro.append(notice);
+    console.error("Decision tool initialization failed", error);
+  }
+
+  async function initializeDecisionTool() {
+    try {
+      const response = await fetch(DATA_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Evidence request failed with ${response.status}`);
+      const data = await response.json();
+      validateEvidence(data);
+      state.data = data;
+      renderAll();
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) requestAnimationFrame(() => requestAnimationFrame(() => {
+          const root = document.documentElement;
+          const priorBehavior = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          target.scrollIntoView({ block: "start" });
+          root.style.scrollBehavior = priorBehavior;
+        }));
+      }
+      window.__decisionTool = {
+        ready: true,
+        sourceCount: Object.keys(data.sources).length,
+        metricCount: data.metrics.length,
+        programCount: data.programs.length,
+        evidenceCount: data.evidence.length,
+        pathwayCount: data.pathway.length,
+        getScenario: scenarioPayload,
+        rebalanceAllocation,
+        resetScenario
+      };
+    } catch (error) {
+      window.__decisionTool = { ready: false, error: String(error) };
+      showLoadError(error);
+    }
+  }
+
+  initializeDecisionTool();
+})();

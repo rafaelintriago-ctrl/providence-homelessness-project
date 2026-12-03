@@ -11,7 +11,18 @@ Brown University · MPA 2479 · AI & Policy Lab
 
 ### Interactive website design
 
-The map-led interface presents a selectable 2024 evidence briefing, a filterable public-service layer, a location directory and an exploratory policy comparison. The redesign uses a locally vendored copy of MapLibre GL JS with custom dark cartography rendered from OpenFreeMap vector tiles and an OpenStreetMap raster fallback, so the map engine, service markers and controls remain available on GitHub Pages without relying on a JavaScript CDN or API key. [Service locations CSV](docs/service_locations.csv) records the selected public service addresses, categories, provider links and source coordinates.
+The map-led interface presents a selectable 2024 evidence briefing, a filterable public-service layer, a location directory and an evidence-bound municipal decision-support sequence. The redesign uses a locally vendored copy of MapLibre GL JS with custom dark cartography rendered from OpenFreeMap vector tiles and an OpenStreetMap raster fallback, so the map engine, service markers and controls remain available on GitHub Pages without relying on a JavaScript CDN or API key. [Service locations CSV](docs/service_locations.csv) records the selected public service addresses, categories, provider links and source coordinates.
+
+The decision-support sequence includes:
+
+- a funding explorer that keeps calendar-year 2025 settlement aggregates separate from selected FY2025 housing-program records;
+- a non-linear service pathway that explicitly allows housing before treatment and preserves missing baselines;
+- an outcome-specific academic evidence explorer and four-option comparison with no combined score or ranking;
+- a hypothetical additional-funding sandbox whose three buckets always sum to 100 percent;
+- an accountability framework with proposed indicators, likely data owners, priority data requests and a 15-record source registry; and
+- the complete pre-existing academic proposal, datasets, methods and limitations.
+
+The canonical interface evidence is [municipal_evidence.json](docs/research/municipal_evidence.json). It contains 15 sources, 19 measures, six selected local program records, nine academic evidence records, six proposed pathway stages and four policy options. Reported municipal figures, external studies, hypothetical assumptions and proposed measures are visually and semantically distinguished. Missing balances, unit costs, capacity, baselines and outcome projections remain missing; the interface never converts them to zero.
 
 Coordinates are rounded to two decimal places as published by Prevent Overdose RI; this is an illustrative sample, not a comprehensive inventory or an accessibility analysis. No personal locations, service capacity or historical trend are inferred. Design inspiration: [The Refugee Project](https://therefugeeproject.org/).
 
@@ -22,6 +33,23 @@ python3 -m http.server 8000 --directory docs
 ```
 
 Then open `http://localhost:8000/`.
+
+Validate the evidence references and non-fabrication constraints with Node.js:
+
+```bash
+node scripts/validate_decision_tool.mjs
+```
+
+The validator checks record counts, source and evidence links, allowed qualifiers, required website sections and the required null values for current available funds, unit costs and pathway baselines. It also checks that the exported budget scenario contains no projected outcome.
+
+### Decision-support limitations
+
+- The six local program records are selected evidence records, not a complete city ledger and not a distribution of all opioid settlement funds.
+- Accounting measures labeled allocated, encumbered and spent are distinct and must not be added together. The spent/allocated figure is descriptive arithmetic based on rounded reported values, not a performance score.
+- Program records cover different reporting periods and funding streams. Four FY2025 amounts were text-extracted from the City's housing report and still require visual page verification.
+- The statewide overdose figure is not a Providence count. The external studies are not Providence-specific effect estimates and cannot supply local costs, capacity or projected outcomes.
+- The map is approximate and non-exhaustive. It shows selected public services, never individuals, and does not establish current openings or treatment capacity.
+- The hypothetical budget tool is arithmetic only. Its starting amount and allocation percentages are interface assumptions, not current city funds or a recommendation. Every proposed use still requires eligibility review.
 
 ## Policy question (revised for Checkpoint 3)
 

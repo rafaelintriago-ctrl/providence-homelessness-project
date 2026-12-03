@@ -19,10 +19,12 @@
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
       <a href="#explore">Map</a>
-      <a href="#problem">Question</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#alternatives">Policy</a>
-      <a href="#map-method">Method</a>
+      <a href="#funding">Funding</a>
+      <a href="#pathway">Pathway</a>
+      <a href="#evidence-explorer">Evidence</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#accountability">Accountability</a>
+      <a href="#research">Proposal</a>
     </nav>
     <p class="course-mark">Brown University · MPA 2479</p>
   </header>
@@ -97,6 +99,11 @@
               <button class="metric-option" type="button" data-metric="substance" aria-pressed="false"><span>21</span>Chronic substance use</button>
             </div>
             <p class="rail-note">Reported citywide categories may overlap, are not limited to unsheltered people, and must not be summed. They are not marker counts.</p>
+            <div class="rail-finance" aria-label="Separate 2025 municipal spending measure">
+              <span>Calendar-year 2025</span>
+              <strong id="rail-spent">≈$1.12M spent</strong>
+              <small>Opioid settlement funds · a separate reporting universe</small>
+            </div>
           </div>
 
           <div id="services-panel" class="rail-panel" role="tabpanel" aria-labelledby="tab-services" hidden>
@@ -111,6 +118,292 @@
           <p class="rail-source">Source: City of Providence 2025–2029 Consolidated Plan, NA-40, p. 87.</p>
         </div>
       </aside>
+    </section>
+
+    <section class="decision-suite" id="decision-support" aria-labelledby="decision-title">
+      <header class="decision-intro reveal">
+        <div>
+          <p class="section-label">Municipal decision support / initial desk review</p>
+          <h2 id="decision-title">Where can Providence invest — and what must it measure next?</h2>
+        </div>
+        <div class="decision-intro-copy">
+          <p>This exploratory tool organizes reported city activity, external research and unresolved implementation questions. It does not recommend a final allocation, verify real-time capacity or predict local outcomes.</p>
+          <p class="review-stamp">Evidence reviewed December 3, 2026 · Academic project, not an official City platform</p>
+        </div>
+      </header>
+
+      <div class="evidence-key" aria-label="Evidence status key">
+        <span class="evidence-key-item is-actual"><i aria-hidden="true"></i>Reported municipal figure</span>
+        <span class="evidence-key-item is-study"><i aria-hidden="true"></i>External academic evidence</span>
+        <span class="evidence-key-item is-hypothetical"><i aria-hidden="true"></i>Hypothetical user scenario</span>
+        <span class="evidence-key-item is-proposed"><i aria-hidden="true"></i>Proposed measure / missing baseline</span>
+      </div>
+
+      <section class="decision-brief reveal" aria-labelledby="brief-title">
+        <div class="brief-heading">
+          <p class="section-label">Decision brief</p>
+          <h2 id="brief-title">Two reporting periods. Two different questions.</h2>
+          <p>Citywide homelessness measures describe reported need in 2024. Municipal settlement figures describe calendar-year spending activity in 2025. They are not a shared denominator and should not be combined.</p>
+        </div>
+        <div class="brief-columns">
+          <article class="brief-column is-need">
+            <div class="status-label actual">Reported municipal figure</div>
+            <p class="brief-period">Providence · 2024 PIT/HMIS narrative</p>
+            <div id="brief-need" class="brief-measures" aria-live="polite"></div>
+            <p class="brief-caveat">Categories may overlap, include sheltered people and must not be summed or used to calculate prevalence.</p>
+          </article>
+          <article class="brief-column is-spending">
+            <div class="status-label actual">Reported municipal figure</div>
+            <p class="brief-period">Providence · calendar year 2025</p>
+            <div id="brief-spending" class="brief-measures" aria-live="polite"></div>
+            <p class="brief-caveat">Allocated, encumbered and spent are distinct accounting measures—not additive spending categories or proof of performance.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="funding" aria-labelledby="funding-title">
+        <div class="tool-aside">
+          <p class="section-label">Follow the money</p>
+          <p class="tool-kicker">Municipal finance</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="funding-title">What the city reported spending in 2025</h2>
+            <p>Three rounded accounting measures from the City's official release are shown independently. The selected program records below are an evidence sample—not a complete ledger or a distribution of all settlement funds.</p>
+          </header>
+
+          <div id="funding-bars" class="funding-bars" aria-label="Reported 2025 opioid settlement accounting measures"></div>
+
+          <div class="funding-context">
+            <article>
+              <span>Long-horizon context</span>
+              <strong id="lifetime-receipts">≈$10M</strong>
+              <p>Expected over the 18-year settlement period. This is not current cash or an available balance.</p>
+            </article>
+            <article>
+              <span>Derived descriptive ratio</span>
+              <strong id="spent-ratio">≈68.7%</strong>
+              <p>Spent ÷ allocated, calculated from rounded reported figures. Not a compliance or performance rating.</p>
+            </article>
+            <article class="is-missing">
+              <span>Current uncommitted balance</span>
+              <strong>Not verified</strong>
+              <p>The rounded annual aggregates do not support a balance calculation.</p>
+            </article>
+          </div>
+
+          <div class="source-note" id="funding-source-note"></div>
+
+          <div class="program-explorer" aria-labelledby="program-table-title">
+            <div class="explorer-heading">
+              <div>
+                <p class="section-label">Selected local records</p>
+                <h3 id="program-table-title">Six program and investment records</h3>
+              </div>
+              <div class="program-controls">
+                <label>Search
+                  <input id="program-search" type="search" placeholder="Program or organization" autocomplete="off">
+                </label>
+                <label>Reporting period
+                  <select id="program-period">
+                    <option value="all">All records</option>
+                    <option value="2025">Calendar-year 2025</option>
+                    <option value="FY2025">FY2025</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <p class="table-summary" id="program-summary" role="status" aria-live="polite"></p>
+            <div class="table-scroll">
+              <table class="program-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Program</th>
+                    <th scope="col">Period</th>
+                    <th scope="col">Reported investment</th>
+                    <th scope="col">Reported activity</th>
+                    <th scope="col">Source and qualification</th>
+                  </tr>
+                </thead>
+                <tbody id="program-table-body"></tbody>
+              </table>
+            </div>
+            <p class="method-note">Do not sum these rows. Records span different reporting periods and funding streams; missing amounts remain unverified. Four FY2025 amounts were text-extracted from the City's housing report and await visual page verification.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="pathway" aria-labelledby="pathway-title">
+        <div class="tool-aside">
+          <p class="section-label">Service pathway</p>
+          <p class="tool-kicker">Coordination, not a gate</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="pathway-title">Follow a person, not a mandatory sequence</h2>
+            <p>Housing may occur before treatment, and treatment is voluntary. This proposed measurement pathway is not an observed funnel, sobriety requirement or operational placement tool.</p>
+          </header>
+          <div class="pathway-callout">
+            <strong>Parallel routes</strong>
+            <span>Outreach and assessment can connect people to housing, treatment, both or neither. Continuity and housing stability require separate denominators.</span>
+          </div>
+          <div id="pathway-diagram" class="pathway-diagram" aria-label="Interactive proposed service pathway"></div>
+          <div id="pathway-detail" class="pathway-detail" aria-live="polite"></div>
+          <nav id="pathway-links" class="resource-links" aria-label="Live state service resources"></nav>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="evidence-explorer" aria-labelledby="evidence-title">
+        <div class="tool-aside">
+          <p class="section-label">Academic evidence</p>
+          <p class="tool-kicker">External studies</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="evidence-title">What research suggests—and what it cannot predict here</h2>
+            <p>External studies inform specific outcomes. They are not effect estimates for Providence, do not supply local costs and cannot be combined into a single policy score.</p>
+          </header>
+
+          <div class="chart-grid">
+            <article class="evidence-figure">
+              <div class="status-label study">External academic evidence</div>
+              <h3>Housing First with support</h3>
+              <p>Three Baxter estimates, each interpreted within its own outcome and effect measure.</p>
+              <div id="forest-chart" class="forest-chart" aria-label="Forest-style chart of Baxter Housing First effect estimates"></div>
+              <p class="chart-note">Reference line = 1. For housing, values above 1 favor Housing First; for service use, values below 1 indicate fewer visits or hospitalizations. Four trials; high risk of bias.</p>
+            </article>
+            <article class="evidence-figure">
+              <div class="status-label study">External observational evidence</div>
+              <h3>Mortality in and out of treatment</h3>
+              <p>Sordo pooled overdose mortality rates, shown within each medication only.</p>
+              <div id="mortality-chart" class="mortality-chart" aria-label="Paired mortality rates in and out of opioid substitution treatment"></div>
+              <p class="chart-note">Deaths per 1,000 person-years. Observational cohorts; not homelessness-specific, not a causal Providence estimate and not a medication ranking.</p>
+            </article>
+          </div>
+
+          <div class="evidence-browser">
+            <div class="explorer-heading">
+              <div>
+                <p class="section-label">Study record explorer</p>
+                <h3>Nine outcome-specific evidence records</h3>
+              </div>
+              <div id="evidence-filters" class="evidence-filters" role="group" aria-label="Filter evidence by policy option"></div>
+            </div>
+            <div id="evidence-list" class="evidence-list"></div>
+          </div>
+
+          <div class="policy-comparison" id="policy-compare">
+            <div class="explorer-heading">
+              <div>
+                <p class="section-label">Policy comparison</p>
+                <h3>Compare evidence without ranking the options</h3>
+              </div>
+              <p>No numeric scores, projected local outcomes or final recommendation are supplied.</p>
+            </div>
+            <div id="policy-option-tabs" class="policy-option-tabs" role="tablist" aria-label="Evidence-linked policy options"></div>
+            <div id="policy-option-detail" class="policy-option-detail" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="scenarios" aria-labelledby="scenario-title">
+        <div class="tool-aside">
+          <p class="section-label">Budget sandbox</p>
+          <p class="tool-kicker">Hypothetical only</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="scenario-title">Test an additional-funding scenario</h2>
+            <p>Allocate a user-entered hypothetical amount across three mutually exclusive buckets. This arithmetic does not represent current city funds, establish eligibility or predict treatment, housing or overdose outcomes.</p>
+          </header>
+          <div class="scenario-warning">
+            <div class="status-label hypothetical">Hypothetical user scenario</div>
+            <strong>Actual current available balance: Not verified</strong>
+            <p>A generic housing or behavioral health program does not automatically qualify for opioid settlement funding. Every use requires eligibility review.</p>
+            <a id="eligibility-link" href="#">Review Rhode Island allowable and ineligible activities</a>
+          </div>
+
+          <form id="budget-form" class="budget-form">
+            <label class="budget-input">Hypothetical additional funding
+              <span class="currency-field"><span>$</span><input id="budget-total" type="number" min="0" step="1000" value="500000" inputmode="decimal"></span>
+              <small>User assumption · not an available municipal balance</small>
+            </label>
+            <div id="allocation-controls" class="allocation-controls"></div>
+            <div class="allocation-total" id="allocation-total" role="status" aria-live="polite"></div>
+
+            <details class="unit-costs">
+              <summary>Optional unit-cost assumptions</summary>
+              <p>Inputs start empty. If both a cost and unit definition are supplied, the tool performs division only; it does not estimate capacity, success or outcomes.</p>
+              <div id="unit-cost-inputs"></div>
+            </details>
+
+            <div class="scenario-actions">
+              <button type="button" id="scenario-reset">Reset scenario</button>
+              <button type="button" id="scenario-copy">Copy assumptions</button>
+              <button type="button" id="scenario-download">Export JSON</button>
+              <span id="scenario-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="accountability" aria-labelledby="accountability-title">
+        <div class="tool-aside">
+          <p class="section-label">Accountability</p>
+          <p class="tool-kicker">Measure before judging</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="accountability-title">Define cohorts, owners and baselines first</h2>
+            <p>The following indicators are proposed—not reported performance. Suggested quarterly reporting is a proposal. Denominators, cohort dates, data dictionaries and suppression rules must be defined before rates are calculated.</p>
+          </header>
+          <div class="accountability-banner">
+            <div class="status-label proposed">Proposed measure / missing baseline</div>
+            <strong>No scores, targets or performance percentages are available.</strong>
+          </div>
+          <div class="table-scroll">
+            <table class="kpi-table">
+              <thead>
+                <tr>
+                  <th scope="col">Proposed indicator</th>
+                  <th scope="col">Baseline</th>
+                  <th scope="col">Likely data owner</th>
+                  <th scope="col">Cadence / status</th>
+                </tr>
+              </thead>
+              <tbody id="kpi-table-body"></tbody>
+            </table>
+          </div>
+          <div class="formula-note">
+            <span>Proposed fiscal indicator</span>
+            <strong>Cost per retained placement = matching-cohort expenditure ÷ verified 12-month retained placements</strong>
+            <p>Current result: <b>Unavailable</b>. Both inputs are missing; a missing or zero denominator must never produce a rate.</p>
+          </div>
+
+          <div class="data-requests">
+            <div class="explorer-heading">
+              <div>
+                <p class="section-label">Priority data requests</p>
+                <h3>What the Mayor's Office would need next</h3>
+              </div>
+              <p>Request aggregate data and definitions—not personally identifying records.</p>
+            </div>
+            <div id="data-gap-list" class="data-gap-list"></div>
+          </div>
+
+          <div class="verification-ledger">
+            <details open>
+              <summary>Verification log and explicit limitations</summary>
+              <ul id="verification-list"></ul>
+            </details>
+            <details>
+              <summary>Source registry — 15 records</summary>
+              <div id="source-registry" class="source-registry"></div>
+            </details>
+          </div>
+          <p class="ai-disclosure"><strong>AI disclosure:</strong> AI assisted with source transcription, interface development and organization. This targeted desk review is not an audit, not a systematic review and has not received independent human verification.</p>
+        </div>
+      </section>
     </section>
 
     <article class="research" id="research">
@@ -248,5 +541,6 @@
 
   <script src="vendor/maplibre-gl.js"></script>
   <script src="app.js"></script>
+  <script src="decision-tool.js"></script>
 </body>
 </html>
