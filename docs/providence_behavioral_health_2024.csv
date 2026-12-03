@@ -1,0 +1,5 @@
+data_year,geography,measure,value,unit,source_document,source_printed_page,notes
+2024,Providence RI,mental_illness,128,people,City of Providence 2025-2029 Consolidated Plan,87,Reported narrative category; overlap possible; not restricted to unsheltered people
+2024,Providence RI,chronic_substance_abuse,21,people,City of Providence 2025-2029 Consolidated Plan,87,Source terminology; overlap possible; not restricted to unsheltered people
+2024,Providence RI,co_occurring_mental_illness_and_substance_use,120,people,City of Providence 2025-2029 Consolidated Plan,87,Overlap possible; not restricted to unsheltered people
+2024,Providence RI,chronically_homeless,408,people,City of Providence 2025-2029 Consolidated Plan,87,Reported narrative count; not a denominator for behavioral health categories
