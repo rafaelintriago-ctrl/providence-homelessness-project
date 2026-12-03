@@ -2,6 +2,12 @@
 Brown MPA project examining homelessness in Providence, Rhode Island.
 # Homelessness in Providence, Rhode Island
 
+## Checkpoint 3 — Project website
+
+**GitHub Pages address (pending activation):** https://rafaelintriago-ctrl.github.io/providence-homelessness-project/
+
+The [website source](docs/index.html) presents the policy question, audience, preliminary evidence, proposed alternatives, evaluation criteria, and limitations. The [supporting CSV](docs/providence_pit_2024.csv) reproduces the Checkpoint 2 extraction. Publish from `main` / `/docs` in Settings → Pages; the address above is not confirmed live until deployment succeeds.
+
 ## Policy Question
 
 What factors are associated with the rise in homelessness affecting Providence, Rhode Island, and what policy options are available to the City of Providence to address the problem?
