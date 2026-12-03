@@ -9,6 +9,10 @@ Brown University · MPA 2479 · AI & Policy Lab
 
 [Website source](docs/index.html) | [Behavioral health dataset](docs/providence_behavioral_health_2024.csv) | [Original homelessness dataset](docs/providence_pit_2024.csv)
 
+### Interactive website design
+
+The map-led interface presents a selectable 2024 evidence panel, an interactive Leaflet / OpenStreetMap map, a filterable service directory and an exploratory policy comparison. [Service locations CSV](docs/service_locations.csv) records the selected public service addresses, categories, provider links and source coordinates. Coordinates are rounded to two decimal places as published by Prevent Overdose RI; this is an illustrative sample, not a comprehensive inventory or an accessibility analysis. No personal locations, service capacity or historical trend are inferred. Design inspiration: [The Refugee Project](https://therefugeeproject.org/).
+
 ## Policy question (revised for Checkpoint 3)
 
 How can the City of Providence address persistent homelessness among individuals experiencing mental health and substance use disorders through more effective treatment and recovery services?
