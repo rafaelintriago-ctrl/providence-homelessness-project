@@ -11,7 +11,17 @@ Brown University · MPA 2479 · AI & Policy Lab
 
 ### Interactive website design
 
-The map-led interface presents a selectable 2024 evidence panel, an interactive Leaflet / OpenStreetMap map, a filterable service directory and an exploratory policy comparison. [Service locations CSV](docs/service_locations.csv) records the selected public service addresses, categories, provider links and source coordinates. Coordinates are rounded to two decimal places as published by Prevent Overdose RI; this is an illustrative sample, not a comprehensive inventory or an accessibility analysis. No personal locations, service capacity or historical trend are inferred. Design inspiration: [The Refugee Project](https://therefugeeproject.org/).
+The map-led interface presents a selectable 2024 evidence briefing, a filterable public-service layer, a location directory and an exploratory policy comparison. The redesign uses a locally vendored copy of MapLibre GL JS with custom dark cartography rendered from OpenFreeMap vector tiles and an OpenStreetMap raster fallback, so the map engine, service markers and controls remain available on GitHub Pages without relying on a JavaScript CDN or API key. [Service locations CSV](docs/service_locations.csv) records the selected public service addresses, categories, provider links and source coordinates.
+
+Coordinates are rounded to two decimal places as published by Prevent Overdose RI; this is an illustrative sample, not a comprehensive inventory or an accessibility analysis. No personal locations, service capacity or historical trend are inferred. Design inspiration: [The Refugee Project](https://therefugeeproject.org/).
+
+Run the site locally from the repository root:
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Then open `http://localhost:8000/`.
 
 ## Policy question (revised for Checkpoint 3)
 
