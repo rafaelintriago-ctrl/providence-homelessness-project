@@ -1,38 +1,34 @@
 # providence-homelessness-project
-Brown MPA project examining homelessness in Providence, Rhode Island.
-# Homelessness in Providence, Rhode Island
+# Beyond Shelter: Mental health, substance use and persistent homelessness in Providence
+
+Brown University · MPA 2479 · AI & Policy Lab
 
 ## Checkpoint 3 — Project website
 
-**GitHub Pages address (pending activation):** https://rafaelintriago-ctrl.github.io/providence-homelessness-project/
+**GitHub Pages:** https://rafaelintriago-ctrl.github.io/providence-homelessness-project/
 
-The [website source](docs/index.html) presents the policy question, audience, preliminary evidence, proposed alternatives, evaluation criteria, and limitations. The [supporting CSV](docs/providence_pit_2024.csv) reproduces the Checkpoint 2 extraction. Publish from `main` / `/docs` in Settings → Pages; the address above is not confirmed live until deployment succeeds.
+[Website source](docs/index.html) | [Behavioral health dataset](docs/providence_behavioral_health_2024.csv) | [Original homelessness dataset](docs/providence_pit_2024.csv)
 
-## Policy Question
+## Policy question (revised for Checkpoint 3)
 
-What factors are associated with the rise in homelessness affecting Providence, Rhode Island, and what policy options are available to the City of Providence to address the problem?
+How can the City of Providence address persistent homelessness among individuals experiencing mental health and substance use disorders through more effective treatment and recovery services?
 
-## Audience
+**Audience:** Mayor's Office, City of Providence.  
+**Shadow organization:** Rhode Island Coalition to End Homelessness.
 
-The primary audience for this project is the Mayor's Office, City of Providence.
+The revised project investigates treatment access and continuity of care alongside housing stability without assuming mental illness or substance use is the primary cause of homelessness. Housing affordability remains relevant context.
 
-The Rhode Island Coalition to End Homelessness will serve as the shadow organization for the project.
+### Preliminary evidence
 
-## Proposed Data Sources
+The 2025–2029 City of Providence Consolidated Plan (NA-40, p. 87) reports 128 individuals with mental illness, 21 with chronic substance abuse (source terminology), 120 with co-occurring mental illness and substance use, and 408 chronically homeless individuals. These categories may overlap; they are not restricted to unsheltered people, must not be summed, and cannot establish causation. The new CSV is transcribed from the [saved narrative excerpt](data/providence_page87_narrative.txt).
 
-The project will draw from several sources, including:
+### Proposed alternatives and criteria
 
-- Rhode Island Coalition to End Homelessness — Point-in-Time Count and homelessness data
-- City of Providence — housing, homelessness, and open-data resources
-- U.S. Census Bureau — demographic, income, poverty, and housing data
-- Federal Reserve Economic Data (FRED) — labor market and economic indicators
-- Harvard Joint Center for Housing Studies — housing costs and affordability research
+Alternatives: status quo; voluntary treatment and recovery expansion; Housing First; integrated housing, treatment and case management. Criteria: housing effectiveness, mental health outcomes, substance use outcomes, fiscal impact, sustainability, feasibility, and equity/access.
 
-## Intended Product
+Additional sources to investigate include BHDDH, HUD, the Rhode Island Coalition to End Homelessness, city opioid settlement spending, community providers and Census ACS. The project will examine service gaps, costs and municipal authority before recommending a policy.
 
-The final product will be a policy analysis examining the major factors associated with homelessness in Providence.
-
-The analysis will combine homelessness, housing, demographic, and economic data to identify patterns and evaluate potential explanations for the increase in homelessness affecting the city. The project will present the findings in a clear format intended to inform policymakers in the Providence Mayor's Office.
+The original Checkpoint 2 work below is retained as a historical record of the broader project scope.
 
 ## Checkpoint 2 - Data Collection
 
