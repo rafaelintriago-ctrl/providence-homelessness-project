@@ -1,0 +1,779 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-03",
+  "purpose": "Evidence base for an exploratory Providence municipal decision tool; not an official city platform or clinical referral tool.",
+  "sources": {
+    "city_settlement": {
+      "title": "Mayor Brett Smiley Releases 2025 Opioid Settlement Fund Annual Report",
+      "publisher": "City of Providence",
+      "published": "2026-09-01",
+      "url": "https://www.providenceri.gov/mayor-brett-smiley-releases-2025-opioid-settlement-fund-annual-report/",
+      "locator": "Official release, paragraphs reporting aggregate finances and outputs, EBCAP and Project Weber/RENEW",
+      "access": "HTML directly inspected",
+      "limit": "Release summarizes the annual report; full project-level report PDF inaccessible during review. Release also uses broad $1.2M+ investment language, distinct from $1.12M actual expenditure; do not reconcile without ledger."
+    },
+    "city_housing": {
+      "title": "FY2025 Housing Progress Report",
+      "publisher": "City of Providence",
+      "published": "2025-10",
+      "url": "https://www.providenceri.gov/wp-content/uploads/2025/10/City-of-Prov-FY2025-Housing-Progress-Report-10.25.25a.pdf",
+      "locator": "Printed pp. 21–23",
+      "access": "Web-extracted PDF text inspected; page screenshot attempts failed",
+      "limit": "Fiscal-year measures; not the same reporting universe as calendar-year opioid settlement release. Award/investment is not necessarily actual spend. Cross-check original page visuals before publication if possible."
+    },
+    "city_plan": {
+      "title": "2025–2029 Consolidated Plan",
+      "publisher": "City of Providence",
+      "published": "2025",
+      "url": "https://www.providenceri.gov/wp-content/uploads/2025/10/2025-2029-Consolidated-Plan.pdf#page=87",
+      "locator": "NA-40 narrative, printed p. 87",
+      "access": "Previously extracted project source narrative data/providence_page87_narrative.txt and existing docs/providence_behavioral_health_2024.csv",
+      "limit": "Reported 2024 PIT/HMIS narrative categories overlap; not reconciled to original CoC records."
+    },
+    "state_settlement": {
+      "title": "Opioid Settlement Municipal Incentive Fund",
+      "publisher": "Rhode Island EOHHS",
+      "url": "https://eohhs.ri.gov/initiatives/opioid-settlement-advisory-committee/opioid-settlement-municipal-incentive-fund",
+      "locator": "Allowable and Ineligible Activities; Task 1",
+      "access": "HTML directly inspected",
+      "limit": "Specific incentive program guidance; consult governing agreements and city HHS on exact proposed uses. Not evidence of a Providence award."
+    },
+    "state_overdose": {
+      "title": "Overdose Death Data",
+      "publisher": "Prevent Overdose RI / RIDOH Office of the State Medical Examiners",
+      "url": "https://preventoverdoseri.org/overdose-deaths/",
+      "locator": "Statewide 2025 headline and notes",
+      "access": "HTML directly inspected",
+      "limit": "Statewide all fatal overdoses, not necessarily opioid-only, Providence-specific or homelessness-specific. Pending confirmations and dashboard transition can change figures."
+    },
+    "ccbhc": {
+      "title": "RI Certified Community Behavioral Health Clinics",
+      "publisher": "Rhode Island BHDDH",
+      "url": "https://bhddh.ri.gov/CCBHC",
+      "locator": "Clinic list and service/eligibility description",
+      "access": "HTML directly inspected",
+      "limit": "Program description, not actual waiting times or capacity."
+    },
+    "shelter_dashboard": {
+      "title": "Emergency Shelter Data Dashboard",
+      "publisher": "Rhode Island Executive Office of Housing",
+      "url": "https://housing.ri.gov/data-reports/emergency-shelter-data-dashboard?language=en",
+      "locator": "Dashboard description",
+      "access": "HTML landing page directly inspected",
+      "limit": "Prior-night utilization and state-funded year-round beds; no underlying current counts captured; not a placement tool."
+    },
+    "hmis": {
+      "title": "Homeless Management Information System",
+      "publisher": "Rhode Island Coalition to End Homelessness",
+      "url": "https://rihomeless.org/hmis/",
+      "access": "Search result identified dashboard and data owner; full page could not be reopened",
+      "limit": "Link for investigation; no figures extracted."
+    },
+    "open_beds": {
+      "title": "Rhode Island Behavioral Health Open Beds — About",
+      "publisher": "RI BHDDH / Rhode Island Quality Institute",
+      "url": "https://ribhopenbeds.org/about/",
+      "access": "Search result description inspected",
+      "limit": "Availability changes; no bed counts captured. Not a substitute for historical wait-time data."
+    },
+    "home_base": {
+      "title": "Home Base Program",
+      "publisher": "The Providence Center",
+      "url": "https://www.providencecenter.org/home-base",
+      "access": "Search result program description inspected",
+      "limit": "Program existence and aim only; no outcome or capacity estimates."
+    },
+    "baxter": {
+      "title": "Effects of Housing First approaches on health and well-being of adults who are homeless or at risk of homelessness: systematic review and meta-analysis of randomised controlled trials",
+      "publisher": "Baxter AJ, Tweed EJ, Katikireddi SV, Thomson H. Journal of Epidemiology and Community Health",
+      "published": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6581117/",
+      "locator": "Abstract, Methods, Discussion",
+      "access": "Full HTML article inspected",
+      "limit": "Four RCT studies, high risk of bias; North American populations with complex health needs; not a Providence effect estimate. Housing First includes support."
+    },
+    "aubry": {
+      "title": "Effectiveness of permanent supportive housing and income assistance interventions for homeless individuals in high-income countries: a systematic review",
+      "publisher": "Aubry T et al. Lancet Public Health",
+      "published": "2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32504587/",
+      "doi": "10.1016/S2468-2667(20)30055-4",
+      "locator": "Abstract",
+      "access": "PubMed abstract directly inspected",
+      "limit": "Heterogeneous interventions; six-year subgroup ratios from one study; no measured psychiatric symptom or substance use benefit in reviewed studies."
+    },
+    "sordo": {
+      "title": "Mortality risk during and after opioid substitution treatment: systematic review and meta-analysis of cohort studies",
+      "publisher": "Sordo L et al. BMJ",
+      "published": "2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28446428/",
+      "doi": "10.1136/bmj.j1550",
+      "locator": "Abstract",
+      "access": "PubMed abstract directly inspected",
+      "limit": "Observational cohorts; selection/confounding; opioid-dependent populations, not homelessness-specific. No direct housing outcome or head-to-head medication effectiveness inference."
+    },
+    "act": {
+      "title": "The effectiveness of assertive community treatment for homeless populations with severe mental illness: a meta-analysis",
+      "publisher": "Coldwell CM and Bender WS. American Journal of Psychiatry",
+      "published": "2007",
+      "url": "https://psychiatryonline.org/doi/full/10.1176/ajp.2007.164.3.393",
+      "doi": "10.1176/ajp.2007.164.3.393",
+      "access": "Publisher search excerpt and NCBI review record; PubMed blocked on reopen",
+      "limit": "Older evidence and population-specific; no local prediction; use qualitative summary until full text verified."
+    },
+    "recovery": {
+      "title": "Recovery housing for substance use disorder: a systematic review",
+      "publisher": "Vilsaint CL et al. Frontiers in Public Health",
+      "published": "2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922849/",
+      "doi": "10.3389/fpubh.2025.1506412",
+      "access": "Full-text search excerpts and indexed abstract inspected",
+      "limit": "Evidence described as moderate; limited study diversity, models and cost-effectiveness; not a direct comparison with Housing First."
+    }
+  },
+  "metrics": [
+    {
+      "id": "settlement_expected",
+      "label": "Expected settlement receipts",
+      "value": 10000000,
+      "unit": "USD",
+      "period": "18-year settlement period",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "approximately",
+      "notes": "Expected lifetime receipts, not current cash or available budget"
+    },
+    {
+      "id": "settlement_allocated",
+      "label": "Allocated",
+      "value": 1630000,
+      "unit": "USD",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "approximately",
+      "notes": "Rounded amount"
+    },
+    {
+      "id": "settlement_encumbered",
+      "label": "Encumbered",
+      "value": 1260000,
+      "unit": "USD",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "approximately",
+      "notes": "Rounded amount; obligations, not expenditure"
+    },
+    {
+      "id": "settlement_spent",
+      "label": "Spent",
+      "value": 1120000,
+      "unit": "USD",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "approximately",
+      "notes": "Rounded actual spending reported by city"
+    },
+    {
+      "id": "projects",
+      "label": "Funded projects",
+      "value": 14,
+      "unit": "projects",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "reported",
+      "notes": ""
+    },
+    {
+      "id": "organizations",
+      "label": "Community-based organizations",
+      "value": 10,
+      "unit": "organizations",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "reported",
+      "notes": ""
+    },
+    {
+      "id": "people_reached",
+      "label": "People reached",
+      "value": 3000,
+      "unit": "people",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "more_than",
+      "notes": "No verified cross-project deduplication; not restricted to unhoused population"
+    },
+    {
+      "id": "connections",
+      "label": "People connected to additional care, treatment, housing or recovery supports",
+      "value": 1000,
+      "unit": "people",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "more_than",
+      "notes": "Connection does not establish completed treatment or sustained housing"
+    },
+    {
+      "id": "housing_supports",
+      "label": "Housing supports and housing-related services",
+      "value": 625,
+      "unit": "supports/services",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "more_than",
+      "notes": "Not unique people or housing placements"
+    },
+    {
+      "id": "naloxone_training",
+      "label": "People trained in naloxone and overdose response",
+      "value": 635,
+      "unit": "people",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "more_than",
+      "notes": ""
+    },
+    {
+      "id": "recovery_support",
+      "label": "People supported with recovery services and peer support",
+      "value": 461,
+      "unit": "people",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "reported",
+      "notes": ""
+    },
+    {
+      "id": "basic_needs",
+      "label": "Basic needs met",
+      "value": 4208,
+      "unit": "needs/supports",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "reported",
+      "notes": "Not people"
+    },
+    {
+      "id": "workforce",
+      "label": "Behavioral health workforce members trained, certified or hired",
+      "value": 100,
+      "unit": "people",
+      "period": "2025",
+      "scope": "Providence",
+      "source_id": "city_settlement",
+      "qualifier": "more_than",
+      "notes": ""
+    },
+    {
+      "id": "ri_overdose_2025",
+      "label": "Fatal overdoses",
+      "value": 219,
+      "unit": "deaths",
+      "period": "2025",
+      "scope": "Rhode Island statewide",
+      "source_id": "state_overdose",
+      "qualifier": "reported",
+      "notes": "Subject to pending confirmation; not a measure of city or homeless population"
+    },
+    {
+      "id": "ri_overdose_change",
+      "label": "Change in fatal overdoses versus 2024",
+      "value": -33.4,
+      "unit": "percent",
+      "period": "2025 vs 2024",
+      "scope": "Rhode Island statewide",
+      "source_id": "state_overdose",
+      "qualifier": "reported",
+      "notes": "Reported change; do not attribute to Providence programs"
+    },
+    {
+      "id": "chronic_homeless",
+      "label": "Chronically homeless individuals",
+      "value": 408,
+      "unit": "people",
+      "period": "2024 PIT/HMIS narrative",
+      "scope": "Providence",
+      "source_id": "city_plan",
+      "qualifier": "reported",
+      "notes": "Overlaps possible; not denominator"
+    },
+    {
+      "id": "mental",
+      "label": "Mental illness",
+      "value": 128,
+      "unit": "people",
+      "period": "2024 PIT/HMIS narrative",
+      "scope": "Providence",
+      "source_id": "city_plan",
+      "qualifier": "reported",
+      "notes": "Overlaps possible; not limited to unsheltered people"
+    },
+    {
+      "id": "substance",
+      "label": "Chronic substance abuse (source category)",
+      "value": 21,
+      "unit": "people",
+      "period": "2024 PIT/HMIS narrative",
+      "scope": "Providence",
+      "source_id": "city_plan",
+      "qualifier": "reported",
+      "notes": "Overlaps possible; not limited to unsheltered people"
+    },
+    {
+      "id": "cooccurring",
+      "label": "Co-occurring mental illness and substance use",
+      "value": 120,
+      "unit": "people",
+      "period": "2024 PIT/HMIS narrative",
+      "scope": "Providence",
+      "source_id": "city_plan",
+      "qualifier": "reported",
+      "notes": "Overlaps possible; not limited to unsheltered people"
+    }
+  ],
+  "programs": [
+    {
+      "id": "ebcap_outreach",
+      "organization": "East Bay Community Action Program",
+      "program": "Mobile outreach and overdose education",
+      "period": "2025",
+      "funding_usd": null,
+      "funding_type": null,
+      "source_id": "city_settlement",
+      "outputs": [
+        {
+          "label": "Individuals served",
+          "value": 1458,
+          "unit": "people"
+        },
+        {
+          "label": "Encounters",
+          "value": 3507,
+          "unit": "encounters"
+        },
+        {
+          "label": "Naloxone distributed",
+          "value": 2978,
+          "unit": "doses"
+        },
+        {
+          "label": "Basic needs supports",
+          "value": 3360,
+          "unit": "supports"
+        }
+      ],
+      "outcome_limit": "Service activity, not verified completed referrals, housing retention or clinical outcomes."
+    },
+    {
+      "id": "weber_opc",
+      "organization": "Project Weber/RENEW",
+      "program": "Overdose Prevention Center",
+      "period": "2025",
+      "funding_usd": null,
+      "funding_type": null,
+      "source_id": "city_settlement",
+      "outputs": [
+        {
+          "label": "Unique individuals enrolled",
+          "value": 760,
+          "unit": "people"
+        },
+        {
+          "label": "Visits",
+          "value": 8680,
+          "unit": "visits"
+        },
+        {
+          "label": "Referrals",
+          "value": 518,
+          "unit": "referrals"
+        },
+        {
+          "label": "Overdose or overamping interventions",
+          "value": 182,
+          "unit": "interventions"
+        },
+        {
+          "label": "Incidents requiring EMS",
+          "value": 2,
+          "unit": "incidents"
+        }
+      ],
+      "outcome_limit": "Do not interpret interventions as deaths prevented or referrals as completions. No comparison group."
+    },
+    {
+      "id": "amos_recovery",
+      "organization": "Amos House",
+      "program": "Recovery housing",
+      "period": "FY2025",
+      "funding_usd": 156824,
+      "funding_type": "reported investment",
+      "funding_source": "Opioid settlement",
+      "source_id": "city_housing",
+      "locator": "p.22",
+      "outputs": [],
+      "outcome_limit": "No verified placement/retention denominator or actual expenditure breakdown."
+    },
+    {
+      "id": "crossroads_rrh",
+      "organization": "Crossroads Rhode Island",
+      "program": "Rapid rehousing",
+      "period": "FY2025",
+      "funding_usd": 423613,
+      "funding_type": "reported investment",
+      "funding_source": null,
+      "source_id": "city_housing",
+      "locator": "p.21",
+      "outputs": [
+        {
+          "label": "Households helped to secure housing",
+          "value": 54,
+          "unit": "households"
+        }
+      ],
+      "outcome_limit": "Not individual persons; long-term housing retention and exact expenditure not supplied by cited passage. Not necessarily opioid funds."
+    },
+    {
+      "id": "amos_handup",
+      "organization": "Amos House",
+      "program": "A Hand Up",
+      "period": "FY2025",
+      "funding_usd": 315232,
+      "funding_type": "reported investment",
+      "funding_source": "CDBG and City General Funds",
+      "source_id": "city_housing",
+      "locator": "p.22",
+      "outputs": [],
+      "outcome_limit": "Funding for financial assistance and workforce supports; no outcome count verified."
+    },
+    {
+      "id": "soar",
+      "organization": "Rhode Island Coalition to End Homelessness",
+      "program": "SOAR disability benefits assistance",
+      "period": "FY2025",
+      "funding_usd": 75000,
+      "funding_type": "reported City General Funds support",
+      "funding_source": "City General Funds",
+      "source_id": "city_housing",
+      "locator": "p.22",
+      "outputs": [
+        {
+          "label": "Referrals",
+          "value": 200,
+          "unit": "referrals",
+          "qualifier": "plus"
+        },
+        {
+          "label": "Clients accepted for assistance",
+          "value": 100,
+          "unit": "clients",
+          "qualifier": "plus"
+        },
+        {
+          "label": "Federal disability benefit applications filed",
+          "value": 50,
+          "unit": "applications",
+          "qualifier": "plus"
+        }
+      ],
+      "outcome_limit": "Applications filed are not benefit approvals or housing placements."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "hf_housing",
+      "intervention": "Housing First with support",
+      "option_ids": [
+        "C",
+        "D"
+      ],
+      "study": "baxter",
+      "outcome": "Housed at 18–24 months",
+      "effect_measure": "Risk ratio",
+      "value": 2.46,
+      "ci95": [
+        1.58,
+        3.84
+      ],
+      "comparison": "Usual services",
+      "design": "Systematic review of randomized trials",
+      "interpretation": "Higher probability of being housed in the included studies; do not multiply by a local count to forecast placements."
+    },
+    {
+      "id": "hf_ed",
+      "intervention": "Housing First with support",
+      "option_ids": [
+        "C",
+        "D"
+      ],
+      "study": "baxter",
+      "outcome": "Emergency department visits",
+      "effect_measure": "Incidence rate ratio",
+      "value": 0.63,
+      "ci95": [
+        0.48,
+        0.82
+      ],
+      "comparison": "Usual services",
+      "design": "Systematic review of randomized trials"
+    },
+    {
+      "id": "hf_hospital",
+      "intervention": "Housing First with support",
+      "option_ids": [
+        "C",
+        "D"
+      ],
+      "study": "baxter",
+      "outcome": "Hospitalizations",
+      "effect_measure": "Incidence rate ratio",
+      "value": 0.76,
+      "ci95": [
+        0.7,
+        0.83
+      ],
+      "comparison": "Usual services",
+      "design": "Systematic review of randomized trials"
+    },
+    {
+      "id": "hf_clinical",
+      "intervention": "Housing First with support",
+      "option_ids": [
+        "C",
+        "D"
+      ],
+      "study": "baxter",
+      "outcome": "Mental health and substance use",
+      "effect_measure": null,
+      "value": null,
+      "ci95": null,
+      "interpretation": "No clear between-group difference; not proof of equivalence or zero effect."
+    },
+    {
+      "id": "psh_longterm",
+      "intervention": "Permanent supportive housing",
+      "option_ids": [
+        "C",
+        "D"
+      ],
+      "study": "aubry",
+      "outcome": "Long-term housing stability",
+      "effect_measure": null,
+      "value": null,
+      "ci95": null,
+      "interpretation": "Review reports improved housing stability, but not measurable benefit for symptom severity or substance use relative to usual services; clinical outcomes remain uncertain."
+    },
+    {
+      "id": "moud_methadone",
+      "intervention": "Retention in methadone treatment",
+      "option_ids": [
+        "B",
+        "D"
+      ],
+      "study": "sordo",
+      "outcome": "Pooled overdose mortality",
+      "effect_measure": "Deaths per 1,000 person-years",
+      "in_treatment": 2.6,
+      "out_of_treatment": 12.7,
+      "value": null,
+      "ci95": null,
+      "design": "Meta-analysis of observational cohorts",
+      "interpretation": "Association with lower mortality in treatment; not a Providence prediction or causal estimate."
+    },
+    {
+      "id": "moud_buprenorphine",
+      "intervention": "Retention in buprenorphine treatment",
+      "option_ids": [
+        "B",
+        "D"
+      ],
+      "study": "sordo",
+      "outcome": "Pooled overdose mortality",
+      "effect_measure": "Deaths per 1,000 person-years",
+      "in_treatment": 1.4,
+      "out_of_treatment": 4.6,
+      "value": null,
+      "ci95": null,
+      "design": "Meta-analysis of observational cohorts",
+      "interpretation": "Compare in/out treatment within medication only; cohorts differ, no medication ranking."
+    },
+    {
+      "id": "act",
+      "intervention": "Assertive community treatment",
+      "option_ids": [
+        "B",
+        "D"
+      ],
+      "study": "act",
+      "outcome": "Homelessness and psychiatric symptoms",
+      "effect_measure": null,
+      "value": null,
+      "ci95": null,
+      "interpretation": "Older review suggests benefits relative to standard case management in severe mental illness; source excerpt only, avoid numerical chart pending full-text check."
+    },
+    {
+      "id": "recovery",
+      "intervention": "Voluntary recovery housing",
+      "option_ids": [
+        "B",
+        "D"
+      ],
+      "study": "recovery",
+      "outcome": "Substance use and recovery",
+      "effect_measure": null,
+      "value": null,
+      "ci95": null,
+      "interpretation": "Review characterizes evidence as moderate; study settings and populations differ. Cannot assume it outperforms Housing First."
+    }
+  ],
+  "existing_services": [
+    {
+      "name": "Family Service of Rhode Island",
+      "role": "Certified community behavioral health clinic, Providence",
+      "source_id": "ccbhc",
+      "capacity": null
+    },
+    {
+      "name": "The Providence Center",
+      "role": "Certified community behavioral health clinic, Providence",
+      "source_id": "ccbhc",
+      "capacity": null
+    },
+    {
+      "name": "Home Base",
+      "role": "Housing and treatment partnership for chronically homeless people with co-occurring conditions",
+      "source_id": "home_base",
+      "capacity": null,
+      "verification": "Search excerpt only"
+    }
+  ],
+  "pathway": [
+    {
+      "stage": "Outreach",
+      "measure": "Unique eligible people contacted",
+      "baseline": null,
+      "owner": "City HHS and contracted outreach providers"
+    },
+    {
+      "stage": "Assessment",
+      "measure": "Median days from referral to assessment",
+      "baseline": null,
+      "owner": "BHDDH / providers"
+    },
+    {
+      "stage": "Treatment",
+      "measure": "Share of accepted referrals with completed treatment intake within 30 days",
+      "baseline": null,
+      "owner": "BHDDH / providers"
+    },
+    {
+      "stage": "Continuity",
+      "measure": "90-day treatment retention among treatment initiators",
+      "baseline": null,
+      "owner": "Treatment providers"
+    },
+    {
+      "stage": "Housing",
+      "measure": "Permanent housing placements among eligible enrolled participants",
+      "baseline": null,
+      "owner": "HMIS / housing providers"
+    },
+    {
+      "stage": "Stability",
+      "measure": "12-month housing retention among placed participants with due follow-up",
+      "baseline": null,
+      "owner": "HMIS / housing providers"
+    }
+  ],
+  "budget_rules": {
+    "actual_uncommitted_available_usd": null,
+    "default_hypothetical_budget_usd": 500000,
+    "default_hypothetical": true,
+    "allocation_buckets": [
+      "Opioid-related treatment and recovery",
+      "Eligible housing supports",
+      "Outreach and care coordination"
+    ],
+    "allowable_uses_review_required": true,
+    "eligibility_source": "state_settlement",
+    "unit_costs_usd": {
+      "treatment": null,
+      "housing": null,
+      "outreach": null
+    },
+    "outcome_projection_enabled": false,
+    "notes": "No balance calculation from rounded annual aggregates. User-entered scenario funds only. No prediction without validated local costs, eligible populations, counterfactual and estimates."
+  },
+  "policy_options": [
+    {
+      "id": "A",
+      "name": "Status quo",
+      "evidence_ids": [],
+      "notes": "Requires current contracts and outcomes as baseline"
+    },
+    {
+      "id": "B",
+      "name": "Expand voluntary treatment and recovery",
+      "evidence_ids": [
+        "moud_methadone",
+        "moud_buprenorphine",
+        "act",
+        "recovery"
+      ],
+      "notes": "Funding eligibility and workforce capacity unverified"
+    },
+    {
+      "id": "C",
+      "name": "Housing First",
+      "evidence_ids": [
+        "hf_housing",
+        "hf_ed",
+        "hf_hospital",
+        "hf_clinical",
+        "psh_longterm"
+      ],
+      "notes": "Housing stock, subsidy funding and provider support constraints need verification"
+    },
+    {
+      "id": "D",
+      "name": "Integrated housing and behavioral health",
+      "evidence_ids": [
+        "hf_housing",
+        "hf_clinical",
+        "psh_longterm",
+        "moud_methadone",
+        "moud_buprenorphine",
+        "act",
+        "recovery"
+      ],
+      "notes": "Overlaps with C; not separately evaluated as a Providence package; don't add component effect sizes"
+    }
+  ],
+  "data_gaps": [
+    "Full city settlement project ledger and individual project expenditure amounts for all 14 projects",
+    "Current uncommitted balance, payment schedule and eligible uses by proposed intervention",
+    "Provider-specific licensed and staffed capacity, admissions, median waits, eligibility and opening hours",
+    "Deduplicated referrals, completed intakes, 90-day retention and housing outcomes linked at aggregate cohort level",
+    "Local marginal program cost and comparable outcomes; funding source and budget period",
+    "Comparable Providence-level PIT/HMIS series and population denominators",
+    "Patient or participant experience and barriers from voluntary consultation; no personal data in public site"
+  ],
+  "verification_log": [
+    "City September 1, 2026 release directly opened; full report at https://www.providenceri.gov/wp-content/uploads/2026/09/FY25-OSF-Report.pdf inaccessible on repeated attempts. Do not claim report audited or all 14 projects extracted.",
+    "City FY2025 housing progress report PDF text inspected pp.21–23; screenshot attempts failed. Mark those records text-verified, visual verification pending.",
+    "Previously collected city narrative retained in repository; no new primary PIT/HMIS microdata accessed.",
+    "No new exact geocoding performed; existing map remains approximate. No current bed counts captured.",
+    "Sources vary in depth of access; only directly supported claims, distinguish reported local outputs from external evidence and proposed metrics."
+  ]
+}
