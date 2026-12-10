@@ -51,6 +51,14 @@
     .original-proposal .reveal { opacity: 1; transform: none; }
     @media print { .research-disclosure > summary { display: none; } }
   </style>
+  <style id="plain-options-style">
+    .plain-option-intro { font-size: 15px; line-height: 1.6; margin: 14px 0 18px; }
+    .plain-option-procon dt { color: var(--ink); font-size: 11px; font-weight: 700; }
+    .plain-option-procon dd { font-size: 13px; line-height: 1.55; }
+    .alternative-card .plain-option-procon > div { grid-template-columns: 105px minmax(0, 1fr); }
+    .alternative-card .research-disclosure { margin-bottom: 0; }
+    @media (max-width:460px) { .alternative-card .plain-option-procon > div { grid-template-columns: 1fr; gap: 5px; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#research">Skip to research</a>
@@ -318,8 +326,8 @@
         </div>
         <div class="tool-body">
           <header class="tool-heading">
-            <h2 id="alternatives-analysis-title">Four choices, each tied to a different municipal role</h2>
-            <p>The alternatives are investment priorities, not mutually exclusive clinical prescriptions. Each one must distinguish potentially eligible opioid-remediation activity from housing, general-fund or other expenditures.</p>
+            <h2 id="alternatives-analysis-title">Four ways Providence could respond</h2>
+            <p>Compare what each option would do, its main advantage and its main disadvantage. The options can overlap in practice. Expand the details for funding eligibility and supporting research.</p>
           </header>
           <div id="alternative-framework" class="alternative-framework" aria-live="polite"></div>
         </div>
@@ -739,7 +747,7 @@
 
   <script src="vendor/maplibre-gl.js?v=20261210b"></script>
   <script src="app.js?v=20261210b"></script>
-  <script src="decision-tool.js?v=20261210compact"></script>
+  <script src="decision-tool.js?v=20261210options"></script>
   <script>
     (() => {
       function expandTarget(hash) {
