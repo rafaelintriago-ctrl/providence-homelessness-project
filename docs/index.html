@@ -59,6 +59,20 @@
     .alternative-card .research-disclosure { margin-bottom: 0; }
     @media (max-width:460px) { .alternative-card .plain-option-procon > div { grid-template-columns: 1fr; gap: 5px; } }
   </style>
+  <style id="plain-evidence-style">
+    .evidence-takeaway-box { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 22px 0 12px; }
+    .evidence-takeaway-box > div { display: grid; grid-template-columns: minmax(112px, .85fr) 1.15fr; align-items: center; gap: 12px; padding: 13px 0; }
+    .evidence-takeaway-box > div + div { border-top: 1px solid var(--line-light); }
+    .evidence-takeaway-box strong { font-family: Georgia, serif; font-size: clamp(24px, 2.5vw, 38px); line-height: 1.05; font-weight: 400; color: var(--ink); }
+    .evidence-takeaway-box span { font-size: 13px; line-height: 1.4; }
+    .plain-chart-guide { border-top: 1px solid var(--line-light); padding-top: 16px; margin-top: 20px; }
+    .plain-chart-guide h4 { font-size: 15px; margin: 0 0 10px; }
+    .plain-chart-guide p { margin: 0 0 10px; font-size: 13px; line-height: 1.6; }
+    .plain-chart-guide .chart-note { font-size: 11px; }
+    .evidence-recommendation-bridge { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-light); padding: 24px 0; margin: 22px 0; }
+    .evidence-recommendation-bridge h3 { font-size: clamp(25px, 3vw, 38px); font-weight: 400; margin: 8px 0 12px; }
+    .evidence-recommendation-bridge p:not(.section-label) { max-width: 78ch; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#research">Skip to research</a>
@@ -364,18 +378,41 @@
               <div class="status-label study">External academic evidence</div>
               <h3>Housing First with support</h3>
               <p>Providing stable housing with voluntary support helps people remain housed. Improvements in mental health and addiction outcomes are less certain.</p>
+              <div class="evidence-takeaway-box" aria-label="Key Housing First findings">
+                <div><strong>2.46×</strong><span>As likely to be housed after 18–24 months</span></div>
+                <div><strong>37% lower</strong><span>Emergency department visit rate</span></div>
+                <div><strong>24% lower</strong><span>Hospitalization rate</span></div>
+              </div>
+              <p class="chart-note">Compared with usual services in the studies reviewed by Baxter et al. (2019). These are relative results, not Providence forecasts.</p>
               <div id="forest-chart" class="forest-chart" aria-label="Forest-style chart of Baxter Housing First effect estimates"></div>
-              <p class="chart-note">Reference line = 1. For housing, values above 1 favor Housing First; for service use, values below 1 indicate fewer visits or hospitalizations. Four trials; high risk of bias.</p>
+              <div class="plain-chart-guide">
+                <h4>How to read the graph</h4>
+                <p><strong>1.00</strong> means no difference between groups. The orange diamond is the researchers' best estimate; the black line shows the 95% confidence interval, or statistical uncertainty around that estimate. A value of 0.63 means the visit rate was 63% of the usual-services rate, or 37% lower. A value of 0.76 means a 24% lower hospitalization rate.</p>
+                <p><strong>What this tells us:</strong> Housing First supports housing stability and may reduce hospital use. Evidence for improvements in mental health or addiction is less clear.</p>
+                <p class="chart-note">Baxter et al. (2019): four randomized trials, high risk of bias. The housing measure is a risk ratio; hospital and emergency visit measures are rate ratios.</p>
+              </div>
             </article>
             <article class="evidence-figure">
               <div class="status-label study">External observational evidence</div>
               <h3>Overdose deaths during and outside treatment</h3>
               <p>Research finds lower overdose death rates among people receiving opioid addiction medication than among those outside treatment. This supports keeping people connected to care. Compare rates within each medication only.</p>
               <div id="mortality-chart" class="mortality-chart" aria-label="Paired mortality rates in and out of opioid substitution treatment"></div>
-              <p class="chart-note">Deaths per 1,000 person-years. Observational cohorts; not homelessness-specific, not a causal Providence estimate and not a medication ranking.</p>
+              <div class="plain-chart-guide">
+                <h4>How to read the graph</h4>
+                <p><strong>Methadone:</strong> 2.6 overdose deaths during treatment versus 12.7 outside treatment. <strong>Buprenorphine:</strong> 1.4 during treatment versus 4.6 outside treatment.</p>
+                <p>All figures are deaths per 1,000 person-years. Think of 1,000 people followed for one year, or an equivalent amount of combined follow-up time.</p>
+                <p><strong>What this tells us:</strong> People receiving opioid addiction medication had lower observed overdose death rates. This reinforces the importance of helping people stay connected to treatment.</p>
+                <p class="chart-note">Sordo et al. (2017): observational research, not specific to homelessness or Providence. It does not establish causation. Compare rates within each medication, not between medications.</p>
+              </div>
             </article>
           </div>
 
+          <div class="evidence-recommendation-bridge">
+            <p class="section-label">What this means for Providence</p>
+            <h3>Housing and treatment both matter.</h3>
+            <p>Housing research supports helping people remain housed. Treatment research supports keeping people connected to care. Option D would connect those existing services and require providers to confirm that people actually receive the help they need.</p>
+            <p class="chart-note">The studies support the individual services, not the effectiveness of the proposed coordination network itself. That is why a pilot with measurable results is recommended.</p>
+          </div>
           <details class="research-disclosure "><summary>Explore all nine study records and their limitations</summary><div class="disclosure-content"><div class="evidence-browser">
             <div class="explorer-heading">
               <div>
