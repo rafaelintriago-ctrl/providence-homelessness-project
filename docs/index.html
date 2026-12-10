@@ -73,6 +73,21 @@
     .evidence-recommendation-bridge h3 { font-size: clamp(25px, 3vw, 38px); font-weight: 400; margin: 8px 0 12px; }
     .evidence-recommendation-bridge p:not(.section-label) { max-width: 78ch; }
   </style>
+  <style id="program-profile-style">
+    .program-profiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 30px; margin:20px 0; }
+    .program-profile { padding:20px 0; border-top:1px solid var(--ink); min-width:0; }
+    .program-profile h3 { font-size:clamp(24px,2.4vw,33px); line-height:1.15; font-weight:400; margin:8px 0 16px; }
+    .program-profile > p:not(.section-label) { font-size:13px; line-height:1.6; margin:12px 0; }
+    .program-key { display:flex; flex-direction:column; padding:14px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light); gap:5px; }
+    .program-key > strong { font-family:Georgia,serif; font-size:clamp(32px,4vw,48px); font-weight:400; line-height:1; }
+    .program-key > span { font-size:13px; }
+    .program-extra { margin:14px 0; padding:12px 0 0; border-top:1px solid var(--line-light); }
+    .program-extra > div { display:grid; grid-template-columns:minmax(65px,.6fr) 1.4fr; gap:8px; align-items:center; margin:12px 0; }
+    .program-extra > div > strong { font-family:Georgia,serif; font-size:28px; font-weight:400; }
+    .program-extra > div > span { font-size:12px; line-height:1.45; }
+    .program-profile .research-disclosure { margin-bottom:0; }
+    @media(max-width:800px){.program-profiles {grid-template-columns:1fr;gap:12px;}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#research">Skip to research</a>
@@ -278,7 +293,7 @@
             <div class="explorer-heading">
               <div>
                 <p class="section-label">Selected local records</p>
-                <h3 id="program-table-title">Six program and investment records</h3>
+                <h3 id="program-table-title">What is Providence already doing, and is it working?</h3>
               </div>
               <div class="program-controls">
                 <label>Search
@@ -293,8 +308,9 @@
                 </label>
               </div>
             </div>
-            <p class="table-summary" id="program-summary" role="status" aria-live="polite"></p>
-            <div class="table-scroll">
+            <p>Six selected programs, explained in plain English. Local grant results and broader program results are identified separately.</p><p class="table-summary" id="program-summary" role="status" aria-live="polite"></p>
+            <div id="program-profiles" class="program-profiles" aria-live="polite"></div>
+            <details class="research-disclosure"><summary>Original detailed investment and activity records</summary><div class="table-scroll">
               <table class="program-table">
                 <thead>
                   <tr>
@@ -308,7 +324,14 @@
                 <tbody id="program-table-body"></tbody>
               </table>
             </div>
+            </details>
             <p class="method-note">Do not sum these rows. Records span different reporting periods and funding streams; missing amounts remain unverified. Four FY2025 amounts were text-extracted from the City's housing report and await visual page verification.</p>
+            <div class="evidence-recommendation-bridge">
+              <p class="section-label">What these results tell us</p>
+              <h3>Existing programs are making progress.</h3>
+              <p>Providence already invests in housing, recovery, employment and income support. Some programs report meaningful achievements, but the public figures do not consistently show whether people receive the help they are referred to or whether improvements last. The proposed network would build on these strengths rather than replace existing services.</p>
+              <p><strong>$200,000 already awarded for coordination:</strong> Rhode Island's Executive Office of Health and Human Services reported in its February 2026 update that Providence received an award for better coordination, data sharing and expanded services in Kennedy Plaza. <a href="https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-02/OSAC%20Meeting%20Deck_Final.pdf#page=7">State advisory committee update, slide 7.</a> This is an existing award, not new money available to the proposed pilot.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -465,6 +488,10 @@
             <h2 id="recommendation-title">Create a provider coordination and accountability network</h2>
             <p>Proposed implementation, not an existing program: use a competitive request for proposals (RFP) to contract with a lead provider and its delivery partners. Providence already uses settlement-funded grant competitions, including recovery housing support. <a href="https://www.providenceri.gov/mayor-smiley-announces-870k-investment-in-overdose-prevention/" target="_blank" rel="noopener noreferrer">See the City's grant announcement.</a> No award amount or available balance is assumed.</p>
           </header>
+          <div class="evidence-recommendation-bridge">
+            <p class="section-label">Build on existing efforts</p>
+            <p>Providence already received a $200,000 state award to improve coordination, data sharing and programming in Kennedy Plaza. The proposed pilot would build on that precedent by requiring specific provider responsibilities, confirmation that referrals led to services, follow-up and city verification. Existing arrangements should be reviewed before funding new ones. <a href="https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-02/OSAC%20Meeting%20Deck_Final.pdf#page=7">Source: February 2026 state update, slide 7.</a></p>
+          </div>
           <section id="pilot-partnership-example" class="pilot-partnership-example" aria-labelledby="pilot-partnership-title">
             <p class="section-label">Illustrative pilot partnership</p>
             <h3 id="pilot-partnership-title">Who does what?</h3>
@@ -784,7 +811,7 @@
 
   <script src="vendor/maplibre-gl.js?v=20261210b"></script>
   <script src="app.js?v=20261210b"></script>
-  <script src="decision-tool.js?v=20261210plain"></script>
+  <script src="decision-tool.js?v=20261210programs"></script>
   <script>
     (() => {
       function expandTarget(hash) {
