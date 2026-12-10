@@ -747,7 +747,7 @@
     },
     {
       "id": "D",
-      "name": "Integrated housing and behavioral health",
+      "name": "Provider coordination and accountability network",
       "evidence_ids": [
         "hf_housing",
         "hf_clinical",
@@ -757,7 +757,7 @@
         "act",
         "recovery"
       ],
-      "notes": "Overlaps with C; not separately evaluated as a Providence package; don't add component effect sizes"
+      "notes": "Use the city's competitive grant process to connect existing housing, treatment and outreach providers. Assign one accountable lead, require each receiving provider to acknowledge and close referrals, escalate unresolved handoffs, and have the city verify aggregate outcomes before grant renewal. This is a proposed governance model; evidence supports its service components, not the combined local model."
     }
   ],
   "evaluation_criteria": [
@@ -833,10 +833,10 @@
     },
     {
       "id": "D",
-      "municipal_role": "Coordinate low-barrier housing, voluntary treatment and continuous case management through a shared implementation and measurement plan.",
-      "settlement_relation": "Potentially eligible opioid-remediation components must be reviewed separately and cannot make treatment a prerequisite for housing.",
-      "other_funding": "Housing, general-fund and other authorized resources would need to be braided transparently without labeling all components as settlement-funded.",
-      "implementation_question": "Which agency owns each transition, how will aggregate cohorts be matched, and what staffing, data-sharing and housing capacity are available?",
+      "municipal_role": "Fund a lead coordinating provider and a network of delivery partners through a competitive RFP. Require named responsibility for each referral, confirmation of service delivery, escalation of missed handoffs and independent city oversight.",
+      "settlement_relation": "Fund eligible opioid-related coordination, voluntary treatment, recovery and qualifying housing support. Eligibility and costs must be verified; housing is never conditional on treatment.",
+      "other_funding": "Use separate authorized housing or other funds for ineligible components. Require expenditure reporting by funding source and prohibit double counting.",
+      "implementation_question": "Can the lead provider and partners operate a consent-based shared referral register, confirm each handoff, resolve missed referrals and submit auditable aggregate outcomes using existing systems where possible?",
       "source_ids": [
         "state_settlement",
         "ccbhc",
@@ -891,7 +891,7 @@
         "option_id": "D",
         "evidence_signal": "The housing component can draw on Housing First evidence, but the coordinated package has not been evaluated as a distinct Providence intervention.",
         "financial_implication": "Housing and behavioral-health components require separate cost and funding-stream accounting.",
-        "implementation_constraint": "A shared pathway needs housing capacity, provider roles and aggregate cohort linkage.",
+        "implementation_constraint": "Housing capacity remains necessary; a closed-loop referral register and named case manager would help identify unresolved placements rather than count referrals as housing outcomes.",
         "uncertainty": "Component evidence cannot be added to predict a combined effect.",
         "evidence_ids": [
           "hf_housing",
@@ -1059,7 +1059,7 @@
         "option_id": "D",
         "evidence_signal": "No source supplies a cost for the coordinated package or proves it is fiscally superior.",
         "financial_implication": "The approach would require transparent separation of eligible settlement uses from housing and other funds.",
-        "implementation_constraint": "A shared budget must identify the payer, period and unit for every component.",
+        "implementation_constraint": "The grant must separately cost coordination, eligible treatment and housing services; reconcile expenditure and service reports before renewal.",
         "uncertainty": "Marginal costs and potential offsets remain unavailable.",
         "evidence_ids": [],
         "source_ids": [
@@ -1114,7 +1114,7 @@
         "option_id": "D",
         "evidence_signal": "The approach is designed around continuity, but no cited study supplies a combined local retention effect.",
         "financial_implication": "Sustaining multiple components requires recurring and clearly separated funding streams.",
-        "implementation_constraint": "Partners need shared cohort definitions, data ownership and follow-up responsibility.",
+        "implementation_constraint": "Named case managers, receiving-provider confirmation, regular review of unresolved handoffs, and follow-up ownership must be maintained beyond individual referrals.",
         "uncertainty": "Both treatment and housing retention baselines are missing.",
         "evidence_ids": [
           "hf_housing",
@@ -1169,7 +1169,7 @@
         "option_id": "D",
         "evidence_signal": "Existing CCBHCs, housing providers and the Home Base program provide potential coordination partners, but capacity and performance are not verified.",
         "financial_implication": "Multiple funding streams and contracts increase administrative requirements.",
-        "implementation_constraint": "Roles, data-sharing, staffing and housing availability must be agreed before implementation.",
+        "implementation_constraint": "A competitive lead-provider grant needs signed partner commitments, defined referral ownership, secure data-sharing arrangements, escalation procedures, and city monitoring capacity.",
         "uncertainty": "The coordinated package has not been costed or tested locally.",
         "evidence_ids": [],
         "source_ids": [
@@ -1241,8 +1241,8 @@
   "preliminary_recommendation": {
     "status": "Preliminary direction — student review required",
     "option_id": "D",
-    "title": "Fund a coordinated housing and opioid recovery pilot through a competitive RFP",
-    "summary": "Recommend that Providence Housing & Human Services issue a competitive request for proposals for a 12-month pilot serving people experiencing chronic homelessness and opioid use disorder. Select a lead provider and named delivery partners to connect participants with low-barrier housing, voluntary treatment and dedicated case management. Continue or expand funding only after reviewing implementation, costs and measured outcomes. This is a proposed procurement design, not an existing award or proven superior intervention.",
+    "title": "Build a provider accountability network through a competitive pilot grant",
+    "summary": "Providence should use its competitive grant process to establish a 12-month pilot coordination network for people experiencing chronic homelessness and opioid use disorder. Instead of funding coordination as an informal expectation, the city should require a lead provider, clear partner obligations, closed-loop referrals, escalation of unresolved cases and independently reviewed aggregate outcomes. Housing and treatment remain parallel and voluntary. This proposed governance infrastructure has not been tested locally.",
     "rationale": [
       {
         "text": "Housing First evidence supports housing outcomes, while the cited treatment-retention and recovery evidence addresses different substance-use outcomes.",
@@ -1255,7 +1255,7 @@
         ]
       },
       {
-        "text": "Providence already funds community-based opioid abatement and housing supports. Using its existing competitive grant process would make coordination an explicit funding requirement rather than creating a new municipal service system.",
+        "text": "Providence already funds community-based opioid abatement and housing supports. The proposed change is to attach explicit cross-provider obligations, referral verification and city oversight to the grant, rather than assume that separate funded activities constitute a coordinated pathway.",
         "source_ids": [
           "city_settlement",
           "city_housing"
@@ -1272,12 +1272,12 @@
     ],
     "funding_guardrail": "Use opioid-settlement resources only for components confirmed eligible under governing agreements and state or city review. Keep housing, general-fund and other resources visibly separate; the approximately $10 million expected over 18 years is not a current available balance.",
     "implementation_steps": [
-      "Before issuing the RFP: City HHS verifies uncommitted settlement funds, eligible activities, local provider capacity and costs; define a feasible cohort size and budget ceiling without assuming the full $10 million is available.",
-      "Issue a competitive RFP for a 12-month enrollment and service pilot. Require a lead nonprofit or eligible provider, named housing and treatment partners, signed partnership commitments, a costed work plan, referral arrangements and a consent-based data-sharing plan.",
-      "Evaluate bids on demonstrated service capacity, low-barrier access, opioid-remediation eligibility, coordination arrangements, cost and ability to report shared outcomes. Award only after the city's procurement and funding reviews.",
-      "Require the lead provider to assign each participant a dedicated case manager, coordinate housing and voluntary care in parallel, confirm referrals were completed, and follow up with participants. Housing must not be conditional on accepting treatment.",
-      "Require quarterly aggregate reporting on completed referrals, 90-day treatment retention, housing placements, eligible expenditures and implementation barriers. Arrange 12-month housing follow-up for each placement, including follow-up beyond the initial pilot term where necessary.",
-      "Before renewal or expansion, review costs, delivery, participant feedback and available outcome data against the agreed baseline and targets. Do not claim causal effects without an appropriate comparison; secure follow-up resources before scaling."
+      "CITY — Verify the uncommitted settlement balance, eligible uses, local costs and provider capacity. Issue a competitive RFP specifying a lead coordinating provider, named delivery partners, a costed work plan and an agreed cohort. The $10 million expected over 18 years is not the pilot budget.",
+      "LEAD PROVIDER — Assign each participant a named case manager responsible for follow-up across organizations. Maintain a shared referral register using existing secure systems where feasible, with participant consent and lawful minimum-necessary data sharing. Record the receiving provider, referral date, status and next action.",
+      "DELIVERY PARTNERS — Agree to acknowledge referrals within contractually specified timeframes and confirm whether a service was accepted, completed, declined or unavailable. Record the reason when a handoff fails. A referral alone does not count as successful service delivery; declining treatment does not affect housing access.",
+      "CHECKS AND BALANCES — Require case managers to follow up on overdue or unresolved handoffs, escalate capacity barriers to the lead provider, and review unresolved cases with partners regularly. Give participants a clear route to raise concerns without jeopardizing services.",
+      "CITY OVERSIGHT — Require quarterly aggregate reporting, reconcile claimed completed referrals against receiving-provider records where lawfully permitted, review expenditures by funding source and sample supporting documentation. Require corrective action for delivery or reporting deficiencies. Do not publish identifiable client records.",
+      "RENEWAL — Review implementation, costs, participant feedback, 90-day treatment retention and 12-month housing retention when follow-up is due. Require an improvement plan for deficiencies and use the verified results to decide whether to renew, revise or expand the pilot; protect continuity of care and avoid claiming causal impact without a comparison."
     ],
     "potential_partners": [
       "Providence Department of Housing & Human Services — proposed RFP administrator, funder and oversight lead",
@@ -1288,14 +1288,15 @@
       "Rhode Island BHDDH and Rhode Island Coalition to End Homelessness / HMIS — potential coordination and aggregate data partners; involve people with lived experience in design and review"
     ],
     "measurement": [
-      "Completed treatment intake among accepted referrals",
+      "Referral acknowledgment and resolution rates, including overdue and unresolved handoffs",
+      "Completed treatment intake among accepted referrals; distinct from referrals issued",
       "90-day treatment retention among treatment initiators",
       "Permanent housing placements among eligible enrolled participants",
       "12-month housing retention among placed participants with due follow-up",
       "Cost per retained placement using matching-cohort expenditure only"
     ],
     "uncertainties": [
-      "The proposed competitive pilot and coordinated package have not been evaluated as a distinct Providence intervention; the 12-month pilot term is an implementation proposal, not an empirically optimal duration.",
+      "The proposed governance infrastructure and coordinated service package have not been evaluated as a distinct Providence intervention. The 12-month pilot, referral deadlines, audit process and corrective-action requirements are proposed contract design choices, not verified existing practice.",
       "Named organizations are illustrative, not selected bidders or confirmed participants. The award size, cohort size, contract terms and outcome targets require cost, capacity and procurement review.",
       "Actual uncommitted funds, eligible uses by component, local unit costs and provider capacity are not verified.",
       "External studies cannot be converted into local success rates or reductions in homelessness.",
