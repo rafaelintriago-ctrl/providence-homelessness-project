@@ -16,6 +16,8 @@ assert.equal(data.evidence.length, 9, "academic evidence registry must contain 9
 assert.equal(data.existing_services.length, 3, "existing-service registry must contain 3 records");
 assert.equal(data.pathway.length, 6, "pathway must contain 6 proposed stages");
 assert.equal(data.policy_options.length, 4, "comparison must contain 4 policy options");
+assert.equal(data.evaluation_criteria.length, 7, "comparison must contain 7 evaluation criteria");
+assert.equal(data.policy_option_details.length, 4, "each policy option must have an implementation record");
 
 const sourceIds = new Set(Object.keys(data.sources));
 for (const [sourceId, source] of Object.entries(data.sources)) {
@@ -41,6 +43,36 @@ for (const option of data.policy_options) {
   }
 }
 
+const optionIds = new Set(data.policy_options.map((option) => option.id));
+for (const detail of data.policy_option_details) {
+  assert.ok(optionIds.has(detail.id), `option detail ${detail.id} is unresolved`);
+  assert.ok(detail.settlement_relation, `${detail.id} must retain an eligibility qualification`);
+  assert.ok(detail.other_funding, `${detail.id} must distinguish other funding`);
+  for (const sourceId of detail.source_ids) {
+    assert.ok(sourceIds.has(sourceId), `${detail.id} references missing source ${sourceId}`);
+  }
+}
+for (const criterion of data.evaluation_criteria) {
+  const assessments = data.tradeoff_analysis[criterion.id];
+  assert.equal(assessments.length, 4, `${criterion.id} must compare all four options`);
+  assert.deepEqual(new Set(assessments.map((item) => item.option_id)), optionIds, `${criterion.id} option coverage is incomplete`);
+  for (const assessment of assessments) {
+    assert.ok(assessment.evidence_signal, `${criterion.id}/${assessment.option_id} missing evidence signal`);
+    assert.ok(assessment.financial_implication, `${criterion.id}/${assessment.option_id} missing financial implication`);
+    assert.ok(assessment.implementation_constraint, `${criterion.id}/${assessment.option_id} missing implementation constraint`);
+    assert.ok(assessment.uncertainty, `${criterion.id}/${assessment.option_id} missing uncertainty`);
+    assert.equal(assessment.rating, undefined, `${criterion.id}/${assessment.option_id} must not contain a rating`);
+    for (const evidenceId of assessment.evidence_ids) assert.ok(evidenceIds.has(evidenceId), `${criterion.id} references missing evidence ${evidenceId}`);
+    for (const sourceId of assessment.source_ids) assert.ok(sourceIds.has(sourceId), `${criterion.id} references missing source ${sourceId}`);
+  }
+}
+
+assert.equal(data.preliminary_recommendation.option_id, "D", "preliminary direction must identify option D for review");
+assert.equal(data.preliminary_recommendation.status, "Preliminary direction — student review required", "recommendation must remain review-flagged");
+assert.match(data.preliminary_recommendation.funding_guardrail, /not a current available balance/i, "recommendation must retain the funding guardrail");
+assert.equal(data.ai_contribution.peer_replication_status, "Awaiting student input", "human peer replication must remain awaiting input");
+assert.match(data.ai_contribution.peer_replication_note, /No human peer replication/i, "peer disclosure must not claim undocumented review");
+
 const allowedQualifiers = new Set(["reported", "approximately", "more_than", "plus"]);
 for (const metric of data.metrics) {
   assert.ok(allowedQualifiers.has(metric.qualifier), `${metric.id} has an unexpected qualifier`);
@@ -63,8 +95,9 @@ for (const stage of data.pathway) {
 }
 
 const requiredIds = [
-  "explore", "decision-support", "funding", "pathway", "evidence-explorer",
-  "policy-compare", "scenarios", "accountability", "research", "map-method"
+  "explore", "decision-support", "problem-definition", "assemble-evidence", "funding", "pathway",
+  "alternatives-analysis", "criteria-analysis", "evidence-explorer", "tradeoffs", "policy-compare",
+  "recommendation", "decision-workbench", "scenarios", "accountability", "ai-methods", "research", "map-method"
 ];
 for (const id of requiredIds) {
   assert.match(html, new RegExp(`id=["']${id}["']`), `missing required section #${id}`);
@@ -96,6 +129,9 @@ for (const asset of [
 assert.match(html, /Actual current available balance: Not verified/, "missing budget availability warning");
 assert.match(html, /not a mandatory sequence/i, "missing non-linear pathway warning");
 assert.match(html, /not a medication ranking/i, "missing mortality comparison limitation");
+for (let step = 1; step <= 8; step += 1) assert.match(html, new RegExp(`Step ${step}\\b`), `missing eightfold-path step ${step}`);
+assert.match(html, /preliminary direction—not a final allocation/i, "missing review-flagged recommendation heading");
+assert.match(html, /original map-rendering failure/i, "missing AI map-failure disclosure");
 assert.match(clientScript, /actual_uncommitted_available_usd:\s*null/, "scenario export must retain missing actual balance");
 assert.match(clientScript, /outcome_projection:\s*null/, "scenario export must not invent outcomes");
 assert.doesNotMatch(clientScript, /\|\|\s*0/g, "client must not coerce missing evidence values to zero");

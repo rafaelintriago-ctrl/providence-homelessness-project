@@ -760,6 +760,417 @@
       "notes": "Overlaps with C; not separately evaluated as a Providence package; don't add component effect sizes"
     }
   ],
+  "evaluation_criteria": [
+    {
+      "id": "housing_effectiveness",
+      "name": "Housing effectiveness",
+      "question": "What evidence supports stable housing, and which local placement and retention outcomes remain unverified?"
+    },
+    {
+      "id": "mental_health",
+      "name": "Mental health outcomes",
+      "question": "What evidence addresses psychiatric symptoms, crisis use or continuity of care without treating a missing effect as proof of no effect?"
+    },
+    {
+      "id": "substance_use",
+      "name": "Substance use outcomes",
+      "question": "What evidence addresses voluntary treatment, retention, overdose risk or recovery, and how transferable is it to Providence?"
+    },
+    {
+      "id": "fiscal_impact",
+      "name": "Fiscal impact",
+      "question": "Which costs, funding streams and eligible uses are known, and which balances or unit costs remain unavailable?"
+    },
+    {
+      "id": "sustainability",
+      "name": "Sustainability",
+      "question": "Can housing stability and continuity of care be maintained, and are the required follow-up cohorts defined?"
+    },
+    {
+      "id": "feasibility",
+      "name": "Feasibility",
+      "question": "Can the Mayor's Office act with available authority, workforce, housing supply and state or provider partnerships?"
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "question": "Does the approach preserve autonomy, reduce avoidable barriers and reach people with high needs?"
+    }
+  ],
+  "policy_option_details": [
+    {
+      "id": "A",
+      "municipal_role": "Continue current contracts and selected program activity while establishing a complete financial and outcome baseline.",
+      "settlement_relation": "Existing settlement-funded activity can continue only under its verified agreements; the current evidence does not provide the full 14-project ledger or long-term outcomes.",
+      "other_funding": "Housing and general-fund activities must remain separated from opioid-settlement activity unless eligibility is verified.",
+      "implementation_question": "What is the complete baseline for contracts, capacity, completed referrals, treatment retention, housing placements and housing retention?",
+      "source_ids": [
+        "city_settlement",
+        "city_housing"
+      ]
+    },
+    {
+      "id": "B",
+      "municipal_role": "Expand voluntary opioid-related treatment, recovery, peer support, outreach and continuity of care through qualified providers.",
+      "settlement_relation": "Opioid-related treatment and recovery may fit allowable uses, but every proposed activity requires eligibility review; unrestricted mental health services do not automatically qualify.",
+      "other_funding": "Non-eligible behavioral-health services, workforce needs or housing costs would require another authorized funding source.",
+      "implementation_question": "What provider capacity, waiting time, eligibility, treatment initiation, 90-day retention and marginal cost can be verified?",
+      "source_ids": [
+        "state_settlement",
+        "ccbhc"
+      ]
+    },
+    {
+      "id": "C",
+      "municipal_role": "Expand low-barrier Housing First with voluntary supportive services and measure placements and retention using defined cohorts.",
+      "settlement_relation": "Eligible housing supports may qualify only when tied to approved opioid-remediation purposes; a generic housing program is not automatically eligible.",
+      "other_funding": "Housing acquisition, rental assistance, subsidies or other non-eligible costs may require housing, federal, state, philanthropic or general funds.",
+      "implementation_question": "What housing stock, subsidy authority, provider support, local cost and 12-month retention can be verified?",
+      "source_ids": [
+        "state_settlement",
+        "city_housing"
+      ]
+    },
+    {
+      "id": "D",
+      "municipal_role": "Coordinate low-barrier housing, voluntary treatment and continuous case management through a shared implementation and measurement plan.",
+      "settlement_relation": "Potentially eligible opioid-remediation components must be reviewed separately and cannot make treatment a prerequisite for housing.",
+      "other_funding": "Housing, general-fund and other authorized resources would need to be braided transparently without labeling all components as settlement-funded.",
+      "implementation_question": "Which agency owns each transition, how will aggregate cohorts be matched, and what staffing, data-sharing and housing capacity are available?",
+      "source_ids": [
+        "state_settlement",
+        "ccbhc",
+        "hmis",
+        "home_base"
+      ]
+    }
+  ],
+  "tradeoff_analysis": {
+    "housing_effectiveness": [
+      {
+        "option_id": "A",
+        "evidence_signal": "The selected local records report activity, but the current evidence does not establish a complete placement or 12-month retention baseline.",
+        "financial_implication": "Maintaining current activity still requires a complete ledger and matching-cohort housing expenditures.",
+        "implementation_constraint": "Program definitions and reporting periods differ across the selected records.",
+        "uncertainty": "No verified citywide counterfactual or comparable retention cohort is available.",
+        "evidence_ids": [],
+        "source_ids": ["city_settlement", "city_housing", "hmis"]
+      },
+      {
+        "option_id": "B",
+        "evidence_signal": "The ACT record addresses homelessness and psychiatric symptoms, but it is older, population-specific and available here only as a qualitative source excerpt.",
+        "financial_implication": "Treatment expansion does not by itself supply a verified local housing cost or placement pathway.",
+        "implementation_constraint": "Housing coordination would still require housing providers, HMIS definitions and available units.",
+        "uncertainty": "No Providence housing effect can be projected from the treatment evidence.",
+        "evidence_ids": ["act"],
+        "source_ids": ["hmis"]
+      },
+      {
+        "option_id": "C",
+        "evidence_signal": "Baxter reports a higher probability of being housed at 18–24 months, and Aubry reports improved housing stability in reviewed studies.",
+        "financial_implication": "Local housing, subsidy and supportive-service costs are not verified and cannot be inferred from the external studies.",
+        "implementation_constraint": "Housing stock, subsidies and provider support require verification.",
+        "uncertainty": "External evidence is not a Providence placement forecast, and the Baxter trials had high risk of bias.",
+        "evidence_ids": ["hf_housing", "psh_longterm"],
+        "source_ids": ["city_housing"]
+      },
+      {
+        "option_id": "D",
+        "evidence_signal": "The housing component can draw on Housing First evidence, but the coordinated package has not been evaluated as a distinct Providence intervention.",
+        "financial_implication": "Housing and behavioral-health components require separate cost and funding-stream accounting.",
+        "implementation_constraint": "A shared pathway needs housing capacity, provider roles and aggregate cohort linkage.",
+        "uncertainty": "Component evidence cannot be added to predict a combined effect.",
+        "evidence_ids": ["hf_housing", "psh_longterm"],
+        "source_ids": ["hmis", "home_base"]
+      }
+    ],
+    "mental_health": [
+      {
+        "option_id": "A",
+        "evidence_signal": "The municipal evidence reports service activity, not verified changes in psychiatric symptoms, crisis use or continuity of care.",
+        "financial_implication": "Current spending cannot be linked to mental-health outcomes without matching program and outcome records.",
+        "implementation_constraint": "No common outcome definition or baseline is documented.",
+        "uncertainty": "Maintaining programs may preserve services, but the evidence cannot establish their long-term clinical effect.",
+        "evidence_ids": [],
+        "source_ids": ["city_settlement", "ccbhc"]
+      },
+      {
+        "option_id": "B",
+        "evidence_signal": "The ACT review suggests benefits relative to standard case management for severe mental illness, but the record is older and retained only as a qualitative summary.",
+        "financial_implication": "Workforce, provider capacity and unit costs remain unverified.",
+        "implementation_constraint": "Expansion depends on staffed capacity, voluntary engagement and continuity across providers.",
+        "uncertainty": "The evidence does not support a local symptom-change estimate.",
+        "evidence_ids": ["act"],
+        "source_ids": ["ccbhc"]
+      },
+      {
+        "option_id": "C",
+        "evidence_signal": "Baxter found no clear between-group difference in mental-health and substance-use outcomes, and Aubry reports no measurable psychiatric symptom benefit in reviewed studies.",
+        "financial_implication": "Supportive services remain necessary costs even when housing is the primary intervention.",
+        "implementation_constraint": "Voluntary clinical support must remain accessible after housing placement.",
+        "uncertainty": "No clear difference is not proof of equivalence or zero effect.",
+        "evidence_ids": ["hf_clinical", "psh_longterm"],
+        "source_ids": []
+      },
+      {
+        "option_id": "D",
+        "evidence_signal": "The package can draw on qualitative ACT evidence while retaining Housing First, but no cited study tests this Providence coordination model as a whole.",
+        "financial_implication": "Clinical and housing components need separate eligible funding and cost records.",
+        "implementation_constraint": "Continuity requires clear responsibility across City HHS, BHDDH, providers and housing partners.",
+        "uncertainty": "The combined mental-health effect is unknown and must be measured rather than inferred.",
+        "evidence_ids": ["act", "hf_clinical"],
+        "source_ids": ["ccbhc", "home_base"]
+      }
+    ],
+    "substance_use": [
+      {
+        "option_id": "A",
+        "evidence_signal": "The city reports reach, referrals, visits and interventions, but these outputs are not treatment completion, retention or long-term recovery outcomes.",
+        "financial_implication": "A complete project ledger is needed before connecting spending to specific outcomes.",
+        "implementation_constraint": "Cross-project deduplication and common outcome definitions are not verified.",
+        "uncertainty": "Current activity cannot establish the effect of maintaining programs.",
+        "evidence_ids": [],
+        "source_ids": ["city_settlement"]
+      },
+      {
+        "option_id": "B",
+        "evidence_signal": "Sordo reports lower pooled overdose mortality while people were retained in treatment within each medication cohort; the recovery-housing review characterizes evidence as moderate.",
+        "financial_implication": "Opioid-related treatment and recovery may be eligible, subject to review, but local costs are missing.",
+        "implementation_constraint": "Provider capacity, access, initiation and 90-day retention are not verified.",
+        "uncertainty": "The Sordo evidence is observational, not homelessness-specific and not a medication ranking.",
+        "evidence_ids": ["moud_methadone", "moud_buprenorphine", "recovery"],
+        "source_ids": ["state_settlement", "ccbhc"]
+      },
+      {
+        "option_id": "C",
+        "evidence_signal": "The cited Housing First reviews do not show a clear substance-use benefit relative to usual services.",
+        "financial_implication": "Housing expenditures are not automatically eligible settlement uses.",
+        "implementation_constraint": "Voluntary treatment and harm-reduction access must remain available without becoming a housing gate.",
+        "uncertainty": "Clinical effects remain uncertain even where housing outcomes improve.",
+        "evidence_ids": ["hf_clinical", "psh_longterm"],
+        "source_ids": ["state_settlement"]
+      },
+      {
+        "option_id": "D",
+        "evidence_signal": "The treatment component can draw on retention and recovery evidence while the housing component follows Housing First principles.",
+        "financial_implication": "Only eligible opioid-remediation components should use settlement funds; other components need separate sources.",
+        "implementation_constraint": "Coordination cannot make treatment or sobriety a prerequisite for housing.",
+        "uncertainty": "No combined local substance-use effect can be calculated from separate component studies.",
+        "evidence_ids": ["moud_methadone", "moud_buprenorphine", "recovery", "hf_clinical"],
+        "source_ids": ["state_settlement"]
+      }
+    ],
+    "fiscal_impact": [
+      {
+        "option_id": "A",
+        "evidence_signal": "Providence reports approximately $1.63 million allocated, $1.26 million encumbered and $1.12 million spent in 2025, but not a complete project ledger or available balance.",
+        "financial_implication": "Continuation requires project-level budgets, payments, outputs and funding periods before value can be assessed.",
+        "implementation_constraint": "Rounded accounting measures are distinct and cannot be added or converted into cash available.",
+        "uncertainty": "The cost per sustained outcome is unavailable.",
+        "evidence_ids": [],
+        "source_ids": ["city_settlement"]
+      },
+      {
+        "option_id": "B",
+        "evidence_signal": "The research identifies eligible-use guidance but no verified Providence treatment unit cost.",
+        "financial_implication": "Potential settlement support depends on opioid-remediation eligibility; unrestricted mental-health spending requires another source.",
+        "implementation_constraint": "Budgeting requires provider capacity, unit definitions and recurring-cost estimates.",
+        "uncertainty": "No local cost-effectiveness estimate is available.",
+        "evidence_ids": [],
+        "source_ids": ["state_settlement", "ccbhc"]
+      },
+      {
+        "option_id": "C",
+        "evidence_signal": "The evidence supports housing outcomes but does not provide Providence housing or supportive-service costs.",
+        "financial_implication": "Eligible housing supports require review; capital, subsidy or generic housing costs may require other funds.",
+        "implementation_constraint": "Funding authority and recurring subsidy obligations must be identified.",
+        "uncertainty": "No verified local cost per placement or retained placement is available.",
+        "evidence_ids": ["hf_housing", "psh_longterm"],
+        "source_ids": ["state_settlement", "city_housing"]
+      },
+      {
+        "option_id": "D",
+        "evidence_signal": "No source supplies a cost for the coordinated package or proves it is fiscally superior.",
+        "financial_implication": "The approach would require transparent separation of eligible settlement uses from housing and other funds.",
+        "implementation_constraint": "A shared budget must identify the payer, period and unit for every component.",
+        "uncertainty": "Marginal costs and potential offsets remain unavailable.",
+        "evidence_ids": [],
+        "source_ids": ["state_settlement", "city_settlement", "city_housing"]
+      }
+    ],
+    "sustainability": [
+      {
+        "option_id": "A",
+        "evidence_signal": "The current municipal records do not provide comparable 90-day treatment or 12-month housing-retention cohorts.",
+        "financial_implication": "Recurring commitments and future payment schedules are not fully documented.",
+        "implementation_constraint": "Common cohort dates and denominators must be defined before trend reporting.",
+        "uncertainty": "Program continuation cannot be equated with sustained participant outcomes.",
+        "evidence_ids": [],
+        "source_ids": ["city_settlement", "hmis"]
+      },
+      {
+        "option_id": "B",
+        "evidence_signal": "Sordo underscores the importance of retention, but Providence treatment-retention baselines are not obtained.",
+        "financial_implication": "Sustained services require recurring workforce and provider funding not priced in the dataset.",
+        "implementation_constraint": "Continuity depends on tracking treatment initiators over a defined period.",
+        "uncertainty": "External mortality associations do not predict local retention or long-term recovery.",
+        "evidence_ids": ["moud_methadone", "moud_buprenorphine"],
+        "source_ids": ["ccbhc"]
+      },
+      {
+        "option_id": "C",
+        "evidence_signal": "Baxter reports housing at 18–24 months and Aubry reports improved long-term housing stability in reviewed studies.",
+        "financial_implication": "Long-term subsidies and supportive services require durable funding beyond a one-time allocation.",
+        "implementation_constraint": "Providence needs a defined placement cohort and due follow-up for 12-month retention.",
+        "uncertainty": "External follow-up does not establish local housing supply or retention.",
+        "evidence_ids": ["hf_housing", "psh_longterm"],
+        "source_ids": ["hmis"]
+      },
+      {
+        "option_id": "D",
+        "evidence_signal": "The approach is designed around continuity, but no cited study supplies a combined local retention effect.",
+        "financial_implication": "Sustaining multiple components requires recurring and clearly separated funding streams.",
+        "implementation_constraint": "Partners need shared cohort definitions, data ownership and follow-up responsibility.",
+        "uncertainty": "Both treatment and housing retention baselines are missing.",
+        "evidence_ids": ["hf_housing", "moud_methadone", "moud_buprenorphine"],
+        "source_ids": ["hmis", "ccbhc"]
+      }
+    ],
+    "feasibility": [
+      {
+        "option_id": "A",
+        "evidence_signal": "Selected programs and investments are already reported, making continuation the closest option to current activity.",
+        "financial_implication": "Feasibility still depends on verified contracts, future commitments and the uncommitted balance.",
+        "implementation_constraint": "The full 14-project ledger and provider capacity are unavailable.",
+        "uncertainty": "Current activity does not show whether scale or coordination is adequate.",
+        "evidence_ids": [],
+        "source_ids": ["city_settlement", "city_housing"]
+      },
+      {
+        "option_id": "B",
+        "evidence_signal": "Providence has selected outreach and overdose-prevention activity, and Rhode Island lists two Providence CCBHCs; capacity is not reported.",
+        "financial_implication": "Eligible-use review and recurring workforce costs are required.",
+        "implementation_constraint": "Licensed and staffed capacity, waiting time and intake availability are missing.",
+        "uncertainty": "Program existence is not evidence of expansion capacity.",
+        "evidence_ids": [],
+        "source_ids": ["city_settlement", "ccbhc", "open_beds"]
+      },
+      {
+        "option_id": "C",
+        "evidence_signal": "Providence reports selected housing investments, but they do not establish available units or a Housing First expansion plan.",
+        "financial_implication": "Housing and supportive-service funding authority must be assembled from eligible and non-settlement sources.",
+        "implementation_constraint": "Housing stock, subsidies and provider support are unverified.",
+        "uncertainty": "The local scale that could be implemented is unknown.",
+        "evidence_ids": [],
+        "source_ids": ["city_housing", "shelter_dashboard"]
+      },
+      {
+        "option_id": "D",
+        "evidence_signal": "Existing CCBHCs, housing providers and the Home Base program provide potential coordination partners, but capacity and performance are not verified.",
+        "financial_implication": "Multiple funding streams and contracts increase administrative requirements.",
+        "implementation_constraint": "Roles, data-sharing, staffing and housing availability must be agreed before implementation.",
+        "uncertainty": "The coordinated package has not been costed or tested locally.",
+        "evidence_ids": [],
+        "source_ids": ["ccbhc", "home_base", "hmis"]
+      }
+    ],
+    "accessibility": [
+      {
+        "option_id": "A",
+        "evidence_signal": "The service map and municipal outputs show selected services and activity, but not wait times, eligibility, transportation or participant experience.",
+        "financial_implication": "Current spending cannot be assessed for equitable access without reach and barrier definitions.",
+        "implementation_constraint": "The map is approximate and non-exhaustive, and cross-project reach may not be deduplicated.",
+        "uncertainty": "Who is not reached remains unknown.",
+        "evidence_ids": [],
+        "source_ids": ["city_settlement", "ccbhc", "shelter_dashboard"]
+      },
+      {
+        "option_id": "B",
+        "evidence_signal": "Voluntary treatment and peer support can be offered without making shelter or housing conditional on participation.",
+        "financial_implication": "Low-barrier access may require outreach and navigation resources whose local costs are not verified.",
+        "implementation_constraint": "Waiting times, admission criteria, opening hours and transportation barriers are missing.",
+        "uncertainty": "Participant preferences and barriers have not been collected in the evidence base.",
+        "evidence_ids": ["recovery"],
+        "source_ids": ["ccbhc", "open_beds"]
+      },
+      {
+        "option_id": "C",
+        "evidence_signal": "Housing First does not require treatment or sobriety before housing in this policy framing, preserving a parallel route to stability.",
+        "financial_implication": "Low-barrier access still requires available housing and support funding.",
+        "implementation_constraint": "Local eligibility, unit availability and accommodation needs are not documented.",
+        "uncertainty": "The evidence does not establish who would be reached in Providence.",
+        "evidence_ids": ["hf_housing"],
+        "source_ids": ["shelter_dashboard"]
+      },
+      {
+        "option_id": "D",
+        "evidence_signal": "Parallel housing and voluntary-treatment routes can reduce a treatment-first gate while supporting care coordination.",
+        "financial_implication": "Navigation and continuous case management require separately costed staffing.",
+        "implementation_constraint": "A coordinated system must avoid using assessment as a gate and should include lived-experience consultation.",
+        "uncertainty": "No participant-experience or barrier dataset is available.",
+        "evidence_ids": ["hf_housing", "act", "recovery"],
+        "source_ids": ["hmis", "ccbhc"]
+      }
+    ]
+  },
+  "preliminary_recommendation": {
+    "status": "Preliminary direction — student review required",
+    "option_id": "D",
+    "title": "Build a phased coordination strategy around low-barrier housing and voluntary opioid-related care",
+    "summary": "The evidence supports treating housing and voluntary treatment as parallel, coordinated routes rather than a treatment-first sequence. Option D is the most useful implementation frame for further development, but it is not proven superior as a package and should not be adopted as a quantified outcome promise.",
+    "rationale": [
+      {
+        "text": "Housing First evidence supports housing outcomes, while the cited treatment-retention and recovery evidence addresses different substance-use outcomes.",
+        "evidence_ids": ["hf_housing", "psh_longterm", "moud_methadone", "moud_buprenorphine", "recovery"]
+      },
+      {
+        "text": "Providence already reports settlement-funded activity and selected housing investments, creating an opportunity to coordinate rather than assume an entirely new delivery system.",
+        "source_ids": ["city_settlement", "city_housing"]
+      },
+      {
+        "text": "Missing ledger, capacity, cost and retention data require a phased decision with explicit measurement gates.",
+        "source_ids": ["city_settlement", "ccbhc", "hmis"]
+      }
+    ],
+    "funding_guardrail": "Use opioid-settlement resources only for components confirmed eligible under governing agreements and state or city review. Keep housing, general-fund and other resources visibly separate; the approximately $10 million expected over 18 years is not a current available balance.",
+    "implementation_steps": [
+      "Ask City HHS to reconcile the full settlement ledger, future commitments, payment schedule, output definitions and actual uncommitted balance.",
+      "Define a limited eligible cohort and parallel housing and voluntary-care pathways with City HHS, BHDDH, contracted providers and housing partners.",
+      "Assign an owner, denominator, cohort date and data definition to each proposed indicator before setting targets.",
+      "Begin with a time-bounded implementation phase only after eligibility, capacity, budget and aggregate data-sharing requirements are documented.",
+      "Review results with people who have lived experience before continuation, expansion or reallocation."
+    ],
+    "potential_partners": [
+      "Providence City HHS",
+      "Rhode Island BHDDH",
+      "Certified community behavioral health clinics and contracted treatment providers",
+      "Housing providers and the Rhode Island Coalition to End Homelessness / HMIS",
+      "Community-based organizations and people with lived experience"
+    ],
+    "measurement": [
+      "Completed treatment intake among accepted referrals",
+      "90-day treatment retention among treatment initiators",
+      "Permanent housing placements among eligible enrolled participants",
+      "12-month housing retention among placed participants with due follow-up",
+      "Cost per retained placement using matching-cohort expenditure only"
+    ],
+    "uncertainties": [
+      "The coordinated package has not been evaluated as a distinct Providence intervention.",
+      "Actual uncommitted funds, eligible uses by component, local unit costs and provider capacity are not verified.",
+      "External studies cannot be converted into local success rates or reductions in homelessness.",
+      "No human peer replication of this current policy analysis is documented."
+    ]
+  },
+  "ai_contribution": {
+    "activities": [
+      "AI assisted with source collection, source transcription, evidence structuring, interface development and automated consistency checks. Displayed empirical claims resolve to the committed source registry.",
+      "AI assisted with code development and browser testing of filters, keyboard interaction, hypothetical budget arithmetic, responsive layouts and missing-value behavior.",
+      "An initial map implementation depended on externally hosted Leaflet assets and did not render reliably in the reported browser state. The correction replaced it with locally vendored MapLibre GL JS, OpenFreeMap vector cartography, an OpenStreetMap raster fallback, tile-error status handling and verified marker and control behavior.",
+      "AI review cannot substitute for a municipal ledger audit, legal settlement-eligibility review, primary provider capacity data, lived-experience consultation or independent human policy judgment."
+    ],
+    "peer_replication_status": "Awaiting student input",
+    "peer_replication_note": "No human peer replication findings for the current eight-step policy analysis are documented. Earlier repository files record AI-agent checks of prior data collection; those checks are not presented as peer feedback."
+  },
   "data_gaps": [
     "Full city settlement project ledger and individual project expenditure amounts for all 14 projects",
     "Current uncommitted balance, payment schedule and eligible uses by proposed intervention",

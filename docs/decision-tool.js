@@ -11,6 +11,7 @@
     programPeriod: "all",
     evidenceOption: "all",
     policyOption: "A",
+    tradeoffCriterion: "housing_effectiveness",
     pathwayStage: "Outreach",
     budget: null,
     allocations: [34, 33, 33]
@@ -102,6 +103,8 @@
     if (data.evidence?.length !== 9) errors.push("Expected 9 evidence records");
     if (data.pathway?.length !== 6) errors.push("Expected 6 pathway stages");
     if (data.policy_options?.length !== 4) errors.push("Expected 4 policy options");
+    if (data.evaluation_criteria?.length !== 7) errors.push("Expected 7 evaluation criteria");
+    if (data.policy_option_details?.length !== 4) errors.push("Expected 4 option detail records");
 
     const sourceIds = new Set(Object.keys(data.sources || {}));
     [...(data.metrics || []), ...(data.programs || []), ...(data.existing_services || [])].forEach((record) => {
@@ -118,9 +121,55 @@
       });
     });
 
+    const optionIds = new Set((data.policy_options || []).map((option) => option.id));
+    (data.evaluation_criteria || []).forEach((criterion) => {
+      const assessments = data.tradeoff_analysis?.[criterion.id];
+      if (!Array.isArray(assessments) || assessments.length !== 4) errors.push(`Expected 4 assessments for ${criterion.id}`);
+      (assessments || []).forEach((assessment) => {
+        if (!optionIds.has(assessment.option_id)) errors.push(`Unknown option ${assessment.option_id}`);
+        (assessment.evidence_ids || []).forEach((id) => {
+          if (!evidenceIds.has(id)) errors.push(`Missing trade-off evidence ${id}`);
+        });
+        (assessment.source_ids || []).forEach((id) => {
+          if (!sourceIds.has(id)) errors.push(`Missing trade-off source ${id}`);
+        });
+      });
+    });
+    (data.policy_option_details || []).forEach((detail) => {
+      if (!optionIds.has(detail.id)) errors.push(`Unknown option detail ${detail.id}`);
+      (detail.source_ids || []).forEach((id) => {
+        if (!sourceIds.has(id)) errors.push(`Missing option source ${id}`);
+      });
+    });
+
+    if (!optionIds.has(data.preliminary_recommendation?.option_id)) errors.push("Recommendation option is unresolved");
+    if (data.preliminary_recommendation?.status !== "Preliminary direction — student review required") errors.push("Recommendation must remain preliminary");
+    if (!Array.isArray(data.ai_contribution?.activities) || data.ai_contribution.activities.length < 4) errors.push("AI disclosure is incomplete");
+
     if (data.budget_rules?.actual_uncommitted_available_usd !== null) errors.push("Available balance must remain null");
     if (Object.values(data.budget_rules?.unit_costs_usd || {}).some((value) => value !== null)) errors.push("Unit costs must remain null");
     if (errors.length) throw new Error(errors.join("; "));
+  }
+
+  function traceLinks(record) {
+    const sourceIds = new Set(record.source_ids || []);
+    (record.evidence_ids || []).forEach((id) => {
+      const evidence = state.data.evidence.find((item) => item.id === id);
+      if (evidence) sourceIds.add(evidence.study);
+    });
+    return Array.from(sourceIds).map((id) => {
+      const item = source(id);
+      return item ? externalLink(item.url, item.title) : "";
+    }).filter(Boolean).join("");
+  }
+
+  function renderProblemOpportunity() {
+    const expected = metric("settlement_expected");
+    const city = source("city_settlement");
+    const eligibility = source("state_settlement");
+    $("#problem-opportunity").innerHTML = `<article><span>Primary audience</span><strong>Providence Mayor's Office</strong><p>Municipal investment, coordination and accountability decision.</p></article>
+      <article><span>Concrete opportunity</span><strong>${qualifiedValue(expected, true)}</strong><p>Expected over ${escapeHTML(expected.period)}. ${externalLink(city.url, city.title)}</p></article>
+      <article><span>Non-negotiable guardrail</span><strong>Not current cash</strong><p>The actual uncommitted balance is not verified. ${externalLink(eligibility.url, "Eligibility review required")}</p></article>`;
   }
 
   function renderBrief() {
@@ -247,6 +296,29 @@
     </div><div class="pathway-related">${related}<h4>Relevant source access</h4>${sourceRecords.map((item) => `${externalLink(item.url, item.title)}<small>${escapeHTML(item.limit)}</small>`).join("")}</div>`;
   }
 
+  function renderAlternativeFramework() {
+    $("#alternative-framework").innerHTML = state.data.policy_options.map((option) => {
+      const detail = state.data.policy_option_details.find((item) => item.id === option.id);
+      return `<article class="alternative-card">
+        <header><span>${escapeHTML(option.id)}</span><h3>${escapeHTML(option.name)}</h3></header>
+        <dl>
+          <div><dt>Municipal role</dt><dd>${escapeHTML(detail.municipal_role)}</dd></div>
+          <div><dt>Settlement relationship</dt><dd>${escapeHTML(detail.settlement_relation)}</dd></div>
+          <div><dt>Other funding</dt><dd>${escapeHTML(detail.other_funding)}</dd></div>
+          <div><dt>Decision question</dt><dd>${escapeHTML(detail.implementation_question)}</dd></div>
+        </dl>
+        <footer>${traceLinks(detail)}</footer>
+      </article>`;
+    }).join("");
+  }
+
+  function renderCriteriaFramework() {
+    $("#criteria-framework").innerHTML = state.data.evaluation_criteria.map((criterion, index) => `<article>
+      <span>${String(index + 1).padStart(2, "0")}</span>
+      <div><h3>${escapeHTML(criterion.name)}</h3><p>${escapeHTML(criterion.question)}</p></div>
+    </article>`).join("");
+  }
+
   function logPosition(value, min = 0.25, max = 4) {
     return ((Math.log(value) - Math.log(min)) / (Math.log(max) - Math.log(min))) * 100;
   }
@@ -312,6 +384,43 @@
     }).join("");
   }
 
+  function renderTradeoffComparison() {
+    const criteria = state.data.evaluation_criteria;
+    $("#tradeoff-criteria-tabs").innerHTML = criteria.map((criterion) => `<button type="button" role="tab" data-tradeoff-criterion="${escapeHTML(criterion.id)}" aria-selected="${state.tradeoffCriterion === criterion.id}">${escapeHTML(criterion.name)}</button>`).join("");
+    const buttons = $$('[data-tradeoff-criterion]');
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        state.tradeoffCriterion = button.dataset.tradeoffCriterion;
+        renderTradeoffComparison();
+      });
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1;
+        const next = buttons[(index + direction + buttons.length) % buttons.length];
+        next.click();
+        next.focus();
+      });
+    });
+
+    const criterion = criteria.find((item) => item.id === state.tradeoffCriterion);
+    const assessments = state.data.tradeoff_analysis[state.tradeoffCriterion];
+    $("#tradeoff-grid").setAttribute("aria-label", `${criterion.name} comparison`);
+    $("#tradeoff-grid").innerHTML = `<div class="tradeoff-question"><span>Selected criterion</span><strong>${escapeHTML(criterion.name)}</strong><p>${escapeHTML(criterion.question)}</p></div>${assessments.map((assessment) => {
+      const option = state.data.policy_options.find((item) => item.id === assessment.option_id);
+      return `<article class="tradeoff-card">
+        <header><span>${escapeHTML(option.id)}</span><h3>${escapeHTML(option.name)}</h3></header>
+        <dl>
+          <div><dt>Evidence signal</dt><dd>${escapeHTML(assessment.evidence_signal)}</dd></div>
+          <div><dt>Financial implication</dt><dd>${escapeHTML(assessment.financial_implication)}</dd></div>
+          <div><dt>Implementation constraint</dt><dd>${escapeHTML(assessment.implementation_constraint)}</dd></div>
+          <div><dt>Uncertainty</dt><dd>${escapeHTML(assessment.uncertainty)}</dd></div>
+        </dl>
+        <footer>${traceLinks(assessment) || "<span>No outcome-specific effect record linked; see stated data gaps.</span>"}</footer>
+      </article>`;
+    }).join("")}`;
+  }
+
   function renderPolicyTabs() {
     $("#policy-option-tabs").innerHTML = state.data.policy_options.map((option) => `<button type="button" role="tab" data-policy-option="${option.id}" aria-selected="${state.policyOption === option.id}"><span>${option.id}</span>${escapeHTML(option.name)}</button>`).join("");
     const buttons = $$('[data-policy-option]');
@@ -334,8 +443,9 @@
 
   function renderPolicyDetail() {
     const option = state.data.policy_options.find((item) => item.id === state.policyOption);
+    const detail = state.data.policy_option_details.find((item) => item.id === state.policyOption);
     const evidence = option.evidence_ids.map((id) => state.data.evidence.find((item) => item.id === id)).filter(Boolean);
-    $("#policy-option-detail").innerHTML = `<div class="policy-option-summary"><div class="policy-letter">${option.id}</div><div><p class="section-label">Evidence-linked option</p><h4>${escapeHTML(option.name)}</h4><p>${escapeHTML(option.notes)}</p></div></div>
+    $("#policy-option-detail").innerHTML = `<div class="policy-option-summary"><div class="policy-letter">${option.id}</div><div><p class="section-label">Evidence-linked option</p><h4>${escapeHTML(option.name)}</h4><p>${escapeHTML(option.notes)}</p><dl><div><dt>Settlement</dt><dd>${escapeHTML(detail.settlement_relation)}</dd></div><div><dt>Other funding</dt><dd>${escapeHTML(detail.other_funding)}</dd></div></dl><footer>${traceLinks(detail)}</footer></div></div>
       <div class="policy-linked-evidence"><h5>${evidence.length ? `${evidence.length} linked evidence records` : "No linked effect evidence"}</h5>${evidence.length ? evidence.map((item) => `<div><strong>${escapeHTML(item.outcome)}</strong><span>${escapeHTML(evidenceValue(item))}</span><p>${escapeHTML(item.interpretation || "See cited study and limitations.")}</p></div>`).join("") : `<p>Current contracts, capacity, costs and outcomes are required to establish the baseline. Absence of linked evidence is not evidence of no effect.</p>`}</div>`;
   }
 
@@ -470,6 +580,31 @@
     $("#scenario-feedback").textContent = "Hypothetical scenario exported.";
   }
 
+  function renderRecommendation() {
+    const recommendation = state.data.preliminary_recommendation;
+    const option = state.data.policy_options.find((item) => item.id === recommendation.option_id);
+    $("#recommendation-content").innerHTML = `<div class="recommendation-banner">
+      <div class="status-label proposed">${escapeHTML(recommendation.status)}</div>
+      <span>Option ${escapeHTML(option.id)} / ${escapeHTML(option.name)}</span>
+      <h3>${escapeHTML(recommendation.title)}</h3>
+      <p>${escapeHTML(recommendation.summary)}</p>
+    </div>
+    <div class="recommendation-rationale">
+      <h4>Why this direction</h4>
+      ${recommendation.rationale.map((item) => `<article><p>${escapeHTML(item.text)}</p><footer>${traceLinks(item)}</footer></article>`).join("")}
+    </div>
+    <div class="recommendation-guardrail">
+      <span>Funding guardrail</span>
+      <strong>${escapeHTML(recommendation.funding_guardrail)}</strong>
+      <p>${externalLink(source("state_settlement").url, source("state_settlement").title)}${externalLink(source("city_settlement").url, source("city_settlement").title)}</p>
+    </div>
+    <div class="recommendation-columns">
+      <div><h4>Phased implementation</h4><ol>${recommendation.implementation_steps.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ol></div>
+      <div><h4>Potential partners</h4><ul>${recommendation.potential_partners.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><h4>Proposed measurement</h4><ul>${recommendation.measurement.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul></div>
+    </div>
+    <div class="recommendation-uncertainty"><h4>Uncertainties that must remain open</h4><ul>${recommendation.uncertainties.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul></div>`;
+  }
+
   function renderAccountability() {
     $("#kpi-table-body").innerHTML = state.data.pathway.map((item) => `<tr>
       <td data-label="Proposed indicator"><strong>${escapeHTML(item.measure)}</strong><small>${escapeHTML(item.stage)} stage</small></td>
@@ -493,6 +628,12 @@
     </article>`).join("");
   }
 
+  function renderAIContribution() {
+    const disclosure = state.data.ai_contribution;
+    $("#ai-contribution-list").innerHTML = disclosure.activities.map((item, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHTML(item)}</p></li>`).join("");
+    $("#peer-replication").innerHTML = `<div class="status-label proposed">Peer replication</div><h3>${escapeHTML(disclosure.peer_replication_status)}</h3><p>${escapeHTML(disclosure.peer_replication_note)}</p>`;
+  }
+
   function attachProgramControls() {
     $("#program-search").addEventListener("input", (event) => {
       state.programQuery = event.target.value;
@@ -505,19 +646,25 @@
   }
 
   function renderAll() {
+    renderProblemOpportunity();
     renderBrief();
     renderFunding();
     renderPrograms();
     attachProgramControls();
     renderPathway();
+    renderAlternativeFramework();
+    renderCriteriaFramework();
     renderForestChart();
     renderMortalityChart();
     renderEvidenceFilters();
     renderEvidenceList();
+    renderTradeoffComparison();
     renderPolicyTabs();
     renderPolicyDetail();
+    renderRecommendation();
     renderBudgetControls();
     renderAccountability();
+    renderAIContribution();
     const eligibility = source(state.data.budget_rules.eligibility_source);
     $("#eligibility-link").href = eligibility.url;
     $("#eligibility-link").target = "_blank";

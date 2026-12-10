@@ -24,6 +24,27 @@ The decision-support sequence includes:
 
 The canonical interface evidence is [municipal_evidence.json](docs/research/municipal_evidence.json). It contains 15 sources, 19 measures, six selected local program records, nine academic evidence records, six proposed pathway stages and four policy options. Reported municipal figures, external studies, hypothetical assumptions and proposed measures are visually and semantically distinguished. Missing balances, unit costs, capacity, baselines and outcome projections remain missing; the interface never converts them to zero.
 
+### Central policy opportunity
+
+Providence expects to receive approximately **$10 million over the 18-year opioid-settlement period**. The City's 2025 release reports approximately **$1.63 million allocated, $1.26 million encumbered and $1.12 million spent**, supporting **14 projects**, **10 community-based organizations** and **more than 3,000 people reached**. These accounting measures are distinct, rounded and not additive. Expected lifetime receipts are not current cash, the actual uncommitted balance is not verified, and a generic mental-health or housing expenditure does not automatically qualify for opioid-settlement funding. The interface links every use decision to Rhode Island eligibility guidance and keeps other funding streams separate.
+
+### Eightfold policy analysis
+
+The decision-support sequence now follows Bardach and Patashnik's eight steps in order:
+
+1. **Define the problem:** identify the Mayor's Office decision, the intersection of persistent homelessness and behavioral-health needs, and the long-horizon settlement opportunity without implying causation or available cash.
+2. **Assemble evidence:** keep the 2024 homelessness measures, 2025 municipal finance records, selected service infrastructure, program activity and external studies in their correct reporting universes.
+3. **Construct alternatives:** retain the four alternatives and identify the municipal role, settlement relationship, other funding needs and unresolved implementation question for each.
+4. **Select criteria:** compare housing effectiveness, mental-health outcomes, substance-use outcomes, fiscal impact, sustainability, feasibility and accessibility.
+5. **Project outcomes:** display outcome-specific external evidence without converting study findings into Providence forecasts.
+6. **Confront trade-offs:** compare all four options under every criterion using qualitative evidence signals, financial implications, implementation constraints and uncertainties—never numerical ratings.
+7. **Decide:** present a review-flagged preliminary direction rather than a final allocation or quantified promise.
+8. **Tell the story:** make the site itself a decision workbench for investment review, hypothetical allocation, accountability design and data requests.
+
+### Preliminary direction for student review
+
+The current draft identifies **Option D — coordinated low-barrier housing, voluntary treatment and continuous case management** as the most useful implementation frame for further development. It is **not** presented as a proven superior package. Housing First evidence and treatment-retention evidence address different outcomes and cannot be added. Any implementation should be phased behind eligibility, ledger, capacity, cost and data-definition gates; opioid-settlement funds should support only confirmed eligible components, with housing and other costs assigned to separately authorized sources.
+
 Coordinates are rounded to two decimal places as published by Prevent Overdose RI; this is an illustrative sample, not a comprehensive inventory or an accessibility analysis. No personal locations, service capacity or historical trend are inferred. Design inspiration: [The Refugee Project](https://therefugeeproject.org/).
 
 Run the site locally from the repository root:
@@ -37,10 +58,27 @@ Then open `http://localhost:8000/`.
 Validate the evidence references and non-fabrication constraints with Node.js:
 
 ```bash
+node --check docs/app.js
+node --check docs/decision-tool.js
 node scripts/validate_decision_tool.mjs
 ```
 
-The validator checks record counts, source and evidence links, allowed qualifiers, required website sections and the required null values for current available funds, unit costs and pathway baselines. It also checks that the exported budget scenario contains no projected outcome.
+The validator checks record counts, source and evidence links, all 28 option-by-criterion trade-off records, eightfold-path sections, allowed qualifiers and the required null values for current available funds, unit costs and pathway baselines. It also checks that the exported budget scenario contains no projected outcome, that no trade-off record contains a numerical rating and that the preliminary direction and peer-replication status retain their review flags.
+
+For browser verification, run the local server, open the site in a real browser and test:
+
+- map load status, vector/raster fallback, service markers, filters, zoom, reset and location details;
+- funding search and period filters;
+- pathway nodes, evidence filters, option and criterion keyboard navigation;
+- hypothetical budget allocations at 0 and 100 percent, empty and user-entered unit assumptions, reset, copy and JSON export;
+- accountability, source, AI-disclosure and peer-replication sections; and
+- desktop and narrow mobile layouts with no horizontal page overflow.
+
+### AI contribution and replication status
+
+AI assisted with source collection and transcription, evidence structuring, interface development, validation and browser testing. The first map implementation depended on externally hosted Leaflet assets and did not render reliably in the reported browser state. It was replaced with locally vendored MapLibre GL JS, OpenFreeMap vector tiles, an OpenStreetMap raster fallback and explicit tile-error status handling. AI review does not replace a municipal ledger audit, legal eligibility review, primary capacity data, lived-experience consultation or independent human policy judgment.
+
+**Human peer replication of the current eight-step policy analysis: awaiting student input.** Earlier AI-agent checks of prior data collection remain documented in the historical Checkpoint 2 record and are not labeled as peer feedback.
 
 ### Decision-support limitations
 
