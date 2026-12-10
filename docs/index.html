@@ -31,6 +31,26 @@
     .pilot-partnership-handoff p:last-child { margin-bottom: 0; }
     @media (max-width: 520px) { .pilot-partnership-table th, .pilot-partnership-table td { padding: 10px 8px 10px 0; font-size: 13px; } }
   </style>
+  <style id="progressive-disclosure-style">
+    .research-disclosure { margin: 16px 0 20px; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); color: var(--ink); }
+    .research-disclosure > summary { cursor: pointer; padding: 16px 0; font-size: 12px; font-weight: 700; letter-spacing: .025em; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .research-disclosure > summary::-webkit-details-marker { display: none; }
+    .research-disclosure > summary::after { content: "+"; color: var(--coral); font-size: 22px; font-weight: 400; flex: 0 0 auto; line-height: 1; }
+    .research-disclosure[open] > summary::after { content: "−"; }
+    .research-disclosure > summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+    .research-disclosure > .disclosure-content { padding: 6px 0 20px; }
+    .tradeoff-support { margin: 6px 0 0; border-bottom: 0; }
+    .tradeoff-support > summary { font-size: 10px; padding: 10px 0; }
+    #criteria-analysis .tool-body, #ai-methods .tool-body { padding-top: 36px; padding-bottom: 36px; }
+    #criteria-analysis .tool-heading, #ai-methods .tool-heading { margin-bottom: 16px; }
+    #criteria-analysis .tool-heading h2, #ai-methods .tool-heading h2 { font-size: clamp(28px,3vw,42px); }
+    #accountability .verification-ledger { margin-top: 24px; }
+    .original-proposal { margin: 0 auto; max-width: 1440px; border-top: 1px solid var(--ink); }
+    .original-proposal > summary { padding: 30px clamp(22px,5vw,74px); font-size: 15px; }
+    .original-proposal > .disclosure-content { padding: 0; }
+    .original-proposal .reveal { opacity: 1; transform: none; }
+    @media print { .research-disclosure > summary { display: none; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#research">Skip to research</a>
@@ -229,8 +249,9 @@
             </article>
           </div>
 
-          <div class="source-note" id="funding-source-note"></div>
+          <details class="research-disclosure "><summary>Funding source and accounting notes</summary><div class="disclosure-content"><div class="source-note" id="funding-source-note"></div>
 
+          </div></details>
           <div class="program-explorer" aria-labelledby="program-table-title">
             <div class="explorer-heading">
               <div>
@@ -314,8 +335,9 @@
             <h2 id="criteria-analysis-title">Seven criteria keep the decision broader than a single outcome</h2>
             <p>The comparison considers housing, clinical outcomes, fiscal implications, durability, implementation and access. No criterion is converted into an arbitrary score or weighted ranking.</p>
           </header>
-          <div id="criteria-framework" class="criteria-framework" aria-live="polite"></div>
-        </div>
+          <details class="research-disclosure "><summary>Explore the seven evaluation criteria</summary><div class="disclosure-content"><div id="criteria-framework" class="criteria-framework" aria-live="polite"></div>
+        </div></details>
+          </div>
       </section>
 
       <section class="tool-section reveal" id="evidence-explorer" aria-labelledby="evidence-title">
@@ -346,7 +368,7 @@
             </article>
           </div>
 
-          <div class="evidence-browser">
+          <details class="research-disclosure "><summary>Explore all nine study records and their limitations</summary><div class="disclosure-content"><div class="evidence-browser">
             <div class="explorer-heading">
               <div>
                 <p class="section-label">Study record explorer</p>
@@ -357,7 +379,8 @@
             <div id="evidence-list" class="evidence-list"></div>
           </div>
 
-        </div>
+        </div></details>
+          </div>
       </section>
 
       <section class="tool-section reveal" id="tradeoffs" aria-labelledby="tradeoffs-title">
@@ -508,7 +531,7 @@
               <tbody id="kpi-table-body"></tbody>
             </table>
           </div>
-          <div class="formula-note">
+          <details class="research-disclosure "><summary>Fiscal indicator and detailed data requirements</summary><div class="disclosure-content"><div class="formula-note">
             <span>Proposed fiscal indicator</span>
             <strong>Cost per retained placement = matching-cohort expenditure ÷ verified 12-month retained placements</strong>
             <p>Current result: <b>Unavailable</b>. Both inputs are missing; a missing or zero denominator must never produce a rate.</p>
@@ -525,8 +548,9 @@
             <div id="data-gap-list" class="data-gap-list"></div>
           </div>
 
+          </div></details>
           <div class="verification-ledger">
-            <details open>
+            <details>
               <summary>Verification log and explicit limitations</summary>
               <ul id="verification-list"></ul>
             </details>
@@ -548,13 +572,16 @@
             <h2 id="ai-methods-title">What AI contributed, what failed and what remains unverified</h2>
             <p>This disclosure separates AI-assisted research and development from independent human review. It includes the original map-rendering failure and the subsequent implementation correction.</p>
           </header>
-          <ol id="ai-contribution-list" class="ai-contribution-list"></ol>
+          <details class="research-disclosure "><summary>Read AI contribution and verification details</summary><div class="disclosure-content"><ol id="ai-contribution-list" class="ai-contribution-list"></ol>
           <div id="peer-replication" class="peer-replication" hidden style="display:none !important" aria-live="polite"></div>
-        </div>
+        </div></details>
+          </div>
       </section>
     </section>
 
     <article class="research" id="research">
+      <details class="research-disclosure original-proposal"><summary>Original proposal and mapping methodology</summary><div class="disclosure-content">
+
       <header class="research-header reveal">
         <div>
           <p class="section-label">Original proposal and methods record</p>
@@ -679,6 +706,7 @@
           <p class="method-note">Design inspiration: <a href="https://therefugeeproject.org/">The Refugee Project</a>. Custom implementation; not affiliated with the original project. AI assisted with source transcription, interface development and organization.</p>
         </div>
       </section>
+          </div></details>
     </article>
   </main>
 
@@ -690,6 +718,26 @@
 
   <script src="vendor/maplibre-gl.js?v=20261210b"></script>
   <script src="app.js?v=20261210b"></script>
-  <script src="decision-tool.js?v=20261210network"></script>
+  <script src="decision-tool.js?v=20261210compact"></script>
+  <script>
+    (() => {
+      function expandTarget(hash) {
+        if (!hash || hash === "#") return null;
+        let id; try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return null; }
+        const target = document.getElementById(id);
+        if (!target) return null;
+        let element = target;
+        while (element) { if (element.tagName === "DETAILS") element.open = true; element = element.parentElement; }
+        if (id === "research") { const archive = target.querySelector(".original-proposal"); if (archive) archive.open = true; }
+        return target;
+      }
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest && event.target.closest('a[href^="#"]');
+        if (link) expandTarget(link.getAttribute("href"));
+      });
+      window.addEventListener("hashchange", () => { const target = expandTarget(location.hash); if (target) target.scrollIntoView(); });
+      if (location.hash) { const target = expandTarget(location.hash); if (target) requestAnimationFrame(() => target.scrollIntoView()); }
+    })();
+  </script>
 </body>
 </html>
