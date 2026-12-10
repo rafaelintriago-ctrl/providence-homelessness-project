@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive Brown University public policy research project on persistent homelessness, mental health and substance use in Providence.">
+  <meta name="theme-color" content="#0b0e12">
+  <title>The Providence Project — Beyond Shelter</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl.css?v=20261210b">
+  <link rel="stylesheet" href="styles.css?v=20261210b">
+</head>
+<body>
+  <a class="skip-link" href="#research">Skip to research</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#explore" aria-label="The Providence Project, back to map">
+      <span class="wordmark-mark" aria-hidden="true">PVD</span>
+      <span class="wordmark-name">The Providence Project</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#explore">Map</a>
+      <a href="#funding">Funding</a>
+      <a href="#pathway">Pathway</a>
+      <a href="#evidence-explorer">Evidence</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#accountability">Accountability</a>
+      <a href="#research">Proposal</a>
+    </nav>
+    <p class="course-mark">Brown University · MPA 2479</p>
+  </header>
+
+  <main>
+    <section class="map-experience" id="explore" aria-label="Interactive map and Providence research overview">
+      <div class="map-stage">
+        <div id="map" class="map" role="application" aria-label="Map of selected public service locations in Providence"></div>
+        <div class="map-underlay" aria-hidden="true"><span>Providence, Rhode Island</span></div>
+
+        <div class="map-title" aria-hidden="true">
+          <span>41.8240° N</span>
+          <strong>Providence</strong>
+          <span>71.4128° W</span>
+        </div>
+
+        <div class="map-filter-bar" aria-label="Filter mapped services">
+          <div class="map-filter-heading">
+            <span>Service layer</span>
+            <strong id="visible-count">9 locations</strong>
+          </div>
+          <div class="map-filters" role="group" aria-label="Service categories">
+            <button class="map-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="map-filter is-active" type="button" data-filter="mental" aria-pressed="true"><i class="legend-dot mental" aria-hidden="true"></i>Behavioral health</button>
+            <button class="map-filter is-active" type="button" data-filter="addiction" aria-pressed="true"><i class="legend-dot addiction" aria-hidden="true"></i>Addiction</button>
+            <button class="map-filter is-active" type="button" data-filter="housing" aria-pressed="true"><i class="legend-dot housing" aria-hidden="true"></i>Housing / recovery</button>
+          </div>
+        </div>
+
+        <button class="map-reset" id="map-reset" type="button">Reset view</button>
+
+        <div class="map-status" id="map-status" role="status" aria-live="polite">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span id="map-status-text">Loading cartography</span>
+        </div>
+
+        <aside class="map-detail" id="map-detail" aria-label="Selected service location" hidden>
+          <button class="detail-close" id="detail-close" type="button" aria-label="Close location detail">Close</button>
+          <div id="map-detail-content"></div>
+        </aside>
+
+        <p class="map-disclaimer"><strong>Services, not individuals.</strong> Locations are approximate and non-exhaustive. <a href="#map-method">Read the method</a>.</p>
+      </div>
+
+      <aside class="research-rail" id="research-rail" aria-label="Research overview">
+        <button class="rail-toggle" id="rail-toggle" type="button" aria-expanded="true" aria-controls="rail-content">
+          <span class="rail-toggle-open">Hide briefing</span>
+          <span class="rail-toggle-closed">Show briefing</span>
+        </button>
+
+        <div class="rail-content" id="rail-content">
+          <div class="rail-intro">
+            <p class="section-label">Providence, Rhode Island / 2024 evidence</p>
+            <h1>Beyond<br><em>shelter.</em></h1>
+            <p>Investigating mental health, substance use and persistent homelessness — and how the city can support both recovery and stable housing.</p>
+          </div>
+
+          <div class="rail-tabs" role="tablist" aria-label="Explore research overview or service locations">
+            <button id="tab-overview" role="tab" type="button" aria-selected="true" aria-controls="overview-panel">Evidence</button>
+            <button id="tab-services" role="tab" type="button" aria-selected="false" aria-controls="services-panel">Locations</button>
+          </div>
+
+          <div id="overview-panel" class="rail-panel" role="tabpanel" aria-labelledby="tab-overview">
+            <div class="metric-feature" aria-live="polite">
+              <span id="metric-value">408</span>
+              <p id="metric-description">Individuals reported as chronically homeless</p>
+            </div>
+            <div class="metric-index" aria-label="Select a reported measure">
+              <button class="metric-option is-active" type="button" data-metric="chronic" aria-pressed="true"><span>408</span>Chronic homelessness</button>
+              <button class="metric-option" type="button" data-metric="mental" aria-pressed="false"><span>128</span>Mental illness</button>
+              <button class="metric-option" type="button" data-metric="co" aria-pressed="false"><span>120</span>Co-occurring conditions</button>
+              <button class="metric-option" type="button" data-metric="substance" aria-pressed="false"><span>21</span>Chronic substance use</button>
+            </div>
+            <p class="rail-note">Reported citywide categories may overlap, are not limited to unsheltered people, and must not be summed. They are not marker counts.</p>
+            <div class="rail-finance" aria-label="Separate 2025 municipal spending measure">
+              <span>Calendar-year 2025</span>
+              <strong id="rail-spent">≈$1.12M spent</strong>
+              <small>Opioid settlement funds · a separate reporting universe</small>
+            </div>
+          </div>
+
+          <div id="services-panel" class="rail-panel" role="tabpanel" aria-labelledby="tab-services" hidden>
+            <p class="service-summary" id="service-summary">9 selected public locations</p>
+            <div class="service-list" id="service-list"></div>
+          </div>
+
+          <div class="rail-actions">
+            <a class="primary-link" href="#research">Read the full proposal</a>
+            <a href="service_locations.csv" download>Download map data</a>
+          </div>
+          <p class="rail-source">Source: City of Providence 2025–2029 Consolidated Plan, NA-40, p. 87.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="decision-suite" id="decision-support" aria-labelledby="decision-title">
+      <header class="decision-intro reveal">
+        <div>
+          <p class="section-label">Municipal decision support / initial desk review</p>
+          <h2 id="decision-title">Where can Providence invest — and what must it measure next?</h2>
+        </div>
+        <div class="decision-intro-copy">
+          <p>Providence's opioid-settlement receipts create a concrete, long-horizon opportunity to coordinate eligible substance-use investments with housing and mental-health services—without treating expected receipts as cash currently available.</p>
+          <p class="review-stamp">Evidence reviewed December 3, 2026 · Academic project, not an official City platform</p>
+        </div>
+      </header>
+
+      <div class="evidence-key" aria-label="Evidence status key">
+        <span class="evidence-key-item is-actual"><i aria-hidden="true"></i>Reported municipal figure</span>
+        <span class="evidence-key-item is-study"><i aria-hidden="true"></i>External academic evidence</span>
+        <span class="evidence-key-item is-hypothetical"><i aria-hidden="true"></i>Hypothetical user scenario</span>
+        <span class="evidence-key-item is-proposed"><i aria-hidden="true"></i>Proposed measure / missing baseline</span>
+      </div>
+
+      <section class="policy-opportunity reveal" id="problem-definition" aria-labelledby="problem-definition-title">
+        <div class="policy-step-heading">
+          <p class="section-label">Step 1 / Define the problem</p>
+          <span>01</span>
+        </div>
+        <div class="policy-opportunity-copy">
+          <p class="tool-kicker">Mayor's Office decision</p>
+          <h2 id="problem-definition-title">Use a long-horizon fund to improve continuity—without turning treatment into a housing gate.</h2>
+          <p>Persistent homelessness can coexist with mental illness and substance use disorders, but the Providence categories overlap and do not establish causation. The policy problem is not simply whether services exist; it is whether the Mayor's Office can coordinate eligible opioid-remediation investments with voluntary care and stable housing, then measure sustained outcomes.</p>
+          <blockquote>How can Providence use eligible opioid-settlement resources to address substance use disorders among people experiencing persistent homelessness, coordinate those investments with mental-health and housing services, and improve long-term outcomes?</blockquote>
+          <div id="problem-opportunity" class="opportunity-facts" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="decision-brief reveal" id="assemble-evidence" aria-labelledby="brief-title">
+        <div class="brief-heading">
+          <p class="section-label">Step 2 / Assemble evidence</p>
+          <h2 id="brief-title">Two reporting periods. Two different questions.</h2>
+          <p>Citywide homelessness measures describe reported need in 2024. Municipal settlement figures describe calendar-year spending activity in 2025. They are not a shared denominator and should not be combined. The service map above is a separate, approximate infrastructure sample.</p>
+        </div>
+        <div class="brief-columns">
+          <article class="brief-column is-need">
+            <div class="status-label actual">Reported municipal figure</div>
+            <p class="brief-period">Providence · 2024 PIT/HMIS narrative</p>
+            <div id="brief-need" class="brief-measures" aria-live="polite"></div>
+            <p class="brief-caveat">Categories may overlap, include sheltered people and must not be summed or used to calculate prevalence.</p>
+          </article>
+          <article class="brief-column is-spending">
+            <div class="status-label actual">Reported municipal figure</div>
+            <p class="brief-period">Providence · calendar year 2025</p>
+            <div id="brief-spending" class="brief-measures" aria-live="polite"></div>
+            <p class="brief-caveat">Allocated, encumbered and spent are distinct accounting measures—not additive spending categories or proof of performance.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="funding" aria-labelledby="funding-title">
+        <div class="tool-aside">
+          <p class="section-label">Step 2 / Follow the money</p>
+          <p class="tool-kicker">Municipal finance</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="funding-title">What the city reported spending in 2025</h2>
+            <p>Three rounded accounting measures from the City's official release are shown independently. The selected program records below are an evidence sample—not a complete ledger or a distribution of all settlement funds.</p>
+          </header>
+
+          <div id="funding-bars" class="funding-bars" aria-label="Reported 2025 opioid settlement accounting measures"></div>
+
+          <div class="funding-context">
+            <article>
+              <span>Long-horizon context</span>
+              <strong id="lifetime-receipts">≈$10M</strong>
+              <p>Expected over the 18-year settlement period. This is not current cash or an available balance.</p>
+            </article>
+            <article>
+              <span>Derived descriptive ratio</span>
+              <strong id="spent-ratio">≈68.7%</strong>
+              <p>Spent ÷ allocated, calculated from rounded reported figures. Not a compliance or performance rating.</p>
+            </article>
+            <article class="is-missing">
+              <span>Current uncommitted balance</span>
+              <strong>Not verified</strong>
+              <p>The rounded annual aggregates do not support a balance calculation.</p>
+            </article>
+          </div>
+
+          <div class="source-note" id="funding-source-note"></div>
+
+          <div class="program-explorer" aria-labelledby="program-table-title">
+            <div class="explorer-heading">
+              <div>
+                <p class="section-label">Selected local records</p>
+                <h3 id="program-table-title">Six program and investment records</h3>
+              </div>
+              <div class="program-controls">
+                <label>Search
+                  <input id="program-search" type="search" placeholder="Program or organization" autocomplete="off">
+                </label>
+                <label>Reporting period
+                  <select id="program-period">
+                    <option value="all">All records</option>
+                    <option value="2025">Calendar-year 2025</option>
+                    <option value="FY2025">FY2025</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <p class="table-summary" id="program-summary" role="status" aria-live="polite"></p>
+            <div class="table-scroll">
+              <table class="program-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Program</th>
+                    <th scope="col">Period</th>
+                    <th scope="col">Reported investment</th>
+                    <th scope="col">Reported activity</th>
+                    <th scope="col">Source and qualification</th>
+                  </tr>
+                </thead>
+                <tbody id="program-table-body"></tbody>
+              </table>
+            </div>
+            <p class="method-note">Do not sum these rows. Records span different reporting periods and funding streams; missing amounts remain unverified. Four FY2025 amounts were text-extracted from the City's housing report and await visual page verification.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="pathway" aria-labelledby="pathway-title">
+        <div class="tool-aside">
+          <p class="section-label">Step 2 / Service pathway</p>
+          <p class="tool-kicker">Coordination, not a gate</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="pathway-title">Follow a person, not a mandatory sequence</h2>
+            <p>Housing may occur before treatment, and treatment is voluntary. This proposed measurement pathway is not an observed funnel, sobriety requirement or operational placement tool.</p>
+          </header>
+          <div class="pathway-callout">
+            <strong>Parallel routes</strong>
+            <span>Outreach and assessment can connect people to housing, treatment, both or neither. Continuity and housing stability require separate denominators.</span>
+          </div>
+          <div id="pathway-diagram" class="pathway-diagram" aria-label="Interactive proposed service pathway"></div>
+          <div id="pathway-detail" class="pathway-detail" aria-live="polite"></div>
+          <nav id="pathway-links" class="resource-links" aria-label="Live state service resources"></nav>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="alternatives-analysis" aria-labelledby="alternatives-analysis-title">
+        <div class="tool-aside">
+          <p class="section-label">Step 3</p>
+          <p class="tool-kicker">Construct alternatives</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="alternatives-analysis-title">Four choices, each tied to a different municipal role</h2>
+            <p>The alternatives are investment priorities, not mutually exclusive clinical prescriptions. Each one must distinguish potentially eligible opioid-remediation activity from housing, general-fund or other expenditures.</p>
+          </header>
+          <div id="alternative-framework" class="alternative-framework" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="criteria-analysis" aria-labelledby="criteria-analysis-title">
+        <div class="tool-aside">
+          <p class="section-label">Step 4</p>
+          <p class="tool-kicker">Select criteria</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="criteria-analysis-title">Seven criteria keep the decision broader than a single outcome</h2>
+            <p>The comparison considers housing, clinical outcomes, fiscal implications, durability, implementation and access. No criterion is converted into an arbitrary score or weighted ranking.</p>
+          </header>
+          <div id="criteria-framework" class="criteria-framework" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="evidence-explorer" aria-labelledby="evidence-title">
+        <div class="tool-aside">
+          <p class="section-label">Step 5</p>
+          <p class="tool-kicker">Project outcomes</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="evidence-title">What research suggests—and what it cannot predict here</h2>
+            <p>External studies inform specific outcomes. They are not effect estimates for Providence, do not supply local costs and cannot be combined into a single policy score.</p>
+          </header>
+
+          <div class="chart-grid">
+            <article class="evidence-figure">
+              <div class="status-label study">External academic evidence</div>
+              <h3>Housing First with support</h3>
+              <p>Three Baxter estimates, each interpreted within its own outcome and effect measure.</p>
+              <div id="forest-chart" class="forest-chart" aria-label="Forest-style chart of Baxter Housing First effect estimates"></div>
+              <p class="chart-note">Reference line = 1. For housing, values above 1 favor Housing First; for service use, values below 1 indicate fewer visits or hospitalizations. Four trials; high risk of bias.</p>
+            </article>
+            <article class="evidence-figure">
+              <div class="status-label study">External observational evidence</div>
+              <h3>Mortality in and out of treatment</h3>
+              <p>Sordo pooled overdose mortality rates, shown within each medication only.</p>
+              <div id="mortality-chart" class="mortality-chart" aria-label="Paired mortality rates in and out of opioid substitution treatment"></div>
+              <p class="chart-note">Deaths per 1,000 person-years. Observational cohorts; not homelessness-specific, not a causal Providence estimate and not a medication ranking.</p>
+            </article>
+          </div>
+
+          <div class="evidence-browser">
+            <div class="explorer-heading">
+              <div>
+                <p class="section-label">Study record explorer</p>
+                <h3>Nine outcome-specific evidence records</h3>
+              </div>
+              <div id="evidence-filters" class="evidence-filters" role="group" aria-label="Filter evidence by policy option"></div>
+            </div>
+            <div id="evidence-list" class="evidence-list"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="tradeoffs" aria-labelledby="tradeoffs-title">
+        <div class="tool-aside">
+          <p class="section-label">Step 6</p>
+          <p class="tool-kicker">Confront trade-offs</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="tradeoffs-title">Compare the four alternatives one criterion at a time</h2>
+            <p>Select any of the seven criteria to review the evidence signal, financial implication, implementation constraint and uncertainty for every option. These are qualitative, evidence-linked assessments—not ratings.</p>
+          </header>
+          <div id="tradeoff-criteria-tabs" class="tradeoff-criteria-tabs" role="tablist" aria-label="Select an evaluation criterion"></div>
+          <div id="tradeoff-grid" class="tradeoff-grid" role="tabpanel" aria-live="polite"></div>
+
+          <div class="policy-comparison" id="policy-compare">
+            <div class="explorer-heading">
+              <div>
+                <p class="section-label">Option dossier</p>
+                <h3>Trace each option to its linked evidence and funding guardrails</h3>
+              </div>
+              <p>No combined effect size, numerical score or local outcome projection is supplied.</p>
+            </div>
+            <div id="policy-option-tabs" class="policy-option-tabs" role="tablist" aria-label="Evidence-linked policy options"></div>
+            <div id="policy-option-detail" class="policy-option-detail" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="recommendation" aria-labelledby="recommendation-title">
+        <div class="tool-aside">
+          <p class="section-label">Step 7</p>
+          <p class="tool-kicker">Decide</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="recommendation-title">A preliminary direction—not a final allocation</h2>
+            <p>The recommendation below is a student-review draft grounded in the committed evidence. It identifies an implementation direction and decision gates without inventing a local success rate, cost or available balance.</p>
+          </header>
+          <div id="recommendation-content" class="recommendation-content" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="decision-workbench" aria-labelledby="decision-workbench-title">
+        <div class="tool-aside">
+          <p class="section-label">Step 8</p>
+          <p class="tool-kicker">Tell the story</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="decision-workbench-title">Turn the analysis into a decision workbench</h2>
+            <p>The Mayor's Office can test a hypothetical allocation, inspect what is and is not known, identify responsible data owners and define an accountability plan before committing funds.</p>
+          </header>
+          <nav class="workbench-links" aria-label="Decision workbench tools">
+            <a href="#funding"><span>Existing investment</span><strong>Follow the money</strong></a>
+            <a href="#scenarios"><span>Hypothetical allocation</span><strong>Funding simulator</strong></a>
+            <a href="#accountability"><span>Measurement and gaps</span><strong>Accountability framework</strong></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="scenarios" aria-labelledby="scenario-title">
+        <div class="tool-aside">
+          <p class="section-label">Decision workbench</p>
+          <p class="tool-kicker">Hypothetical only</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="scenario-title">Test an additional-funding scenario</h2>
+            <p>Allocate a user-entered hypothetical amount across three mutually exclusive buckets. This arithmetic does not represent current city funds, establish eligibility or predict treatment, housing or overdose outcomes.</p>
+          </header>
+          <div class="scenario-warning">
+            <div class="status-label hypothetical">Hypothetical user scenario</div>
+            <strong>Actual current available balance: Not verified</strong>
+            <p>A generic housing or behavioral health program does not automatically qualify for opioid settlement funding. Every use requires eligibility review.</p>
+            <a id="eligibility-link" href="#">Review Rhode Island allowable and ineligible activities</a>
+          </div>
+
+          <form id="budget-form" class="budget-form">
+            <label class="budget-input">Hypothetical additional funding
+              <span class="currency-field"><span>$</span><input id="budget-total" type="number" min="0" step="1000" value="500000" inputmode="decimal"></span>
+              <small>User assumption · not an available municipal balance</small>
+            </label>
+            <div id="allocation-controls" class="allocation-controls"></div>
+            <div class="allocation-total" id="allocation-total" role="status" aria-live="polite"></div>
+
+            <details class="unit-costs">
+              <summary>Optional unit-cost assumptions</summary>
+              <p>Inputs start empty. If both a cost and unit definition are supplied, the tool performs division only; it does not estimate capacity, success or outcomes.</p>
+              <div id="unit-cost-inputs"></div>
+            </details>
+
+            <div class="scenario-actions">
+              <button type="button" id="scenario-reset">Reset scenario</button>
+              <button type="button" id="scenario-copy">Copy assumptions</button>
+              <button type="button" id="scenario-download">Export JSON</button>
+              <span id="scenario-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="accountability" aria-labelledby="accountability-title">
+        <div class="tool-aside">
+          <p class="section-label">Decision workbench</p>
+          <p class="tool-kicker">Measure before judging</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="accountability-title">Define cohorts, owners and baselines first</h2>
+            <p>The following indicators are proposed—not reported performance. Suggested quarterly reporting is a proposal. Denominators, cohort dates, data dictionaries and suppression rules must be defined before rates are calculated.</p>
+          </header>
+          <div class="accountability-banner">
+            <div class="status-label proposed">Proposed measure / missing baseline</div>
+            <strong>No scores, targets or performance percentages are available.</strong>
+          </div>
+          <div class="table-scroll">
+            <table class="kpi-table">
+              <thead>
+                <tr>
+                  <th scope="col">Proposed indicator</th>
+                  <th scope="col">Baseline</th>
+                  <th scope="col">Likely data owner</th>
+                  <th scope="col">Cadence / status</th>
+                </tr>
+              </thead>
+              <tbody id="kpi-table-body"></tbody>
+            </table>
+          </div>
+          <div class="formula-note">
+            <span>Proposed fiscal indicator</span>
+            <strong>Cost per retained placement = matching-cohort expenditure ÷ verified 12-month retained placements</strong>
+            <p>Current result: <b>Unavailable</b>. Both inputs are missing; a missing or zero denominator must never produce a rate.</p>
+          </div>
+
+          <div class="data-requests">
+            <div class="explorer-heading">
+              <div>
+                <p class="section-label">Priority data requests</p>
+                <h3>What the Mayor's Office would need next</h3>
+              </div>
+              <p>Request aggregate data and definitions—not personally identifying records.</p>
+            </div>
+            <div id="data-gap-list" class="data-gap-list"></div>
+          </div>
+
+          <div class="verification-ledger">
+            <details open>
+              <summary>Verification log and explicit limitations</summary>
+              <ul id="verification-list"></ul>
+            </details>
+            <details>
+              <summary>Source registry — 15 records</summary>
+              <div id="source-registry" class="source-registry"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-section reveal" id="ai-methods" aria-labelledby="ai-methods-title">
+        <div class="tool-aside">
+          <p class="section-label">Methods disclosure</p>
+          <p class="tool-kicker">AI and replication</p>
+        </div>
+        <div class="tool-body">
+          <header class="tool-heading">
+            <h2 id="ai-methods-title">What AI contributed, what failed and what remains unverified</h2>
+            <p>This disclosure separates AI-assisted research and development from independent human review. It includes the original map-rendering failure and the subsequent implementation correction.</p>
+          </header>
+          <ol id="ai-contribution-list" class="ai-contribution-list"></ol>
+          <div id="peer-replication" class="peer-replication" aria-live="polite"></div>
+        </div>
+      </section>
+    </section>
+
+    <article class="research" id="research">
+      <header class="research-header reveal">
+        <div>
+          <p class="section-label">Original proposal and methods record</p>
+          <h2>The academic foundation remains accessible.</h2>
+        </div>
+        <p>Prepared for the Mayor's Office, City of Providence<br>Rafael Intriago · Brown University MPA 2479</p>
+      </header>
+
+      <section class="editorial-section reveal" id="problem">
+        <div class="section-aside"><p class="section-label">Policy problem</p><span class="section-index">01</span></div>
+        <div class="section-body">
+          <h2>Addressing barriers to recovery and stable housing</h2>
+          <p class="lead">For individuals experiencing homelessness alongside mental health or substance use disorders, access to appropriate treatment, continuity of care and stable housing are important policy concerns. This project will investigate whether gaps in behavioral health services contribute to persistent homelessness and how Providence can address those gaps in partnership with state agencies and community providers.</p>
+          <blockquote>How can the City of Providence address persistent homelessness among individuals experiencing mental health and substance use disorders through more effective treatment and recovery services?</blockquote>
+          <dl class="project-context">
+            <div><dt>Primary audience</dt><dd>Mayor's Office, City of Providence</dd></div>
+            <div><dt>Shadow organization</dt><dd>Rhode Island Coalition to End Homelessness</dd></div>
+          </dl>
+          <p class="method-note">The focus is on individuals with behavioral health needs, particularly those experiencing persistent or unsheltered homelessness. Mental illness and substance use are not assumed to be the primary causes of homelessness; housing affordability and other structural factors remain relevant.</p>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="evidence">
+        <div class="section-aside"><p class="section-label">Preliminary evidence</p><span class="section-index">02</span></div>
+        <div class="section-body">
+          <h2>Behavioral health needs in Providence</h2>
+          <p class="lead">The City's 2025–2029 Consolidated Plan reports the following measures in its narrative discussing the 2024 Point-in-Time count and Homeless Management Information System (HMIS). These are the initial local data for the revised project.</p>
+
+          <div class="evidence-lines" aria-label="Selected Providence measures reported for 2024">
+            <div><span>Mental illness</span><strong>128</strong></div>
+            <div><span>Chronic substance use <small>(source: chronic substance abuse)</small></span><strong>21</strong></div>
+            <div><span>Co-occurring mental illness and substance use</span><strong>120</strong></div>
+            <div><span>Chronically homeless <small>(context)</small></span><strong>408</strong></div>
+          </div>
+
+          <p class="source-line">Source: <a href="https://www.providenceri.gov/wp-content/uploads/2025/10/2025-2029-Consolidated-Plan.pdf#page=87">City of Providence, 2025–2029 Consolidated Plan, NA-40, p. 87</a>. Extracted from the source narrative retained in Checkpoint 2.</p>
+
+          <div class="download-row" aria-label="Download research datasets">
+            <a href="providence_behavioral_health_2024.csv" download><span>CSV</span> Behavioral health data</a>
+            <a href="providence_pit_2024.csv" download><span>CSV</span> Original homelessness snapshot</a>
+            <a href="service_locations.csv" download><span>CSV</span> Service locations</a>
+            <a href="research/municipal_evidence.json" download><span>JSON</span> Municipal evidence registry</a>
+          </div>
+
+          <div class="limitation">
+            <h3>Interpretation and limits</h3>
+            <p>The source explicitly warns that HMIS can count a person in multiple categories. The rows must not be added together, and 408 is not an established denominator for the other measures. These figures are not specific to unsheltered people and cannot establish diagnoses independently, unmet treatment needs, causation, or changes over time. Comparable data and service information are required.</p>
+          </div>
+
+          <h3>Additional sources to investigate</h3>
+          <ul class="source-list">
+            <li><span>Homelessness trends</span><p><a href="https://www.rihomeless.org/">Rhode Island Coalition to End Homelessness</a> and <a href="https://www.huduser.gov/portal/datasets/ahar.html">HUD PIT data</a>: housing status and comparable population measures.</p></li>
+            <li><span>Treatment access</span><p><a href="https://bhddh.ri.gov/">Rhode Island BHDDH</a>: provider capacity and behavioral health programs.</p></li>
+            <li><span>Municipal authority</span><p><a href="https://www.providenceri.gov/">City of Providence</a>: opioid settlement spending, outreach, recovery services and funding authority.</p></li>
+            <li><span>Integrated care</span><p><a href="https://www.providencecenter.org/">The Providence Center</a>: existing housing and behavioral health services.</p></li>
+            <li><span>Economic context</span><p><a href="https://data.census.gov/">Census ACS</a>: housing affordability and economic context.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="alternatives">
+        <div class="section-aside"><p class="section-label">Policy alternatives</p><span class="section-index">03</span></div>
+        <div class="section-body">
+          <h2>What could the city do?</h2>
+          <p class="lead">Four preliminary approaches will be compared as distinct municipal investment priorities. They need not be mutually exclusive in practice; the analysis will consider which combination is feasible and whether additional investment improves outcomes.</p>
+          <div class="policy-explorer">
+            <div class="policy-tabs" role="tablist" aria-label="Policy alternatives">
+              <button type="button" role="tab" aria-selected="true" data-policy="0"><span>A</span>Maintain existing programs</button>
+              <button type="button" role="tab" aria-selected="false" data-policy="1"><span>B</span>Expand treatment and recovery services</button>
+              <button type="button" role="tab" aria-selected="false" data-policy="2"><span>C</span>Expand Housing First</button>
+              <button type="button" role="tab" aria-selected="false" data-policy="3"><span>D</span>Coordinate housing, treatment and case management</button>
+            </div>
+            <div class="policy-detail" id="policy-detail" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="criteria">
+        <div class="section-aside"><p class="section-label">Evaluation criteria</p><span class="section-index">04</span></div>
+        <div class="section-body">
+          <h2>How alternatives will be compared</h2>
+          <div class="criteria-list">
+            <div><h3>Housing effectiveness</h3><p>What changes in unsheltered homelessness, days without housing and stable housing placements can be expected?</p></div>
+            <div><h3>Mental health outcomes</h3><p>Do participants experience improved well-being, fewer crises and greater continuity of psychiatric care?</p></div>
+            <div><h3>Substance use outcomes</h3><p>What changes occur in voluntary treatment engagement, retention, overdose risk and recovery outcomes?</p></div>
+            <div><h3>Fiscal impact</h3><p>What are the capital and recurring costs, cost per participant, funding sources and potential public expenditure savings?</p></div>
+            <div><h3>Sustainability</h3><p>Can housing stability and continuity of care be maintained at 12 and 24 months?</p></div>
+            <div><h3>Feasibility</h3><p>Can Providence implement the intervention given its authority, budget, workforce, housing supply and state/provider partnerships?</p></div>
+            <div><h3>Equity and access</h3><p>Does the approach reach people with high needs while respecting autonomy and avoiding unnecessary barriers to care or housing?</p></div>
+          </div>
+          <p class="method-note">Proposed outcomes are not measured results. No alternatives have been scored or ranked; the availability of suitable local outcome data must be assessed.</p>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="next">
+        <div class="section-aside"><p class="section-label">Research plan</p><span class="section-index">05</span></div>
+        <div class="section-body">
+          <h2>Next steps and limitations</h2>
+          <ol class="research-steps">
+            <li><span>Reconcile</span><p>Reconcile the city's narrative figures with underlying PIT/HMIS definitions and seek comparable local data on housing status and behavioral health needs.</p></li>
+            <li><span>Map</span><p>Map existing treatment, outreach, housing and recovery services; investigate eligibility, wait times, capacity, continuity of care and potential gaps.</p></li>
+            <li><span>Review</span><p>Review evidence on treatment-focused services, Housing First and coordinated care; distinguish housing outcomes from clinical outcomes and avoid inferring causation from a cross-sectional count.</p></li>
+            <li><span>Assess</span><p>Assess municipal authority, state and provider responsibilities, potential funding and implementation costs; compare options against the proposed criteria.</p></li>
+          </ol>
+          <p class="method-note"><strong>Use of AI:</strong> AI assisted with proposal organization, website drafting, extracting the additional aggregate figures from the saved city report narrative and developing preliminary alternatives and criteria. The figures are reported source values, not generated estimates. The proposed framework remains subject to student review.</p>
+        </div>
+      </section>
+
+      <section class="editorial-section reveal" id="map-method">
+        <div class="section-aside"><p class="section-label">Mapping methodology</p><span class="section-index">06</span></div>
+        <div class="section-body">
+          <h2>Where the map comes from</h2>
+          <p class="lead">The map is a small exploratory sample of public service locations, not a complete inventory or an analysis of neighborhood need.</p>
+          <p>Coordinates and treatment categories are drawn from <a href="https://preventoverdoseri.org/get-help/">Prevent Overdose RI's treatment directory</a> and its <a href="https://preventoverdoseri.org/get-naloxone/">naloxone directory</a>. The coordinates available in the source are rounded to two decimal places, so nearby sites may share a marker and can be roughly a kilometer apart. Exact street addresses and provider links are listed separately. The citywide evidence is from 2024; the service directory is a separate snapshot reviewed December 2, 2026, and does not represent 2024 service availability.</p>
+          <p>No personal addresses or locations of people experiencing homelessness are plotted. The directory is not a referral tool and does not verify openings, admission criteria, transport time or treatment capacity. A subsequent analysis would need complete provider coverage, precise geocoding and verified capacity before drawing conclusions about geographic access.</p>
+          <div class="method-meta">
+            <div><span>Map engine</span><strong>MapLibre GL JS</strong></div>
+            <div><span>Basemap</span><strong>OpenFreeMap / OpenStreetMap</strong></div>
+            <div><span>Service sample</span><strong>9 public locations</strong></div>
+            <div><span>Coordinate precision</span><strong>0.01° / approximate</strong></div>
+          </div>
+          <p class="method-note">Design inspiration: <a href="https://therefugeeproject.org/">The Refugee Project</a>. Custom implementation; not affiliated with the original project. AI assisted with source transcription, interface development and organization.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="wordmark-mark" aria-hidden="true">PVD</span><strong>The Providence Project</strong></div>
+    <p>Beyond Shelter · Academic research proposal · December 2026</p>
+    <a href="https://github.com/rafaelintriago-ctrl/providence-homelessness-project">View project repository</a>
+  </footer>
+
+  <script src="vendor/maplibre-gl.js?v=20261210b"></script>
+  <script src="app.js?v=20261210b"></script>
+  <script src="decision-tool.js?v=20261210b"></script>
+</body>
+</html>
