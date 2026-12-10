@@ -641,29 +641,40 @@
     $("#policy-option-detail").innerHTML = `<div class="policy-option-summary"><div class="policy-letter">${option.id}</div><div><p class="section-label">${isNetwork ? "Proposed governance model" : "Evidence-linked option"}</p><h4>${escapeHTML(plainOptions[option.id].title)}</h4>${plainOptionContent(option)}<details class="research-disclosure"><summary>Funding and evidence notes</summary><p>${escapeHTML(option.notes)}</p><dl><div><dt>Settlement</dt><dd>${escapeHTML(detail.settlement_relation)}</dd></div><div><dt>Other funding</dt><dd>${escapeHTML(detail.other_funding)}</dd></div></dl><footer>${traceLinks(detail)}</footer></details></div></div>${right}`;
   }
 
-  function rebalanceAllocation(index, requested) {
+  function proportionalAllocations(current, index, requested) {
+    const next = current.slice();
+    if (!Number.isInteger(index) || index < 0 || index >= 3 || !Number.isFinite(requested)) return next;
     const value = Math.max(0, Math.min(100, Math.round(requested)));
-    const previous = state.allocations[index];
-    const delta = value - previous;
-    const others = [0, 1, 2].filter((item) => item !== index);
-    state.allocations[index] = value;
-    if (delta > 0) {
-      let remaining = delta;
-      others.forEach((other) => {
-        const reduction = Math.min(state.allocations[other], remaining);
-        state.allocations[other] -= reduction;
-        remaining -= reduction;
-      });
-      if (remaining > 0) state.allocations[index] -= remaining;
-    } else if (delta < 0) {
-      let remaining = -delta;
-      others.forEach((other) => {
-        const addition = Math.min(100 - state.allocations[other], remaining);
-        state.allocations[other] += addition;
-        remaining -= addition;
-      });
-    }
+    const [first, second] = [0, 1, 2].filter((item) => item !== index);
+    const remaining = 100 - value;
+    const total = current[first] + current[second];
+    // Round one share and assign the remainder to the other: always exactly 100%.
+    // When neither category has a prior share, split evenly (first gets an odd point).
+    next[index] = value;
+    next[first] = total > 0 ? Math.round(remaining * current[first] / total) : Math.ceil(remaining / 2);
+    next[second] = remaining - next[first];
+    return next;
+  }
+
+  function rebalanceAllocation(index, requested, weights = state.allocations) {
+    state.allocations = proportionalAllocations(weights, index, requested);
     renderAllocationValues();
+  }
+
+  function allocatedDollars(budget, percentages) {
+    if (budget === null) return percentages.map(() => null);
+    const cents = Math.round(budget * 100);
+    if (!Number.isSafeInteger(cents)) return percentages.map((percent) => budget * (percent / 100));
+    // Distribute leftover cents by largest fractional remainder, with stable index ties.
+    // Splitting the multiplication avoids unsafe intermediate integers.
+    const whole = Math.floor(cents / 100);
+    const tail = cents % 100;
+    const amounts = percentages.map((percent) => whole * percent + Math.floor(tail * percent / 100));
+    let leftover = cents - amounts.reduce((sum, value) => sum + value, 0);
+    const order = percentages.map((percent, index) => ({ index, remainder: (tail * percent) % 100 }))
+      .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+    for (let i = 0; i < leftover; i++) amounts[order[i].index]++;
+    return amounts.map((amount) => amount / 100);
   }
 
   function budgetValue() {
@@ -689,7 +700,21 @@
       <output id="unit-output-${index}">No unit assumption entered</output>
     </div>`).join("");
 
-    $$('[data-allocation-index]').forEach((input) => input.addEventListener("input", () => rebalanceAllocation(Number(input.dataset.allocationIndex), Number(input.value))));
+    $('[data-allocation-index]').forEach((input) => {
+      let gestureWeights = null;
+      // Hold the ratio during a drag or held key to avoid cumulative integer rounding drift.
+      const captureWeights = () => { gestureWeights = state.allocations.slice(); };
+      const clearWeights = () => { gestureWeights = null; };
+      input.addEventListener("pointerdown", captureWeights);
+      window.addEventListener("pointerup", clearWeights);
+      window.addEventListener("pointercancel", clearWeights);
+      input.addEventListener("keydown", (event) => {
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key) && !event.repeat) captureWeights();
+      });
+      input.addEventListener("keyup", clearWeights);
+      input.addEventListener("blur", clearWeights);
+      input.addEventListener("input", () => rebalanceAllocation(Number(input.dataset.allocationIndex), Number(input.value), gestureWeights || state.allocations));
+    });
     $("#budget-total").addEventListener("input", renderAllocationValues);
     $$('[data-unit-cost], [data-unit-name]').forEach((input) => input.addEventListener("input", renderAllocationValues));
     $("#budget-form").addEventListener("submit", (event) => event.preventDefault());
@@ -702,11 +727,12 @@
   function renderAllocationValues() {
     state.budget = budgetValue();
     const sum = state.allocations.reduce((total, value) => total + value, 0);
+    const dollars = allocatedDollars(state.budget, state.allocations);
     state.allocations.forEach((percent, index) => {
       const input = $(`#allocation-${index}`);
       if (input) input.value = String(percent);
       $(`#allocation-percent-${index}`).textContent = `${percent}%`;
-      $(`#allocation-amount-${index}`).textContent = state.budget === null ? "Enter a hypothetical amount" : formatUSD(state.budget * percent / 100);
+      $(`#allocation-amount-${index}`).textContent = state.budget === null ? "Enter a hypothetical amount" : formatUSD(dollars[index]);
 
       const costInput = $(`[data-unit-cost="${index}"]`);
       const nameInput = $(`[data-unit-name="${index}"]`);
@@ -719,12 +745,13 @@
       else if (!Number.isFinite(cost) || cost <= 0) output.textContent = "Enter a unit cost greater than $0";
       else if (!unit) output.textContent = "Add a unit definition before calculating";
       else if (state.budget === null) output.textContent = "Enter a hypothetical funding amount";
-      else output.textContent = `${Math.floor((state.budget * percent / 100) / cost).toLocaleString("en-US")} ${unit} · illustrative calculation only`;
+      else output.textContent = `${Math.floor(dollars[index] / cost).toLocaleString("en-US")} ${unit} · illustrative calculation only`;
     });
     $("#allocation-total").innerHTML = `<strong>${sum}% allocated</strong><span>${sum === 100 ? "Buckets are mutually exclusive and sum to 100%. Interface starting point only—not a recommendation." : "Allocation must total 100%."}</span>`;
   }
 
   function scenarioPayload() {
+    const dollars = allocatedDollars(state.budget, state.allocations);
     return {
       scenario_type: "hypothetical additional funding; not a municipal commitment",
       actual_uncommitted_available_usd: null,
@@ -732,7 +759,7 @@
       allocations: state.data.budget_rules.allocation_buckets.map((bucket, index) => ({
         bucket,
         percent: state.allocations[index],
-        dollars: state.budget === null ? null : state.budget * state.allocations[index] / 100,
+        dollars: dollars[index],
         user_unit_cost_usd: $(`[data-unit-cost="${index}"]`).value.trim() === "" ? null : Number($(`[data-unit-cost="${index}"]`).value),
         user_unit_definition: $(`[data-unit-name="${index}"]`).value.trim() || null
       })),
