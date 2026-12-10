@@ -412,11 +412,16 @@
         <header><span>${escapeHTML(option.id)}</span><h3>${escapeHTML(option.name)}</h3></header>
         <dl>
           <div><dt>Evidence signal</dt><dd>${escapeHTML(assessment.evidence_signal)}</dd></div>
-          <div><dt>Financial implication</dt><dd>${escapeHTML(assessment.financial_implication)}</dd></div>
-          <div><dt>Implementation constraint</dt><dd>${escapeHTML(assessment.implementation_constraint)}</dd></div>
           <div><dt>Uncertainty</dt><dd>${escapeHTML(assessment.uncertainty)}</dd></div>
         </dl>
-        <footer>${traceLinks(assessment) || "<span>No outcome-specific effect record linked; see stated data gaps.</span>"}</footer>
+        <details class="research-disclosure tradeoff-support">
+          <summary>Costs, implementation and sources</summary>
+          <dl>
+            <div><dt>Financial implication</dt><dd>${escapeHTML(assessment.financial_implication)}</dd></div>
+            <div><dt>Implementation constraint</dt><dd>${escapeHTML(assessment.implementation_constraint)}</dd></div>
+          </dl>
+          <footer>${traceLinks(assessment) || "<span>No outcome-specific effect record linked; see stated data gaps.</span>"}</footer>
+        </details>
       </article>`;
     }).join("")}`;
   }
