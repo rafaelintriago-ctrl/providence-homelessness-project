@@ -181,7 +181,7 @@
     }).join("");
     $("#brief-spending").innerHTML = spendingIds.map((id) => {
       const item = metric(id);
-      return `<div><span>${escapeHTML(item.label)}</span><strong>${qualifiedValue(item, true)}</strong><small>${escapeHTML(item.notes)}</small></div>`;
+      return `<div><span>${escapeHTML(fundingLabel(item))}</span><strong>${qualifiedValue(item, true)}</strong><small>${escapeHTML(item.notes)}</small></div>`;
     }).join("");
     $("#rail-spent").textContent = `${qualifiedValue(metric("settlement_spent"), true)} spent`;
   }
@@ -193,7 +193,7 @@
     $("#funding-bars").innerHTML = records.map((item) => {
       const width = (item.value / max) * 100;
       return `<div class="funding-bar-row">
-        <div class="funding-bar-label"><span>${escapeHTML(item.label)}</span><strong>${qualifiedValue(item, true)}</strong></div>
+        <div class="funding-bar-label"><span>${escapeHTML(fundingLabel(item))}</span><strong>${qualifiedValue(item, true)}</strong></div>
         <div class="funding-bar-track" aria-hidden="true"><i style="width:${width.toFixed(2)}%"></i></div>
         <p>${escapeHTML(item.notes)} · ${escapeHTML(item.period)} · ${escapeHTML(item.scope)}</p>
       </div>`;
@@ -248,12 +248,22 @@
     return stage.toLowerCase().replaceAll(" ", "-");
   }
 
+  const plainMeasures = {
+    Outreach: "How many eligible people did we reach?",
+    Assessment: "How long did people wait between referral and assessment?",
+    Treatment: "How many accepted referrals led to a treatment intake within 30 days?",
+    Continuity: "How many people who started treatment were still in treatment after 90 days?",
+    Housing: "How many eligible participants obtained permanent housing?",
+    Stability: "How many people placed in housing were still housed a year later?"
+  };
+  const fundingLabel = (item) => item.id === "settlement_encumbered" || item.label === "Encumbered" ? "Money committed (encumbered)" : item.label;
+
   function renderPathway() {
     $("#pathway-diagram").innerHTML = state.data.pathway.map((item) => {
       const selected = item.stage === state.pathwayStage;
       return `<button class="pathway-node node-${pathwayNodeClass(item.stage)}" type="button" data-pathway-stage="${escapeHTML(item.stage)}" aria-pressed="${selected}">
         <span>${escapeHTML(item.stage)}</span>
-        <strong>${item.baseline === null ? "Baseline not obtained" : escapeHTML(item.baseline)}</strong>
+        <strong>${item.baseline === null ? "Starting data needed" : escapeHTML(item.baseline)}</strong>
       </button>`;
     }).join("");
     $$('[data-pathway-stage]').forEach((button) => {
@@ -291,8 +301,8 @@
 
     $("#pathway-detail").innerHTML = `<div class="pathway-detail-main">
       <p class="section-label">${escapeHTML(stage.stage)} / proposed measurement</p>
-      <h3>${escapeHTML(stage.measure)}</h3>
-      <dl><div><dt>Baseline</dt><dd class="missing-value">Baseline not obtained</dd></div><div><dt>Likely data owner</dt><dd>${escapeHTML(stage.owner)}</dd></div><div><dt>Status</dt><dd>Proposed indicator · not observed performance</dd></div></dl>
+      <h3>${escapeHTML(plainMeasures[stage.stage] || stage.measure)}</h3><details class="research-disclosure"><summary>Exact measurement definition</summary><p>${escapeHTML(stage.measure)}</p></details>
+      <dl><div><dt>Baseline</dt><dd class="missing-value">Current data not yet available</dd></div><div><dt>Likely data owner</dt><dd>${escapeHTML(stage.owner)}</dd></div><div><dt>Status</dt><dd>Proposed indicator · not observed performance</dd></div></dl>
     </div><div class="pathway-related">${related}<h4>Relevant source access</h4>${sourceRecords.map((item) => `${externalLink(item.url, item.title)}<small>${escapeHTML(item.limit)}</small>`).join("")}</div>`;
   }
 
@@ -300,7 +310,7 @@
     A: { title: "Keep the current approach", explanation: "Continue funding existing housing, treatment and recovery services without introducing a new coordination requirement.", pro: "No major administrative changes or new delivery system.", con: "Does not specifically address potential gaps between providers." },
     B: { title: "Expand treatment and recovery", explanation: "Use eligible funding to increase access to voluntary addiction treatment, recovery support and related care.", pro: "Targets addiction and overdose risk directly.", con: "People may receive treatment but still return to homelessness." },
     C: { title: "Housing First", explanation: "Prioritize stable housing with voluntary support, without requiring sobriety or treatment first.", pro: "Research supports better housing stability.", con: "Requires available housing; improvements in addiction and mental health outcomes are less certain." },
-    D: { title: "Connect services and establish accountability", explanation: "Use a competitive city grant to connect existing housing, treatment and outreach providers through a lead case-management organization, verified referrals and city oversight.", pro: "Creates clear responsibility for each handoff and helps the city identify missed referrals and evaluate results.", con: "Requires coordination staff, partner agreements, secure data sharing and oversight; the combined model has not been tested locally." }
+    D: { title: "Connect services and establish accountability", explanation: "Use a competitive city grant to connect existing housing, treatment and outreach providers through a lead case-management organization, verified referrals and city oversight.", pro: "Makes someone responsible for every referral and helps the city find people who were sent to a service but never received it.", con: "Requires coordination staff, partner agreements, secure data sharing and oversight; the combined model has not been tested locally." }
   };
 
   function plainOptionContent(option) {
@@ -468,10 +478,10 @@
     const isNetwork = option.id === "D";
     const checks = [
       ["01 · City HHS", "Contract and oversight", "Select a lead provider through an RFP. Specify partner obligations, funding eligibility and shared reporting requirements."],
-      ["02 · Lead provider", "One accountable case manager", "Assign responsibility for every referral and track its status in a consent-based shared register."],
-      ["03 · Receiving provider", "Confirm the handoff", "Acknowledge referrals and confirm whether services were completed, declined or unavailable. A referral is not a completed service."],
-      ["04 · Lead and partners", "Escalate unresolved cases", "Review missed handoffs, identify capacity barriers and agree on corrective actions; provide a participant grievance route."],
-      ["05 · City HHS", "Verify and review renewal", "Check aggregate outcomes and expenditures against supporting records where legally permitted. Require improvements before deciding on renewal or expansion."]
+      ["02 · Lead provider", "One accountable case manager", "Give each person a case manager who tracks whether they received the help they were referred to, using secure records with consent."],
+      ["03 · Receiving provider", "Confirm the handoff", "Confirm whether someone received help, declined it or could not get it. Sending a person to another provider is not the same as delivering a service."],
+      ["04 · Lead and partners", "Follow up when someone misses help", "Find out why someone did not receive help, address barriers with the other providers and give participants a way to raise concerns."],
+      ["05 · City HHS", "Verify and review renewal", "Check reported results and spending against provider records where legally permitted. Require improvements before deciding whether to renew or expand funding."]
     ];
     const right = isNetwork ? `<div class="policy-linked-evidence"><h5>Proposed infrastructure · checks and balances</h5>${checks.map(([owner,action,description]) => `<div><strong>${escapeHTML(owner)}</strong><span>${escapeHTML(action)}</span><p>${escapeHTML(description)}</p></div>`).join("")}<p>Proposed contract requirements, not an existing or evaluated Providence system. <a href="#recommendation">See the implementation plan.</a></p><details><summary style="cursor:pointer;padding:12px 0;font-weight:600">Supporting research · ${evidence.length} component evidence records</summary><p>The studies support individual services; they do not establish the effect of this coordination model.</p>${evidenceRows}</details></div>` : `<div class="policy-linked-evidence"><h5>${evidence.length ? `${evidence.length} linked evidence records` : "No linked effect evidence"}</h5>${evidenceRows}</div>`;
     $("#policy-option-detail").innerHTML = `<div class="policy-option-summary"><div class="policy-letter">${option.id}</div><div><p class="section-label">${isNetwork ? "Proposed governance model" : "Evidence-linked option"}</p><h4>${escapeHTML(plainOptions[option.id].title)}</h4>${plainOptionContent(option)}<details class="research-disclosure"><summary>Funding and evidence notes</summary><p>${escapeHTML(option.notes)}</p><dl><div><dt>Settlement</dt><dd>${escapeHTML(detail.settlement_relation)}</dd></div><div><dt>Other funding</dt><dd>${escapeHTML(detail.other_funding)}</dd></div></dl><footer>${traceLinks(detail)}</footer></details></div></div>${right}`;
@@ -555,7 +565,7 @@
       else if (!Number.isFinite(cost) || cost <= 0) output.textContent = "Enter a unit cost greater than $0";
       else if (!unit) output.textContent = "Add a unit definition before calculating";
       else if (state.budget === null) output.textContent = "Enter a hypothetical funding amount";
-      else output.textContent = `${Math.floor((state.budget * percent / 100) / cost).toLocaleString("en-US")} ${unit} · arithmetic only`;
+      else output.textContent = `${Math.floor((state.budget * percent / 100) / cost).toLocaleString("en-US")} ${unit} · illustrative calculation only`;
     });
     $("#allocation-total").innerHTML = `<strong>${sum}% allocated</strong><span>${sum === 100 ? "Buckets are mutually exclusive and sum to 100%. Interface starting point only—not a recommendation." : "Allocation must total 100%."}</span>`;
   }
@@ -614,31 +624,30 @@
     $("#recommendation-content").innerHTML = `<div class="recommendation-banner">
       <div class="status-label proposed">${escapeHTML(recommendation.status)}</div>
       <span>Option ${escapeHTML(option.id)} / ${escapeHTML(option.name)}</span>
-      <h3>${escapeHTML(recommendation.title)}</h3>
-      <p>${escapeHTML(recommendation.summary)}</p>
+      <h3>Connect existing providers through a 12-month pilot</h3><p>Give each participant a case manager who connects them to housing, voluntary treatment and recovery support. Require providers to confirm whether people receive help, and have the city verify results before renewing funding. This proposed network has not been tested locally.</p><details class="research-disclosure"><summary>Full recommendation</summary><p>${escapeHTML(recommendation.title)}. ${escapeHTML(recommendation.summary)}</p></details>
     </div>
     <div class="recommendation-rationale">
-      <h4>Why this direction</h4>
+      <h4>Why this approach?</h4>
       ${recommendation.rationale.map((item) => `<article><p>${escapeHTML(item.text)}</p><footer>${traceLinks(item)}</footer></article>`).join("")}
     </div>
     <div class="recommendation-guardrail">
-      <span>Funding guardrail</span>
+      <span>What the money can pay for</span>
       <strong>${escapeHTML(recommendation.funding_guardrail)}</strong>
       <p>${externalLink(source("state_settlement").url, source("state_settlement").title)}${externalLink(source("city_settlement").url, source("city_settlement").title)}</p>
     </div>
     <div class="recommendation-columns">
-      <div><h4>Phased implementation</h4><ol>${recommendation.implementation_steps.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ol></div>
-      <div><h4>Potential partners</h4><ul>${recommendation.potential_partners.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><h4>Proposed measurement</h4><ul>${recommendation.measurement.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul></div>
+      <div><h4>How the city would do it</h4><ol><li>Check how much money is available, what it can legally pay for, and which providers have capacity. Invite competitive proposals.</li><li>Select a lead provider and give each participant a case manager.</li><li>Require receiving providers to confirm whether people received, declined or could not access services.</li><li>Follow up on missed referrals, resolve problems with partners and give participants a way to raise concerns.</li><li>Have the city check reported results and spending every quarter, protecting personal information.</li><li>Review costs, feedback and outcomes before renewing, changing or expanding the pilot.</li></ol><details class="research-disclosure"><summary>Full contract and implementation requirements</summary><ol>${recommendation.implementation_steps.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ol></details></div>
+      <div><h4>Potential partners</h4><ul>${recommendation.potential_partners.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><h4>What the city would measure</h4><ul>${recommendation.measurement.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul></div>
     </div>
-    <div class="recommendation-uncertainty"><h4>Uncertainties that must remain open</h4><ul>${recommendation.uncertainties.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul></div>`;
+    <div class="recommendation-uncertainty"><p><strong>What we still need to know:</strong> available funding, provider capacity, local costs and whether the pilot actually improves outcomes.</p><details class="research-disclosure"><summary>Full limitations and remaining questions</summary><ul>${recommendation.uncertainties.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul></details></div>`;
   }
 
   function renderAccountability() {
     $("#kpi-table-body").innerHTML = state.data.pathway.map((item) => `<tr>
-      <td data-label="Proposed indicator"><strong>${escapeHTML(item.measure)}</strong><small>${escapeHTML(item.stage)} stage</small></td>
-      <td data-label="Baseline"><strong class="missing-value">Baseline not obtained</strong></td>
+      <td data-label="Proposed indicator"><strong>${escapeHTML(plainMeasures[item.stage] || item.measure)}</strong><small>${escapeHTML(item.stage)} stage</small><details class="research-disclosure"><summary>Exact definition</summary><p>${escapeHTML(item.measure)}</p></details></td>
+      <td data-label="Baseline"><strong class="missing-value">Current data not yet available</strong></td>
       <td data-label="Likely data owner">${escapeHTML(item.owner)}</td>
-      <td data-label="Cadence / status"><strong>Quarterly — proposed</strong><small>Definitions and cohort dates required</small></td>
+      <td data-label="Cadence / status"><strong>Quarterly — proposed</strong><small>Define who is counted and when</small></td>
     </tr>`).join("");
 
     $("#data-gap-list").innerHTML = state.data.data_gaps.map((gap, index) => {
