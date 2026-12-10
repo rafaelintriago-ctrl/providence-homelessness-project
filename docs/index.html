@@ -17,6 +17,20 @@
       .evidence-key { position: static; }
     }
   </style>
+  <style id="pilot-partnership-style">
+    .pilot-partnership-example { margin: 0 0 40px; padding: 24px 0 32px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-light); }
+    .pilot-partnership-example h3 { margin: 8px 0 12px; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; font-weight: 400; }
+    .pilot-partnership-example > p:not(.section-label) { max-width: 75ch; margin: 0 0 20px; }
+    .pilot-partnership-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+    .pilot-partnership-table th, .pilot-partnership-table td { padding: 14px 14px 14px 0; vertical-align: top; border-bottom: 1px solid var(--line-light); overflow-wrap: break-word; }
+    .pilot-partnership-table thead th { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; border-bottom-color: var(--ink); }
+    .pilot-partnership-table th:first-child { width: 43%; }
+    .pilot-partnership-table tbody th { font-weight: 600; }
+    .pilot-partnership-handoff { margin-top: 24px; padding: 4px 0 4px 18px; border-left: 2px solid var(--coral); }
+    .pilot-partnership-handoff p { margin: 0 0 10px; }
+    .pilot-partnership-handoff p:last-child { margin-bottom: 0; }
+    @media (max-width: 520px) { .pilot-partnership-table th, .pilot-partnership-table td { padding: 10px 8px 10px 0; font-size: 13px; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#research">Skip to research</a>
@@ -383,6 +397,27 @@
             <h2 id="recommendation-title">Create a provider coordination and accountability network</h2>
             <p>Proposed implementation, not an existing program: use a competitive request for proposals (RFP) to contract with a lead provider and its delivery partners. Providence already uses settlement-funded grant competitions, including recovery housing support. <a href="https://www.providenceri.gov/mayor-smiley-announces-870k-investment-in-overdose-prevention/" target="_blank" rel="noopener noreferrer">See the City's grant announcement.</a> No award amount or available balance is assumed.</p>
           </header>
+          <section id="pilot-partnership-example" class="pilot-partnership-example" aria-labelledby="pilot-partnership-title">
+            <p class="section-label">Illustrative pilot partnership</p>
+            <h3 id="pilot-partnership-title">Who does what?</h3>
+            <p>A potential partnership could look like this. The organizations are examples, not confirmed participants; the lead provider would be selected competitively.</p>
+            <table class="pilot-partnership-table">
+              <thead><tr><th scope="col">Organization</th><th scope="col">Responsibility</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Amos House</th><td>Housing assistance</td></tr>
+                <tr><th scope="row">The Providence Center</th><td>Mental health and addiction treatment</td></tr>
+                <tr><th scope="row">Project Weber/RENEW</th><td>Outreach and recovery support</td></tr>
+                <tr><th scope="row">Lead contracted provider</th><td>Dedicated case management, shared referral tracking and coordination</td></tr>
+                <tr><th scope="row">City of Providence</th><td>Funding, oversight, verification and evaluation</td></tr>
+              </tbody>
+            </table>
+            <div class="pilot-partnership-handoff">
+              <p class="section-label">How the checks and balances work</p>
+              <p><strong>Example:</strong> Weber/RENEW connects a participant with the lead provider. The case manager coordinates referrals to Amos House and The Providence Center in parallel. Each receiving provider confirms whether its referral resulted in services, was declined or remains unresolved. The case manager follows up on missed handoffs. The city reviews aggregate results and eligible expenditures before deciding whether to renew funding.</p>
+              <p class="method-note">Proposed workflow, not an existing client case. Information sharing must be lawful and consent-based; housing is not conditional on treatment.</p>
+            </div>
+          </section>
+
           <div id="recommendation-content" class="recommendation-content" aria-live="polite"></div>
         </div>
       </section>
