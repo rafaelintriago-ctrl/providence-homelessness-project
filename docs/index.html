@@ -8,6 +8,15 @@
   <title>The Providence Project — Beyond Shelter</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css?v=20261210b">
   <link rel="stylesheet" href="styles.css?v=20261210b">
+  <style id="persistent-navigation">
+    .site-header { position: sticky; top: 0; }
+    .evidence-key { top: var(--header); }
+    html { scroll-padding-top: calc(var(--header) + 58px); }
+    @media print {
+      .site-header { position: static; }
+      .evidence-key { position: static; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#research">Skip to research</a>
