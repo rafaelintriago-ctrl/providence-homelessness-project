@@ -296,18 +296,32 @@
     </div><div class="pathway-related">${related}<h4>Relevant source access</h4>${sourceRecords.map((item) => `${externalLink(item.url, item.title)}<small>${escapeHTML(item.limit)}</small>`).join("")}</div>`;
   }
 
+  const plainOptions = {
+    A: { title: "Keep the current approach", explanation: "Continue funding existing housing, treatment and recovery services without introducing a new coordination requirement.", pro: "No major administrative changes or new delivery system.", con: "Does not specifically address potential gaps between providers." },
+    B: { title: "Expand treatment and recovery", explanation: "Use eligible funding to increase access to voluntary addiction treatment, recovery support and related care.", pro: "Targets addiction and overdose risk directly.", con: "People may receive treatment but still return to homelessness." },
+    C: { title: "Housing First", explanation: "Prioritize stable housing with voluntary support, without requiring sobriety or treatment first.", pro: "Research supports better housing stability.", con: "Requires available housing; improvements in addiction and mental health outcomes are less certain." },
+    D: { title: "Connect services and establish accountability", explanation: "Use a competitive city grant to connect existing housing, treatment and outreach providers through a lead case-management organization, verified referrals and city oversight.", pro: "Creates clear responsibility for each handoff and helps the city identify missed referrals and evaluate results.", con: "Requires coordination staff, partner agreements, secure data sharing and oversight; the combined model has not been tested locally." }
+  };
+
+  function plainOptionContent(option) {
+    const item = plainOptions[option.id];
+    return `<p class="plain-option-intro">${escapeHTML(item.explanation)}</p><dl class="plain-option-procon"><div><dt>Advantage</dt><dd>${escapeHTML(item.pro)}</dd></div><div><dt>Disadvantage</dt><dd>${escapeHTML(item.con)}</dd></div></dl>`;
+  }
+
   function renderAlternativeFramework() {
     $("#alternative-framework").innerHTML = state.data.policy_options.map((option) => {
       const detail = state.data.policy_option_details.find((item) => item.id === option.id);
+      const item = plainOptions[option.id];
       return `<article class="alternative-card">
-        <header><span>${escapeHTML(option.id)}</span><h3>${escapeHTML(option.name)}</h3></header>
-        <dl>
+        <header><span>${escapeHTML(option.id)}</span><h3>${escapeHTML(item.title)}</h3></header>
+        ${option.id === "D" ? '<p class="section-label" style="margin:0 0 10px">Recommended approach</p>' : ""}
+        ${plainOptionContent(option)}
+        <details class="research-disclosure"><summary>Funding, implementation and sources</summary><dl>
           <div><dt>Municipal role</dt><dd>${escapeHTML(detail.municipal_role)}</dd></div>
           <div><dt>Settlement relationship</dt><dd>${escapeHTML(detail.settlement_relation)}</dd></div>
           <div><dt>Other funding</dt><dd>${escapeHTML(detail.other_funding)}</dd></div>
           <div><dt>Decision question</dt><dd>${escapeHTML(detail.implementation_question)}</dd></div>
-        </dl>
-        <footer>${traceLinks(detail)}</footer>
+        </dl><footer>${traceLinks(detail)}</footer></details>
       </article>`;
     }).join("");
   }
@@ -460,7 +474,7 @@
       ["05 · City HHS", "Verify and review renewal", "Check aggregate outcomes and expenditures against supporting records where legally permitted. Require improvements before deciding on renewal or expansion."]
     ];
     const right = isNetwork ? `<div class="policy-linked-evidence"><h5>Proposed infrastructure · checks and balances</h5>${checks.map(([owner,action,description]) => `<div><strong>${escapeHTML(owner)}</strong><span>${escapeHTML(action)}</span><p>${escapeHTML(description)}</p></div>`).join("")}<p>Proposed contract requirements, not an existing or evaluated Providence system. <a href="#recommendation">See the implementation plan.</a></p><details><summary style="cursor:pointer;padding:12px 0;font-weight:600">Supporting research · ${evidence.length} component evidence records</summary><p>The studies support individual services; they do not establish the effect of this coordination model.</p>${evidenceRows}</details></div>` : `<div class="policy-linked-evidence"><h5>${evidence.length ? `${evidence.length} linked evidence records` : "No linked effect evidence"}</h5>${evidenceRows}</div>`;
-    $("#policy-option-detail").innerHTML = `<div class="policy-option-summary"><div class="policy-letter">${option.id}</div><div><p class="section-label">${isNetwork ? "Proposed governance model" : "Evidence-linked option"}</p><h4>${escapeHTML(option.name)}</h4><p>${escapeHTML(option.notes)}</p><dl><div><dt>Settlement</dt><dd>${escapeHTML(detail.settlement_relation)}</dd></div><div><dt>Other funding</dt><dd>${escapeHTML(detail.other_funding)}</dd></div></dl><footer>${traceLinks(detail)}</footer></div></div>${right}`;
+    $("#policy-option-detail").innerHTML = `<div class="policy-option-summary"><div class="policy-letter">${option.id}</div><div><p class="section-label">${isNetwork ? "Proposed governance model" : "Evidence-linked option"}</p><h4>${escapeHTML(plainOptions[option.id].title)}</h4>${plainOptionContent(option)}<details class="research-disclosure"><summary>Funding and evidence notes</summary><p>${escapeHTML(option.notes)}</p><dl><div><dt>Settlement</dt><dd>${escapeHTML(detail.settlement_relation)}</dd></div><div><dt>Other funding</dt><dd>${escapeHTML(detail.other_funding)}</dd></div></dl><footer>${traceLinks(detail)}</footer></details></div></div>${right}`;
   }
 
   function rebalanceAllocation(index, requested) {
