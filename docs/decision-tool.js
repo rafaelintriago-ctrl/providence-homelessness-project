@@ -216,6 +216,144 @@
     return base;
   }
 
+  const programProfiles = {
+  "ebcap_outreach": {
+    "does": "Brings overdose prevention, basic necessities and support directly to people in the community.",
+    "key": "1,458",
+    "label": "people served in 2025",
+    "results": "3,507 contacts, 2,978 doses of overdose-reversal medication (naloxone), and 3,360 instances of basic-needs support.",
+    "unknown": "How many people started treatment, received a referred service or obtained stable housing. A project-specific funding amount was not verified."
+  },
+  "weber_opc": {
+    "does": "Offers supervised consumption, overdose response and access to health care, housing and recovery support.",
+    "key": "760",
+    "label": "people enrolled in 2025",
+    "results": "8,680 visits, 518 referrals, 182 overdose or stimulant-related interventions and two incidents requiring emergency medical services.",
+    "extra": [
+      [
+        "0",
+        "fatal overdoses reported during the first 13 months"
+      ],
+      [
+        "85%",
+        "of participants experiencing homelessness or unstable housing"
+      ],
+      [
+        "3,000+",
+        "clinical visits through partner VICTA"
+      ]
+    ],
+    "extraScope": "Provider testimony, February 18, 2026: first 13 months; different reporting period from the city's 2025 figures. State reporting also documented zero fatal overdoses through November 2025.",
+    "links": [
+      [
+        "Legislative testimony",
+        "https://www.cga.ct.gov/2026/phdata/TMY/2026SB-00195-R000218-Yolken%2C%20Annajane-Project%20Weber%20RENEW-Supports-TMY.PDF"
+      ],
+      [
+        "State OSAC update, slide 7",
+        "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-02/OSAC%20Meeting%20Deck_Final.pdf#page=7"
+      ]
+    ],
+    "unknown": "How many referrals led to completed services, and how many overdoses would otherwise have been fatal. The municipal project amount was not verified."
+  },
+  "amos_recovery": {
+    "does": "Provides a stable place to live with recovery support, case management, staff training and programming.",
+    "key": "$156,824",
+    "label": "city-reported FY2025 opioid settlement investment",
+    "results": "The city identifies the services supported but does not report the number of people housed or retained through this investment.",
+    "extra": [
+      [
+        "85%",
+        "reportedly complete recovery-based shelter, gain sustainable income and move into housing"
+      ],
+      [
+        "~200",
+        "people served annually in recovery-based shelter housing"
+      ]
+    ],
+    "extraScope": "Amos House's own program page; the reporting period and link to the specific city grant are not established.",
+    "links": [
+      [
+        "Amos House shelter and housing",
+        "https://amoshouse.com/what-we-do/shelter-housing"
+      ]
+    ],
+    "unknown": "Whether the grant-funded participants achieved this same success rate or remained housed long term."
+  },
+  "crossroads_rrh": {
+    "does": "Helps people move into permanent housing through rental assistance, housing searches and help working with landlords.",
+    "key": "54",
+    "label": "households helped to secure housing in Providence, FY2025",
+    "results": "The city reports $423,613 invested. This is a placement count, not a success percentage.",
+    "extra": [
+      [
+        "312",
+        "households moved into apartments through Crossroads' broader rapid rehousing program in 2025"
+      ]
+    ],
+    "extraScope": "Crossroads' 2025 annual report, housing section. The 312 households are a broader program total, not additional households to add to the city's 54.",
+    "links": [
+      [
+        "Crossroads 2025 Annual Report, housing section",
+        "https://stdidcrossroadsriprod.blob.core.windows.net/crossroadsri/documents/2025-annual-report-final_compressed.pdf#page=12"
+      ]
+    ],
+    "unknown": "The percentage of all participants who secured housing, how many remained housed, and the complete cost per successful placement. A 95% rapid rehousing success rate was not verified."
+  },
+  "amos_handup": {
+    "does": "Provides paid work opportunities and financial and employment support to help people move toward financial stability.",
+    "key": "$315,232",
+    "label": "city-reported FY2025 investment",
+    "results": "Funding from community development and city general funds expanded the program. The city did not publish an employment outcome count for this investment.",
+    "extra": [
+      [
+        "500+",
+        "people offered work opportunities each year through A Hand Up"
+      ],
+      [
+        "75%+",
+        "of broader Amos House job-training graduates secure employment within three months"
+      ]
+    ],
+    "extraScope": "Provider-reported figures, no specific reporting year given. The employment rate is for the separate broader training program, not A Hand Up.",
+    "links": [
+      [
+        "A Hand Up program",
+        "https://amoshouse.com/what-we-do/a-hand-up"
+      ],
+      [
+        "Amos House employment results",
+        "https://amoshouse.com/"
+      ]
+    ],
+    "unknown": "How many A Hand Up participants gained lasting employment or financial stability, and the outcome of the city's specific investment."
+  },
+  "soar": {
+    "does": "Helps people experiencing homelessness with disabilities apply for federal SSI or SSDI benefits, which can provide income for basic needs and housing.",
+    "key": "50+",
+    "label": "federal disability applications filed in Providence, FY2025",
+    "results": "200+ referrals, 100+ clients accepted for help and $75,000 in city general-fund support.",
+    "extra": [
+      [
+        "67%",
+        "of statewide initial application decisions approved in FY2024 (10 of 15)"
+      ],
+      [
+        "75%",
+        "cumulative statewide initial approval rate through FY2024 (241 of 321)"
+      ]
+    ],
+    "extraScope": "2024 SOAR Outcomes, Table 1. These are Rhode Island-wide approval rates among reported decisions, not the approval rate for Providence's FY2025 applicants.",
+    "links": [
+      [
+        "2024 SOAR Outcomes, Table 1",
+        "https://www.prainc.com/wp-content/uploads/2025/09/2024-Outcomes-IB-PRA-2.pdf#page=20"
+      ]
+    ],
+    "unknown": "How many of Providence's applications were approved and whether participants subsequently obtained or kept housing."
+  }
+};
+
   function renderPrograms() {
     const query = state.programQuery.trim().toLowerCase();
     const records = state.data.programs.filter((program) => {
@@ -225,6 +363,22 @@
     });
 
     $("#program-summary").textContent = `${records.length} of ${state.data.programs.length} selected records shown. This is not a complete project ledger.`;
+    const profiles = $("#program-profiles");
+    if (profiles) profiles.innerHTML = records.map((program) => {
+      const p = programProfiles[program.id];
+      const src = source(program.source_id);
+      if (!p) return "";
+      return `<article class="program-profile">
+        <p class="section-label">${escapeHTML(program.organization)} · ${escapeHTML(program.period)}</p>
+        <h3>${escapeHTML(program.program)}</h3>
+        <p><strong>What it does</strong><br>${escapeHTML(p.does)}</p>
+        <div class="program-key"><strong>${escapeHTML(p.key)}</strong><span>${escapeHTML(p.label)}</span></div>
+        <p><strong>What the city reported</strong><br>${escapeHTML(p.results)}</p>
+        ${p.extra ? `<div class="program-extra"><p class="section-label">Additional evidence · separate scope</p>${p.extra.map(([value,label])=>`<div><strong>${escapeHTML(value)}</strong><span>${escapeHTML(label)}</span></div>`).join("")}<p class="method-note">${escapeHTML(p.extraScope)}</p></div>` : ""}
+        <p><strong>What we still need to know</strong><br>${escapeHTML(p.unknown)}</p>
+        <details class="research-disclosure"><summary>Sources and verification</summary><p>${externalLink(src.url,src.title)} ${escapeHTML(program.locator || "")}</p>${(p.links||[]).map(([label,url])=>`<p>${externalLink(url,label)}</p>`).join("")}<p class="method-note">${escapeHTML(src.access)} · ${escapeHTML(src.limit)}</p></details>
+      </article>`;
+    }).join("");
     $("#program-table-body").innerHTML = records.map((program) => {
       const sourceRecord = source(program.source_id);
       const investment = program.funding_usd === null
