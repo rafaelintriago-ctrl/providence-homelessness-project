@@ -9,7 +9,7 @@ const data = JSON.parse(await readFile(evidencePath, "utf8"));
 const html = await readFile(htmlPath, "utf8");
 const clientScript = await readFile(scriptPath, "utf8");
 
-assert.equal(Object.keys(data.sources).length, 15, "source registry must contain 15 records");
+assert.equal(Object.keys(data.sources).length, 17, "source registry must contain 17 records");
 assert.equal(data.metrics.length, 19, "metric registry must contain 19 measures");
 assert.equal(data.programs.length, 6, "program registry must contain 6 selected records");
 assert.equal(data.evidence.length, 9, "academic evidence registry must contain 9 records");
@@ -70,6 +70,24 @@ for (const criterion of data.evaluation_criteria) {
 assert.equal(data.preliminary_recommendation.option_id, "D", "preliminary direction must identify option D for review");
 assert.equal(data.preliminary_recommendation.status, "Preliminary direction — student review required", "recommendation must remain review-flagged");
 assert.match(data.preliminary_recommendation.funding_guardrail, /not a current available balance/i, "recommendation must retain the funding guardrail");
+assert.equal(data.preliminary_recommendation.precedents.length, 2, "recommendation must contain two verified precedents");
+const vitalPrecedent = data.preliminary_recommendation.precedents.find((item) => item.id === "vital");
+const denverPrecedent = data.preliminary_recommendation.precedents.find((item) => item.id === "denver_sib");
+assert.ok(vitalPrecedent, "missing Vital precedent");
+assert.ok(denverPrecedent, "missing Denver precedent");
+assert.equal(vitalPrecedent.sample, "Housing-status cohorts: 74 participants at 12 months; 37 participants at 24 months", "Vital cohort wording changed");
+assert.deepEqual(vitalPrecedent.metrics.map((item) => item.value), ["28%", "22%", "46%"], "Vital housing findings changed");
+assert.match(vitalPrecedent.interpretation, /not causal estimates/i, "Vital must retain its observational limitation");
+assert.match(vitalPrecedent.interpretation, /not measure continuous housing retention/i, "Vital must not be framed as continuous retention");
+assert.match(denverPrecedent.sample, /724 individuals randomized/i, "Denver trial sample changed");
+assert.deepEqual(denverPrecedent.metrics.map((item) => item.value), ["86%", "40%", "65%"], "Denver trial findings changed");
+assert.match(denverPrecedent.interpretation, /three years/i, "Denver service-use horizon must remain explicit");
+assert.match(denverPrecedent.interpretation, /living participants who entered housing/i, "Denver housing denominator must remain explicit");
+for (const precedent of data.preliminary_recommendation.precedents) {
+  assert.ok(sourceIds.has(precedent.source_id), `${precedent.id} has an unresolved precedent source`);
+  assert.equal(precedent.metrics.length, 3, `${precedent.id} must contain three verified measures`);
+}
+assert.match(data.preliminary_recommendation.precedent_takeaway, /Neither city implemented the exact Providence proposal/i, "transfer limitation must remain explicit");
 assert.equal(data.ai_contribution.peer_replication_status, "Awaiting student input", "human peer replication must remain awaiting input");
 assert.match(data.ai_contribution.peer_replication_note, /No human peer replication/i, "peer disclosure must not claim undocumented review");
 
@@ -127,11 +145,13 @@ for (const asset of [
 }
 
 assert.match(html, /Actual current available balance: Not verified/, "missing budget availability warning");
-assert.match(html, /not a mandatory sequence/i, "missing non-linear pathway warning");
-assert.match(html, /not a medication ranking/i, "missing mortality comparison limitation");
+assert.match(html, /not a required sequence/i, "missing non-linear pathway warning");
+assert.match(html, /not between medications/i, "missing mortality comparison limitation");
 for (let step = 1; step <= 8; step += 1) assert.match(html, new RegExp(`Step ${step}\\b`), `missing eightfold-path step ${step}`);
-assert.match(html, /preliminary direction—not a final allocation/i, "missing review-flagged recommendation heading");
+assert.match(html, /Create a provider coordination and accountability network/i, "missing recommendation heading");
 assert.match(html, /original map-rendering failure/i, "missing AI map-failure disclosure");
+assert.match(clientScript, /Has a similar approach worked elsewhere\?/, "missing precedent subsection heading");
+assert.match(clientScript, /Read the original/, "precedent cards must link to original sources");
 assert.match(clientScript, /actual_uncommitted_available_usd:\s*null/, "scenario export must retain missing actual balance");
 assert.match(clientScript, /outcome_projection:\s*null/, "scenario export must not invent outcomes");
 assert.doesNotMatch(clientScript, /\|\|\s*0/g, "client must not coerce missing evidence values to zero");

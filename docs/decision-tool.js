@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const DATA_URL = "research/municipal_evidence.json";
+  const DATA_URL = "research/municipal_evidence.json?v=20261218precedents2";
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
@@ -97,7 +97,7 @@
 
   function validateEvidence(data) {
     const errors = [];
-    if (Object.keys(data.sources || {}).length !== 15) errors.push("Expected 15 sources");
+    if (Object.keys(data.sources || {}).length !== 17) errors.push("Expected 17 sources");
     if (data.metrics?.length !== 19) errors.push("Expected 19 metrics");
     if (data.programs?.length !== 6) errors.push("Expected 6 program records");
     if (data.evidence?.length !== 9) errors.push("Expected 9 evidence records");
@@ -144,6 +144,12 @@
 
     if (!optionIds.has(data.preliminary_recommendation?.option_id)) errors.push("Recommendation option is unresolved");
     if (data.preliminary_recommendation?.status !== "Preliminary direction — student review required") errors.push("Recommendation must remain preliminary");
+    if (data.preliminary_recommendation?.precedents?.length !== 2) errors.push("Expected 2 recommendation precedents");
+    (data.preliminary_recommendation?.precedents || []).forEach((precedent) => {
+      if (!sourceIds.has(precedent.source_id)) errors.push(`Missing precedent source ${precedent.source_id}`);
+      if (!Array.isArray(precedent.metrics) || precedent.metrics.length !== 3) errors.push(`Expected 3 precedent measures for ${precedent.id}`);
+      if (!precedent.interpretation) errors.push(`Missing precedent limitation for ${precedent.id}`);
+    });
     if (!Array.isArray(data.ai_contribution?.activities) || data.ai_contribution.activities.length < 4) errors.push("AI disclosure is incomplete");
 
     if (data.budget_rules?.actual_uncommitted_available_usd !== null) errors.push("Available balance must remain null");
@@ -700,7 +706,7 @@
       <output id="unit-output-${index}">No unit assumption entered</output>
     </div>`).join("");
 
-    $('[data-allocation-index]').forEach((input) => {
+    $$('[data-allocation-index]').forEach((input) => {
       let gestureWeights = null;
       // Hold the ratio during a drag or held key to avoid cumulative integer rounding drift.
       const captureWeights = () => { gestureWeights = state.allocations.slice(); };
@@ -799,6 +805,24 @@
     $("#scenario-feedback").textContent = "Hypothetical scenario exported.";
   }
 
+  function precedentCard(precedent) {
+    const item = source(precedent.source_id);
+    return `<article class="precedent-card">
+      <header>
+        <span>${escapeHTML(precedent.location)} / established ${escapeHTML(precedent.established)}</span>
+        <strong>${escapeHTML(precedent.evidence_type)}</strong>
+      </header>
+      <h5>${escapeHTML(precedent.program)}</h5>
+      <p>${escapeHTML(precedent.structure)}</p>
+      <div class="precedent-sample">${escapeHTML(precedent.sample)}</div>
+      <ul class="precedent-measures">
+        ${precedent.metrics.map((metric) => `<li><strong>${escapeHTML(metric.value)}</strong><span>${escapeHTML(metric.label)}</span><small>${escapeHTML(metric.cohort)}</small></li>`).join("")}
+      </ul>
+      <p class="precedent-limit"><strong>How to read this:</strong> ${escapeHTML(precedent.interpretation)}</p>
+      <footer>${externalLink(item.url, `Read the original ${item.publisher} source`)}</footer>
+    </article>`;
+  }
+
   function renderRecommendation() {
     const recommendation = state.data.preliminary_recommendation;
     const option = state.data.policy_options.find((item) => item.id === recommendation.option_id);
@@ -820,6 +844,15 @@
       <div><h4>How the city would do it</h4><ol><li>Check how much money is available, what it can legally pay for, and which providers have capacity. Invite competitive proposals.</li><li>Select a lead provider and give each participant a case manager.</li><li>Require receiving providers to confirm whether people received, declined or could not access services.</li><li>Follow up on missed referrals, resolve problems with partners and give participants a way to raise concerns.</li><li>Have the city check reported results and spending every quarter, protecting personal information.</li><li>Review costs, feedback and outcomes before renewing, changing or expanding the pilot.</li></ol><details class="research-disclosure"><summary>Full contract and implementation requirements</summary><ol>${recommendation.implementation_steps.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ol></details></div>
       <div><h4>Potential partners</h4><ul>${recommendation.potential_partners.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul><h4>What the city would measure</h4><ul>${recommendation.measurement.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul></div>
     </div>
+    <section class="recommendation-precedents" aria-labelledby="precedents-title">
+      <div class="precedents-heading">
+        <p class="section-label">External implementation evidence</p>
+        <h4 id="precedents-title">Has a similar approach worked elsewhere?</h4>
+        <p>Two precedents answer different questions: one tests whether existing providers can be coordinated; the other tests a related supportive-housing intervention.</p>
+      </div>
+      <div class="precedent-grid">${recommendation.precedents.map(precedentCard).join("")}</div>
+      <div class="precedent-takeaway"><span>Meaning for Providence</span><p>${escapeHTML(recommendation.precedent_takeaway)}</p></div>
+    </section>
     <div class="recommendation-uncertainty"><p><strong>What we still need to know:</strong> available funding, provider capacity, local costs and whether the pilot actually improves outcomes.</p><details class="research-disclosure"><summary>Full limitations and remaining questions</summary><ul>${recommendation.uncertainties.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul></details></div>`;
   }
 

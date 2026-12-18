@@ -129,6 +129,24 @@
       "doi": "10.3389/fpubh.2025.1506412",
       "access": "Full-text search excerpts and indexed abstract inspected",
       "limit": "Evidence described as moderate; limited study diversity, models and cost-effectiveness; not a direct comparison with Housing First."
+    },
+    "vital_king_county": {
+      "title": "Initial Evaluation of the Vital Program",
+      "publisher": "King County Department of Community and Human Services",
+      "published": "2024-07",
+      "url": "https://kingcounty.gov/-/media/king-county/depts/dchs/briefs-reports/Initial-Evaluation-of-the-Vital-Program-King-County1",
+      "locator": "Program overview and staffing model, pp. 3–5; housing status findings and limitations, pp. 14–16",
+      "access": "Official PDF directly inspected",
+      "limit": "Observational program evaluation. The housing figures are point-in-time status distributions for participants enrolled at least 12 or 24 months, not causal estimates or continuous housing-retention rates."
+    },
+    "denver_sib_urban": {
+      "title": "Breaking the Homelessness-Jail Cycle with Housing First: Results from the Denver Supportive Housing Social Impact Bond Initiative",
+      "publisher": "Urban Institute",
+      "published": "2021-07-15",
+      "url": "https://www.urban.org/research/publication/breaking-homelessness-jail-cycle-housing-first-results-denver-supportive-housing-social-impact-bond-initiative",
+      "locator": "Research report summary; randomized trial design and housing, shelter and detoxification findings",
+      "access": "Official report page directly inspected",
+      "limit": "Randomized evidence for a related supportive-housing intervention in Denver, not the proposed Providence coordination network. The one-year housing figure applies to living participants who entered housing; service-use effects cover three years."
     }
   },
   "metrics": [
@@ -1295,6 +1313,65 @@
       "12-month housing retention among placed participants with due follow-up",
       "Cost per retained placement using matching-cohort expenditure only"
     ],
+    "precedents": [
+      {
+        "id": "vital",
+        "location": "Seattle & King County",
+        "program": "Vital Program",
+        "established": 2016,
+        "evidence_type": "Observational program evaluation",
+        "structure": "Vital links existing outreach, behavioral-health, primary-care, housing and legal partners through dedicated care managers who maintain each participant's coordinated care plan. That provider-spanning structure resembles the proposed Providence accountability network, but Vital serves a different population and is not the same intervention.",
+        "sample": "Housing-status cohorts: 74 participants at 12 months; 37 participants at 24 months",
+        "metrics": [
+          {
+            "value": "28%",
+            "label": "permanently housed after 12 months",
+            "cohort": "n = 74"
+          },
+          {
+            "value": "22%",
+            "label": "temporarily housed after 12 months",
+            "cohort": "n = 74"
+          },
+          {
+            "value": "46%",
+            "label": "permanently housed after 24 months",
+            "cohort": "n = 37"
+          }
+        ],
+        "interpretation": "These are observational, point-in-time housing-status findings among participants enrolled for the stated minimum periods. They are not causal estimates and do not measure continuous housing retention.",
+        "source_id": "vital_king_county"
+      },
+      {
+        "id": "denver_sib",
+        "location": "Denver",
+        "program": "Supportive Housing Social Impact Bond Initiative",
+        "established": 2016,
+        "evidence_type": "Randomized controlled trial",
+        "structure": "Denver paired a permanent housing subsidy with intensive services through Housing First. The intervention is complementary evidence for supportive housing, not an implementation of Providence's proposed provider-coordination network.",
+        "sample": "724 individuals randomized: 363 to the treatment group and 361 to usual care",
+        "metrics": [
+          {
+            "value": "86%",
+            "label": "of living housed participants remained stably housed after one year",
+            "cohort": "housing entrants; deaths excluded"
+          },
+          {
+            "value": "40%",
+            "label": "fewer shelter visits than the control group",
+            "cohort": "three years after randomization"
+          },
+          {
+            "value": "65%",
+            "label": "fewer short-term or city-funded detoxification visits than the control group",
+            "cohort": "three years after randomization"
+          }
+        ],
+        "interpretation": "The shelter and detoxification estimates are randomized treatment-versus-control effects over three years. The 86% figure is a descriptive retention rate among living participants who entered housing, not an intention-to-treat effect.",
+        "source_id": "denver_sib_urban"
+      }
+    ],
+    "precedent_takeaway": "Seattle demonstrates that a dedicated case-management layer can coordinate existing providers. Denver provides stronger causal evidence that a related supportive-housing model can improve housing and reduce some emergency-system use. Neither city implemented the exact Providence proposal, and neither result predicts what Providence would achieve.",
     "uncertainties": [
       "The proposed governance infrastructure and coordinated service package have not been evaluated as a distinct Providence intervention. The 12-month pilot, referral deadlines, audit process and corrective-action requirements are proposed contract design choices, not verified existing practice.",
       "Named organizations are illustrative, not selected bidders or confirmed participants. The award size, cohort size, contract terms and outcome targets require cost, capacity and procurement review.",

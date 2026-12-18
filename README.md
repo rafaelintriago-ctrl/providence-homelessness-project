@@ -22,10 +22,11 @@ The decision-support sequence includes:
 - a non-linear service pathway that explicitly allows housing before treatment and preserves missing baselines;
 - an outcome-specific academic evidence explorer and four-option comparison with no combined score or ranking;
 - a hypothetical additional-funding sandbox whose three buckets always sum to 100 percent;
-- an accountability framework with proposed indicators, likely data owners, priority data requests and a 15-record source registry; and
+- an accountability framework with proposed indicators, likely data owners, priority data requests and a 17-record source registry;
+- two verified policy precedents that distinguish Seattle and King County's observational provider-coordination findings from Denver's randomized supportive-housing evidence; and
 - the complete pre-existing academic proposal, datasets, methods and limitations.
 
-The canonical interface evidence is [municipal_evidence.json](docs/research/municipal_evidence.json). It contains 15 sources, 19 measures, six selected local program records, nine academic evidence records, six proposed pathway stages and four policy options. Reported municipal figures, external studies, hypothetical assumptions and proposed measures are visually and semantically distinguished. Missing balances, unit costs, capacity, baselines and outcome projections remain missing; the interface never converts them to zero.
+The canonical interface evidence is [municipal_evidence.json](docs/research/municipal_evidence.json). It contains 17 sources, 19 measures, six selected local program records, nine academic evidence records, two policy precedents, six proposed pathway stages and four policy options. Reported municipal figures, external studies, hypothetical assumptions and proposed measures are visually and semantically distinguished. Missing balances, unit costs, capacity, baselines and outcome projections remain missing; the interface never converts them to zero.
 
 ### Central policy opportunity
 

@@ -1740,6 +1740,34 @@ blockquote {
 .recommendation-columns li + li,
 .recommendation-uncertainty li + li { margin-top: 9px; }
 .recommendation-columns h4:not(:first-child) { margin-top: 28px; }
+.recommendation-precedents { padding: 54px 0 0; border-bottom: 1px solid var(--ink); }
+.precedents-heading { display: grid; grid-template-columns: 170px minmax(320px, 1.25fr) minmax(240px, .75fr); gap: 28px; align-items: start; padding-bottom: 34px; }
+.precedents-heading .section-label { margin: 7px 0 0; }
+.precedents-heading h4 { margin: 0; font-family: var(--serif); font-size: clamp(30px, 3.2vw, 46px); font-weight: 400; letter-spacing: -.025em; line-height: 1.03; }
+.precedents-heading > p:last-child { margin: 6px 0 0; color: #596165; font-size: 11px; }
+.precedent-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+.precedent-card { padding: 30px 30px 34px 0; }
+.precedent-card + .precedent-card { padding-right: 0; padding-left: 30px; border-left: 1px solid var(--line-light); }
+.precedent-card header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; color: #646c70; font-size: 8px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.precedent-card header strong { padding: 4px 7px; border: 1px solid currentColor; color: var(--coral); font-size: 7px; font-weight: 700; line-height: 1.2; }
+.precedent-card + .precedent-card header strong { color: #27869e; }
+.precedent-card h5 { max-width: 580px; margin: 22px 0 14px; font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1.08; }
+.precedent-card > p { margin: 0; color: #50585c; font-size: 11px; }
+.precedent-sample { margin-top: 20px; padding: 10px 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); color: #687075; font-size: 8px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.precedent-measures { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.precedent-measures li { min-width: 0; padding: 20px 14px 18px 0; }
+.precedent-measures li + li { padding-left: 14px; border-left: 1px solid var(--line-light); }
+.precedent-measures strong { display: block; color: var(--coral); font-family: var(--serif); font-size: 35px; font-weight: 400; line-height: .9; }
+.precedent-card + .precedent-card .precedent-measures strong { color: #27869e; }
+.precedent-measures span { display: block; min-height: 48px; margin-top: 10px; font-size: 9px; line-height: 1.35; }
+.precedent-measures small { display: block; margin-top: 8px; color: #697174; font-size: 7px; line-height: 1.35; text-transform: uppercase; }
+.precedent-card .precedent-limit { padding: 15px 0; border-top: 1px solid var(--line-light); font-size: 9px; }
+.precedent-limit strong { color: var(--ink); }
+.precedent-card footer { margin-top: 13px; }
+.precedent-card footer a { font-size: 9px; }
+.precedent-takeaway { display: grid; grid-template-columns: 170px 1fr; gap: 28px; padding: 27px 0 31px; border-top: 1px solid var(--ink); }
+.precedent-takeaway span { font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.precedent-takeaway p { max-width: 900px; margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.4; }
 .recommendation-uncertainty { padding: 28px 0; border-bottom: 1px solid var(--ink); }
 
 .workbench-links { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
@@ -2122,6 +2150,12 @@ blockquote {
   .recommendation-columns { grid-template-columns: 1fr; }
   .recommendation-columns > div { padding: 28px 0; }
   .recommendation-columns > div + div { padding-left: 0; border-top: 1px solid var(--line-light); border-left: 0; }
+  .precedents-heading { grid-template-columns: 1fr; gap: 15px; }
+  .precedent-grid { grid-template-columns: 1fr; }
+  .precedent-card,
+  .precedent-card + .precedent-card { padding: 28px 0; border-left: 0; }
+  .precedent-card + .precedent-card { border-top: 1px solid var(--ink); }
+  .precedent-takeaway { grid-template-columns: 1fr; gap: 12px; }
   .workbench-links { grid-template-columns: 1fr; }
   .workbench-links a { min-height: auto; padding: 22px 0; }
   .workbench-links a + a { padding-left: 0; border-top: 1px solid var(--line-light); border-left: 0; }
