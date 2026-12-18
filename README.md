@@ -1,15 +1,18 @@
-# providence-homelessness-project
 # Beyond Shelter: Mental health, substance use and persistent homelessness in Providence
 
 Brown University · MPA 2479 · AI & Policy Lab
 
-## Checkpoint 3 — Project website
+## Final project — Interactive policy analysis
 
-**GitHub Pages:** https://rafaelintriago-ctrl.github.io/providence-homelessness-project/
+**[Open the final project website](https://rafaelintriago-ctrl.github.io/providence-homelessness-project/)**
+
+This academic decision-support project examines how Providence can improve continuity of housing, voluntary treatment and recovery services for people experiencing persistent homelessness and behavioral-health needs. It is prepared for the Mayor's Office, with the Rhode Island Coalition to End Homelessness as the shadow organization. It is not an official City platform.
+
+The published website is the final deliverable. This repository preserves its source code, evidence, methods, limitations and earlier course checkpoints.
 
 [Website source](docs/index.html) | [Behavioral health dataset](docs/providence_behavioral_health_2024.csv) | [Original homelessness dataset](docs/providence_pit_2024.csv)
 
-### Interactive website design
+### Website features and evidence
 
 The map-led interface presents a selectable 2024 evidence briefing, a filterable public-service layer, a location directory and an evidence-bound municipal decision-support sequence. The redesign uses a locally vendored copy of MapLibre GL JS with custom dark cartography rendered from OpenFreeMap vector tiles and an OpenStreetMap raster fallback, so the map engine, service markers and controls remain available on GitHub Pages without relying on a JavaScript CDN or API key. [Service locations CSV](docs/service_locations.csv) records the selected public service addresses, categories, provider links and source coordinates.
 
@@ -30,7 +33,7 @@ Providence expects to receive approximately **$10 million over the 18-year opioi
 
 ### Eightfold policy analysis
 
-The decision-support sequence now follows Bardach and Patashnik's eight steps in order:
+The decision-support sequence follows Bardach and Patashnik's eight steps in order:
 
 1. **Define the problem:** identify the Mayor's Office decision, the intersection of persistent homelessness and behavioral-health needs, and the long-horizon settlement opportunity without implying causation or available cash.
 2. **Assemble evidence:** keep the 2024 homelessness measures, 2025 municipal finance records, selected service infrastructure, program activity and external studies in their correct reporting universes.
@@ -38,12 +41,14 @@ The decision-support sequence now follows Bardach and Patashnik's eight steps in
 4. **Select criteria:** compare housing effectiveness, mental-health outcomes, substance-use outcomes, fiscal impact, sustainability, feasibility and accessibility.
 5. **Project outcomes:** display outcome-specific external evidence without converting study findings into Providence forecasts.
 6. **Confront trade-offs:** compare all four options under every criterion using qualitative evidence signals, financial implications, implementation constraints and uncertainties—never numerical ratings.
-7. **Decide:** present a review-flagged preliminary direction rather than a final allocation or quantified promise.
+7. **Decide:** propose a provider coordination and accountability pilot, subject to municipal review, rather than a final funding allocation or quantified promise.
 8. **Tell the story:** make the site itself a decision workbench for investment review, hypothetical allocation, accountability design and data requests.
 
-### Preliminary direction for student review
+### Policy recommendation
 
-The current draft identifies **Option D — coordinated low-barrier housing, voluntary treatment and continuous case management** as the most useful implementation frame for further development. It is **not** presented as a proven superior package. Housing First evidence and treatment-retention evidence address different outcomes and cannot be added. Any implementation should be phased behind eligibility, ledger, capacity, cost and data-definition gates; opioid-settlement funds should support only confirmed eligible components, with housing and other costs assigned to separately authorized sources.
+The final website proposes **Option D — a provider coordination and accountability network** through a competitive request for proposals (RFP). The proposed 12-month pilot would establish a lead provider, clear delivery-partner obligations, closed-loop referrals, follow-up on unresolved cases and City oversight of aggregate outcomes. Housing and treatment remain parallel and voluntary. This is a proposed implementation model, not an existing program or a proven superior intervention; the underlying evidence record retains its preliminary review status.
+
+Housing First evidence and treatment-retention evidence address different outcomes and cannot be added. Implementation depends on eligibility, ledger, capacity, cost and data-definition checks. Opioid-settlement funds should support only confirmed eligible components, with other costs assigned to separately authorized sources. No award amount, provider participation or local outcome is assumed.
 
 Coordinates are rounded to two decimal places as published by Prevent Overdose RI; this is an illustrative sample, not a comprehensive inventory or an accessibility analysis. No personal locations, service capacity or historical trend are inferred. Design inspiration: [The Refugee Project](https://therefugeeproject.org/).
 
@@ -65,6 +70,8 @@ node scripts/validate_decision_tool.mjs
 
 The validator checks record counts, source and evidence links, all 28 option-by-criterion trade-off records, eightfold-path sections, allowed qualifiers and the required null values for current available funds, unit costs and pathway baselines. It also checks that the exported budget scenario contains no projected outcome, that no trade-off record contains a numerical rating and that the preliminary direction and peer-replication status retain their review flags.
 
+**Validation status:** The validation script retains assertions from an earlier interface version, including the previous recommendation heading. It has not been rerun against the final interface as part of this documentation update; a passing result is not claimed.
+
 For browser verification, run the local server, open the site in a real browser and test:
 
 - map load status, vector/raster fallback, service markers, filters, zoom, reset and location details;
@@ -78,7 +85,9 @@ For browser verification, run the local server, open the site in a real browser 
 
 AI assisted with source collection and transcription, evidence structuring, interface development, validation and browser testing. The first map implementation depended on externally hosted Leaflet assets and did not render reliably in the reported browser state. It was replaced with locally vendored MapLibre GL JS, OpenFreeMap vector tiles, an OpenStreetMap raster fallback and explicit tile-error status handling. AI review does not replace a municipal ledger audit, legal eligibility review, primary capacity data, lived-experience consultation or independent human policy judgment.
 
-**Human peer replication of the current eight-step policy analysis: awaiting student input.** Earlier AI-agent checks of prior data collection remain documented in the historical Checkpoint 2 record and are not labeled as peer feedback.
+**Human peer replication:** No human peer replication findings for the current eight-step policy analysis are documented in this repository. Earlier AI-agent checks of prior data collection remain documented in the historical Checkpoint 2 record and are not labeled as peer feedback.
+
+The [archived development handoff](research/archive/CODEX_HANDOFF.md) preserves the original AI implementation instructions and acceptance criteria for transparency.
 
 ### Decision-support limitations
 
@@ -89,7 +98,7 @@ AI assisted with source collection and transcription, evidence structuring, inte
 - The map is approximate and non-exhaustive. It shows selected public services, never individuals, and does not establish current openings or treatment capacity.
 - The hypothetical budget tool is arithmetic only. Its starting amount and allocation percentages are interface assumptions, not current city funds or a recommendation. Every proposed use still requires eligibility review.
 
-## Policy question (revised for Checkpoint 3)
+## Historical coursework — Checkpoint 3 policy proposal
 
 How can the City of Providence address persistent homelessness among individuals experiencing mental health and substance use disorders through more effective treatment and recovery services?
 
@@ -108,7 +117,7 @@ Alternatives: status quo; voluntary treatment and recovery expansion; Housing Fi
 
 Additional sources to investigate include BHDDH, HUD, the Rhode Island Coalition to End Homelessness, city opioid settlement spending, community providers and Census ACS. The project will examine service gaps, costs and municipal authority before recommending a policy.
 
-The original Checkpoint 2 work below is retained as a historical record of the broader project scope.
+The original Checkpoint 2 work below is retained as a historical record of the broader project scope. The [Week 5 coding exercise](week05/README.md) is also preserved separately from the final deliverable.
 
 ## Checkpoint 2 - Data Collection
 
